@@ -14,7 +14,6 @@ import (
 	"strings"
 	"time"
 
-	errorfamily "github.com/larsartmann/go-error-family"
 	"github.com/larsartmann/wise-go/internal/raw"
 	"github.com/samber/oops"
 )
@@ -35,13 +34,13 @@ const HeaderDeliveryID = "X-Delivery-Id"
 func ParseWebhookPublicKey(pemBytes []byte) (*rsa.PublicKey, error) {
 	block, _ := pem.Decode(pemBytes)
 	if block == nil {
-		return nil, oops.New("no PEM block found in webhook public key")
+		return nil, newCoded(ErrWebhookKeyNoPEMBlock, "no PEM block found in webhook public key")
 	}
 
 	if key, err := x509.ParsePKIXPublicKey(block.Bytes); err == nil {
 		rsaKey, ok := key.(*rsa.PublicKey)
 		if !ok {
-			return nil, oops.Errorf("webhook public key is %T, want RSA", key)
+			return nil, newCoded(ErrWebhookKeyNotRSA, fmt.Sprintf("webhook public key is %T, want RSA", key))
 		}
 
 		return rsaKey, nil
@@ -92,7 +91,7 @@ func (c *Client) CreateProfileWebhookSubscription(
 	profileID ProfileID,
 	req CreateWebhookSubscriptionRequest,
 ) (*WebhookSubscription, error) {
-	if err := requireID(profileID, errorCodeWebhookInvalidRequest, "profileID"); err != nil {
+	if err := requireID(profileID, ErrWebhookInvalidRequest, "profileID"); err != nil {
 		return nil, err
 	}
 
@@ -118,7 +117,7 @@ func (c *Client) ListProfileWebhookSubscriptions(
 	ctx context.Context,
 	profileID ProfileID,
 ) ([]WebhookSubscription, error) {
-	if err := requireID(profileID, errorCodeWebhookInvalidRequest, "profileID"); err != nil {
+	if err := requireID(profileID, ErrWebhookInvalidRequest, "profileID"); err != nil {
 		return nil, err
 	}
 
@@ -156,11 +155,11 @@ func (c *Client) GetProfileWebhookSubscription(
 	profileID ProfileID,
 	subscriptionID WebhookSubscriptionID,
 ) (*WebhookSubscription, error) {
-	if err := requireID(profileID, errorCodeWebhookInvalidRequest, "profileID"); err != nil {
+	if err := requireID(profileID, ErrWebhookInvalidRequest, "profileID"); err != nil {
 		return nil, err
 	}
 
-	if err := requireID(subscriptionID, errorCodeWebhookInvalidRequest, "subscriptionID"); err != nil {
+	if err := requireID(subscriptionID, ErrWebhookInvalidRequest, "subscriptionID"); err != nil {
 		return nil, err
 	}
 
@@ -189,11 +188,11 @@ func (c *Client) DeleteProfileWebhookSubscription(
 	profileID ProfileID,
 	subscriptionID WebhookSubscriptionID,
 ) error {
-	if err := requireID(profileID, errorCodeWebhookInvalidRequest, "profileID"); err != nil {
+	if err := requireID(profileID, ErrWebhookInvalidRequest, "profileID"); err != nil {
 		return err
 	}
 
-	if err := requireID(subscriptionID, errorCodeWebhookInvalidRequest, "subscriptionID"); err != nil {
+	if err := requireID(subscriptionID, ErrWebhookInvalidRequest, "subscriptionID"); err != nil {
 		return err
 	}
 
@@ -216,20 +215,20 @@ func (c *Client) DeleteProfileWebhookSubscription(
 // malformed create never reaches the API.
 func (r CreateWebhookSubscriptionRequest) validate() error {
 	if r.Name == "" {
-		return errorfamily.NewRejection(errorCodeWebhookInvalidRequest, "name is required")
+		return newCoded(ErrWebhookInvalidRequest, "name is required")
 	}
 
 	if r.TriggerOn == "" {
-		return errorfamily.NewRejection(errorCodeWebhookInvalidRequest, "triggerOn is required")
+		return newCoded(ErrWebhookInvalidRequest, "triggerOn is required")
 	}
 
 	if r.Delivery.Version == "" {
-		return errorfamily.NewRejection(errorCodeWebhookInvalidRequest, "delivery.version is required")
+		return newCoded(ErrWebhookInvalidRequest, "delivery.version is required")
 	}
 
 	if !strings.HasPrefix(r.Delivery.URL, "https://") {
-		return errorfamily.NewRejection(
-			errorCodeWebhookInvalidRequest,
+		return newCoded(
+			ErrWebhookInvalidRequest,
 			"delivery.url must be an HTTPS URL (Wise only delivers to HTTPS endpoints)",
 		)
 	}
@@ -255,9 +254,9 @@ func (r CreateWebhookSubscriptionRequest) toWire() map[string]any {
 func toWebhookSubscription(label string, subscription raw.Subscription) (*WebhookSubscription, error) {
 	createdAt, err := parseWiseTimestamp(subscription.CreatedAt)
 	if err != nil {
-		return nil, errorfamily.WrapCorruption(
+		return nil, wrapCoded(
 			err,
-			errorCodeResponseDecode,
+			ErrResponseDecode,
 			label+" "+subscription.ID+": parse created_at",
 		)
 	}
@@ -298,17 +297,17 @@ func ParseWebhookEvent(payload []byte) (*WebhookEvent, error) {
 	var envelope raw.WebhookEventEnvelope
 
 	if err := json.Unmarshal(payload, &envelope); err != nil {
-		return nil, errorfamily.WrapCorruption(err, errorCodeWebhookDecode, "parse webhook event envelope")
+		return nil, wrapCoded(err, ErrWebhookDecode, "parse webhook event envelope")
 	}
 
 	if envelope.EventType == "" {
-		return nil, errorfamily.WrapCorruption(oops.New("event_type is empty"),
-			errorCodeWebhookDecode, "parse webhook event envelope")
+		return nil, wrapCoded(oops.New("event_type is empty"),
+			ErrWebhookDecode, "parse webhook event envelope")
 	}
 
 	sentAt, err := parseWiseTimestamp(envelope.SentAt)
 	if err != nil {
-		return nil, errorfamily.WrapCorruption(err, errorCodeWebhookDecode, "parse webhook sent_at")
+		return nil, wrapCoded(err, ErrWebhookDecode, "parse webhook sent_at")
 	}
 
 	return &WebhookEvent{
@@ -328,7 +327,7 @@ func decodeWebhookPayload[T any](data jsontext.Value, eventType WebhookEventType
 	var payload T
 
 	if err := json.Unmarshal(data, &payload); err != nil {
-		return nil, errorfamily.WrapCorruption(err, errorCodeWebhookDecode,
+		return nil, wrapCoded(err, ErrWebhookDecode,
 			"decode "+string(eventType)+" payload")
 	}
 
@@ -340,7 +339,7 @@ func decodeWebhookPayload[T any](data jsontext.Value, eventType WebhookEventType
 func parseWebhookOccurredAt(rawOccurredAt string, eventType WebhookEventType) (time.Time, error) {
 	occurredAt, err := parseWiseTimestamp(rawOccurredAt)
 	if err != nil {
-		return time.Time{}, errorfamily.WrapCorruption(err, errorCodeWebhookDecode,
+		return time.Time{}, wrapCoded(err, ErrWebhookDecode,
 			"parse "+string(eventType)+" occurred_at")
 	}
 
@@ -471,9 +470,9 @@ func (e *WebhookEvent) TransferRefund() (*TransferRefundData, error) {
 	}
 
 	if payload.Resource.RefundAmount == nil || payload.Resource.RefundCurrency == "" {
-		return nil, errorfamily.WrapCorruption(
+		return nil, wrapCoded(
 			ErrTransferRefundAmountMissing,
-			errorCodeWebhookDecode,
+			ErrWebhookDecode,
 			"decode transfers#refund payload",
 		)
 	}

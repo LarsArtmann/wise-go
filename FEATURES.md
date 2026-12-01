@@ -86,10 +86,10 @@ below cover behavior (parsing, filtering, validation), not endpoint inventory.
 
 | Method | Path                                                | Status           | wise-go                                       |
 | ------ | --------------------------------------------------- | ---------------- | --------------------------------------------- |
-| POST   | `/v4/profiles/{id}/balances`                        | FULLY_FUNCTIONAL | `CreateBalance` (`balances.go:108`)           |
-| GET    | `/v4/profiles/{id}/balances`                        | FULLY_FUNCTIONAL | `ListBalances` (`balances.go:32`)             |
-| GET    | `/v4/profiles/{id}/balances/{id}`                   | FULLY_FUNCTIONAL | `GetBalance` (`balances.go:62`)               |
-| GET    | `/v4/profiles/{id}/total-funds/{currency}`          | FULLY_FUNCTIONAL | `GetTotalFunds` (`balances.go:196`)           |
+| POST   | `/v4/profiles/{id}/balances`                        | FULLY_FUNCTIONAL | `CreateBalance` (`balances.go:104`)           |
+| GET    | `/v4/profiles/{id}/balances`                        | FULLY_FUNCTIONAL | `ListBalances` (`balances.go:21`)             |
+| GET    | `/v4/profiles/{id}/balances/{id}`                   | FULLY_FUNCTIONAL | `GetBalance` (`balances.go:29`)               |
+| GET    | `/v4/profiles/{id}/total-funds/{currency}`          | FULLY_FUNCTIONAL | `GetTotalFunds` (`balances.go:193`)           |
 | DELETE | `/v4/profiles/{id}/balances/{id}`                   | PLANNED          | close balance (zero balance required)         |
 | POST   | `/v4/profiles/{id}/balance-movements`               | PLANNED          | convert/move between balances                 |
 | GET    | `/v4/profiles/{id}/balance-capacity`                | DEMAND_GATED     | regulatory deposit limit (hold-limit regions) |
@@ -101,13 +101,13 @@ below cover behavior (parsing, filtering, validation), not endpoint inventory.
 
 | Method | Path                           | Status           | wise-go                                |
 | ------ | ------------------------------ | ---------------- | -------------------------------------- |
-| GET    | `/v1/profiles/{id}/activities` | FULLY_FUNCTIONAL | `ListActivities` (`activities.go:184`) |
+| GET    | `/v1/profiles/{id}/activities` | FULLY_FUNCTIONAL | `ListActivities` (`activities.go:174`) |
 
 ### Balance statements (1 operation, 6 formats)
 
 | Method | Path                                                                                     | Status           | wise-go                                                                                        |
 | ------ | ---------------------------------------------------------------------------------------- | ---------------- | ---------------------------------------------------------------------------------------------- |
-| GET    | `/v1/profiles/{id}/balance-statements/{id}/statement.{json,csv,pdf,xlsx,camt,mt940,qif}` | FULLY_FUNCTIONAL | `ListTransactions` (`transactions.go:17`), `GetStatement` raw download (`transactions.go:282`) |
+| GET    | `/v1/profiles/{id}/balance-statements/{id}/statement.{json,csv,pdf,xlsx,camt,mt940,qif}` | FULLY_FUNCTIONAL | `ListTransactions` (`transactions.go:14`), `GetStatement` raw download (`transactions.go:282`) |
 
 ### Bank account details (5 operations)
 
@@ -117,7 +117,7 @@ wise-go migrated in the same shape (live probe 2026-10-16: old path 404s).
 
 | Method | Path                                                      | Status           | wise-go                                            |
 | ------ | --------------------------------------------------------- | ---------------- | -------------------------------------------------- |
-| GET    | `/balances/account-details/{id}` (2027Q1)                 | FULLY_FUNCTIONAL | `GetBankAccountDetails` (`account_details.go:159`) |
+| GET    | `/balances/account-details/{id}` (2027Q1)                 | FULLY_FUNCTIONAL | `GetBankAccountDetails` (`account_details.go:158`) |
 | POST   | `/v1/profiles/{id}/bank-details`                          | PLANNED          | issue local+international details                  |
 | POST   | `/v1/profiles/{id}/account-details-orders`                | PLANNED          | order account details                              |
 | GET    | `/v1/profiles/{id}/account-details-orders`                | PLANNED          | list orders                                        |
@@ -127,7 +127,7 @@ wise-go migrated in the same shape (live probe 2026-10-16: old path 404s).
 
 | Method | Path                                                                    | Status           | wise-go                                             |
 | ------ | ----------------------------------------------------------------------- | ---------------- | --------------------------------------------------- |
-| GET    | `/v1/profiles/{id}/multi-currency-account`                              | FULLY_FUNCTIONAL | `GetMultiCurrencyAccount` (`account_details.go:30`) |
+| GET    | `/v1/profiles/{id}/multi-currency-account`                              | FULLY_FUNCTIONAL | `GetMultiCurrencyAccount` (`account_details.go:27`) |
 | GET    | `/borderless-accounts-configuration/profiles/{id}/available-currencies` | PLANNED          | balance-eligible currencies                         |
 | GET    | `/borderless-accounts-configuration/profiles/{id}/payin-currencies`     | PLANNED          | details-eligible currencies                         |
 | GET    | `/multi-currency-account/eligibility`                                   | PLANNED          | eligibility by profile or location                  |
@@ -137,16 +137,16 @@ wise-go migrated in the same shape (live probe 2026-10-16: old path 404s).
 | Method | Path                                  | Status           | wise-go                                            |
 | ------ | ------------------------------------- | ---------------- | -------------------------------------------------- |
 | GET    | `/v1/currencies`                      | FULLY_FUNCTIONAL | `ListCurrencies` (`currencies.go:22`)              |
-| GET    | `/v1/rates`                           | FULLY_FUNCTIONAL | `GetExchangeRate` (`rates.go:19`)                  |
-| GET    | `/v1/delivery-estimates/{transferId}` | FULLY_FUNCTIONAL | `GetDeliveryEstimate` (`delivery_estimates.go:34`) |
+| GET    | `/v1/rates`                           | FULLY_FUNCTIONAL | `GetExchangeRate` (`rates.go:15`)                  |
+| GET    | `/v1/delivery-estimates/{transferId}` | FULLY_FUNCTIONAL | `GetDeliveryEstimate` (`delivery_estimates.go:26`) |
 | GET    | `/comparisons`                        | PLANNED          | provider comparison (tier 2 of the plan)           |
 
 ### Profiles (19 operations)
 
 | Method | Path                                                      | Status           | wise-go                           |
 | ------ | --------------------------------------------------------- | ---------------- | --------------------------------- |
-| GET    | `/v2/profiles`                                            | FULLY_FUNCTIONAL | `ListProfiles` (`profiles.go:32`) |
-| GET    | `/v2/profiles/{id}`                                       | FULLY_FUNCTIONAL | `GetProfile` (`profiles.go:14`)   |
+| GET    | `/v2/profiles`                                            | FULLY_FUNCTIONAL | `ListProfiles` (`profiles.go:30`) |
+| GET    | `/v2/profiles/{id}`                                       | FULLY_FUNCTIONAL | `GetProfile` (`profiles.go:12`)   |
 | POST   | `/profiles/personal-profile`                              | PLANNED          | create personal profile           |
 | POST   | `/profiles/business-profile`                              | PLANNED          | create business profile (v5)      |
 | PUT    | `/profiles/{id}/personal-profile`                         | PLANNED          | update personal profile           |
@@ -169,8 +169,8 @@ wise-go migrated in the same shape (live probe 2026-10-16: old path 404s).
 
 | Method | Path                             | Status           | wise-go                   |
 | ------ | -------------------------------- | ---------------- | ------------------------- |
-| GET    | `/v1/me`                         | FULLY_FUNCTIONAL | `GetMe` (`users.go:50`)   |
-| GET    | `/v1/users/{id}`                 | FULLY_FUNCTIONAL | `GetUser` (`users.go:67`) |
+| GET    | `/v1/me`                         | FULLY_FUNCTIONAL | `GetMe` (`users.go:47`)   |
+| GET    | `/v1/users/{id}`                 | FULLY_FUNCTIONAL | `GetUser` (`users.go:64`) |
 | POST   | `/user/signup/registration_code` | OUT_OF_SCOPE     | partner onboarding flow   |
 | POST   | `/users/exists`                  | OUT_OF_SCOPE     | partner onboarding flow   |
 | PUT    | `/users/{id}/contact-email`      | OUT_OF_SCOPE     | partner onboarding flow   |
@@ -180,20 +180,20 @@ wise-go migrated in the same shape (live probe 2026-10-16: old path 404s).
 
 | Method | Path                            | Status           | wise-go                                       |
 | ------ | ------------------------------- | ---------------- | --------------------------------------------- |
-| POST   | `/v3/quotes`                    | FULLY_FUNCTIONAL | `CreateUnauthenticatedQuote` (`quotes.go:19`) |
-| POST   | `/v3/profiles/{id}/quotes`      | FULLY_FUNCTIONAL | `CreateQuote` (`quotes.go:39`)                |
-| GET    | `/v3/profiles/{id}/quotes/{id}` | FULLY_FUNCTIONAL | `GetQuote` (`quotes.go:61`)                   |
+| POST   | `/v3/quotes`                    | FULLY_FUNCTIONAL | `CreateUnauthenticatedQuote` (`quotes.go:15`) |
+| POST   | `/v3/profiles/{id}/quotes`      | FULLY_FUNCTIONAL | `CreateQuote` (`quotes.go:17`)                |
+| GET    | `/v3/profiles/{id}/quotes/{id}` | FULLY_FUNCTIONAL | `GetQuote` (`quotes.go:59`)                   |
 | PATCH  | `/v3/profiles/{id}/quotes/{id}` | PLANNED          | update quote with recipient                   |
 
 ### Recipients (8 operations)
 
 | Method | Path                                          | Status           | wise-go                                                                          |
 | ------ | --------------------------------------------- | ---------------- | -------------------------------------------------------------------------------- |
-| GET    | `/v2/accounts`                                | FULLY_FUNCTIONAL | `ListRecipients` (`recipients.go:25`); page envelope + seek cursor fixed v0.18.0 |
-| POST   | `/v1/accounts`                                | FULLY_FUNCTIONAL | `CreateRecipient` (`recipients.go:119`)                                          |
-| GET    | `/v1/accounts/{id}`                           | FULLY_FUNCTIONAL | `GetRecipient` (`recipients.go:99`)                                              |
-| GET    | `/v1/quotes/{id}/account-requirements`        | FULLY_FUNCTIONAL | `GetQuoteAccountRequirements` (`quotes.go:95`)                                   |
-| POST   | `/v1/quotes/{id}/account-requirements`        | FULLY_FUNCTIONAL | `RefreshQuoteAccountRequirements` (`quotes.go:158`)                              |
+| GET    | `/v2/accounts`                                | FULLY_FUNCTIONAL | `ListRecipients` (`recipients.go:22`); page envelope + seek cursor fixed v0.18.0 |
+| POST   | `/v1/accounts`                                | FULLY_FUNCTIONAL | `CreateRecipient` (`recipients.go:117`)                                          |
+| GET    | `/v1/accounts/{id}`                           | FULLY_FUNCTIONAL | `GetRecipient` (`recipients.go:97`)                                              |
+| GET    | `/v1/quotes/{id}/account-requirements`        | FULLY_FUNCTIONAL | `GetQuoteAccountRequirements` (`quotes.go:85`)                                   |
+| POST   | `/v1/quotes/{id}/account-requirements`        | FULLY_FUNCTIONAL | `RefreshQuoteAccountRequirements` (`quotes.go:147`)                              |
 | DELETE | `/v1/accounts/{id}`                           | PLANNED          | deactivate recipient                                                             |
 | POST   | `/v1/accounts/{id}/quotes/{id}/compatibility` | PLANNED          | pre-transfer compatibility check                                                 |
 | PATCH  | `/v1/accounts/{id}/confirmations`             | PLANNED          | accept verification mismatch                                                     |
@@ -202,33 +202,33 @@ wise-go migrated in the same shape (live probe 2026-10-16: old path 404s).
 
 | Method | Path                                         | Status           | wise-go                                                        |
 | ------ | -------------------------------------------- | ---------------- | -------------------------------------------------------------- |
-| POST   | `/v1/transfers`                              | FULLY_FUNCTIONAL | `CreateTransfer` (`transfers.go:220`)                          |
-| GET    | `/v1/transfers`                              | FULLY_FUNCTIONAL | `ListTransfers` (`transfers.go:40`)                            |
-| GET    | `/v1/transfers/{id}`                         | FULLY_FUNCTIONAL | `GetTransfer` (`transfers.go:118`)                             |
-| PUT    | `/v1/transfers/{id}/cancel`                  | FULLY_FUNCTIONAL | `CancelTransfer` (`transfers.go:256`)                          |
+| POST   | `/v1/transfers`                              | FULLY_FUNCTIONAL | `CreateTransfer` (`transfers.go:213`)                          |
+| GET    | `/v1/transfers`                              | FULLY_FUNCTIONAL | `ListTransfers` (`transfers.go:32`)                            |
+| GET    | `/v1/transfers/{id}`                         | FULLY_FUNCTIONAL | `GetTransfer` (`transfers.go:116`)                             |
+| PUT    | `/v1/transfers/{id}/cancel`                  | FULLY_FUNCTIONAL | `CancelTransfer` (`transfers.go:252`)                          |
 | POST   | `/v1/transfer-requirements`                  | FULLY_FUNCTIONAL | `ValidateTransferRequirements` (`transfer_requirements.go:20`) |
-| POST   | `/v1/profiles/{id}/transfers/{id}/payments`  | FULLY_FUNCTIONAL | `FundTransfer` (`transfers.go:285`)                            |
-| GET    | `/v1/transfers/{id}/invoices/bankingpartner` | FULLY_FUNCTIONAL | `GetTransferPayoutInfo` (`transfers.go:162`)                   |
-| GET    | `/v1/transfers/{id}/receipt.pdf`             | FULLY_FUNCTIONAL | `GetTransferReceipt` (`transfers.go:139`)                      |
-| GET    | `/v1/transfers/{id}/payments`                | FULLY_FUNCTIONAL | `ListTransferPayments` (`transfers.go:434`)                    |
-| GET    | `/v1/transfers/{id}/us-combined-receipt.pdf` | FULLY_FUNCTIONAL | `GetUSCombinedReceipt` (`transfers.go:509`)                    |
-| GET    | `/v1/transfers/{id}/documents/noc`           | FULLY_FUNCTIONAL | `GetTransferNOC` (`transfers.go:531`)                          |
+| POST   | `/v1/profiles/{id}/transfers/{id}/payments`  | FULLY_FUNCTIONAL | `FundTransfer` (`transfers.go:271`)                            |
+| GET    | `/v1/transfers/{id}/invoices/bankingpartner` | FULLY_FUNCTIONAL | `GetTransferPayoutInfo` (`transfers.go:154`)                   |
+| GET    | `/v1/transfers/{id}/receipt.pdf`             | FULLY_FUNCTIONAL | `GetTransferReceipt` (`transfers.go:129`)                      |
+| GET    | `/v1/transfers/{id}/payments`                | FULLY_FUNCTIONAL | `ListTransferPayments` (`transfers.go:430`)                    |
+| GET    | `/v1/transfers/{id}/us-combined-receipt.pdf` | FULLY_FUNCTIONAL | `GetUSCombinedReceipt` (`transfers.go:500`)                    |
+| GET    | `/v1/transfers/{id}/documents/noc`           | FULLY_FUNCTIONAL | `GetTransferNOC` (`transfers.go:524`)                          |
 
 ### Transfers — third-party (2 operations)
 
 | Method | Path                                           | Status           | wise-go                                                    |
 | ------ | ---------------------------------------------- | ---------------- | ---------------------------------------------------------- |
-| POST   | `/v1/profiles/{id}/third-party-transfers`      | FULLY_FUNCTIONAL | `CreateThirdPartyTransfer` (`third_party_transfers.go:96`) |
-| GET    | `/v1/profiles/{id}/third-party-transfers/{id}` | FULLY_FUNCTIONAL | `GetThirdPartyTransfer` (`third_party_transfers.go:146`)   |
+| POST   | `/v1/profiles/{id}/third-party-transfers`      | FULLY_FUNCTIONAL | `CreateThirdPartyTransfer` (`third_party_transfers.go:92`) |
+| GET    | `/v1/profiles/{id}/third-party-transfers/{id}` | FULLY_FUNCTIONAL | `GetThirdPartyTransfer` (`third_party_transfers.go:143`)   |
 
 ### Webhook subscriptions (9 operations)
 
 | Method | Path                                                              | Status           | wise-go                                                |
 | ------ | ----------------------------------------------------------------- | ---------------- | ------------------------------------------------------ |
-| POST   | `/2027Q1/profiles/{id}/subscriptions`                             | FULLY_FUNCTIONAL | `CreateProfileWebhookSubscription` (`webhooks.go:90`)  |
-| GET    | `/2027Q1/profiles/{id}/subscriptions`                             | FULLY_FUNCTIONAL | `ListProfileWebhookSubscriptions` (`webhooks.go:117`)  |
-| GET    | `/2027Q1/profiles/{id}/subscriptions/{id}`                        | FULLY_FUNCTIONAL | `GetProfileWebhookSubscription` (`webhooks.go:154`)    |
-| DELETE | `/2027Q1/profiles/{id}/subscriptions/{id}`                        | FULLY_FUNCTIONAL | `DeleteProfileWebhookSubscription` (`webhooks.go:187`) |
+| POST   | `/2027Q1/profiles/{id}/subscriptions`                             | FULLY_FUNCTIONAL | `CreateProfileWebhookSubscription` (`webhooks.go:80`)  |
+| GET    | `/2027Q1/profiles/{id}/subscriptions`                             | FULLY_FUNCTIONAL | `ListProfileWebhookSubscriptions` (`webhooks.go:113`)  |
+| GET    | `/2027Q1/profiles/{id}/subscriptions/{id}`                        | FULLY_FUNCTIONAL | `GetProfileWebhookSubscription` (`webhooks.go:150`)    |
+| DELETE | `/2027Q1/profiles/{id}/subscriptions/{id}`                        | FULLY_FUNCTIONAL | `DeleteProfileWebhookSubscription` (`webhooks.go:182`) |
 | POST   | `/applications/{clientKey}/subscriptions`                         | ON_HOLD          | app-level scope decision pending (ROADMAP.md Axis 1)   |
 | GET    | `/applications/{clientKey}/subscriptions`                         | ON_HOLD          | app-level scope decision pending                       |
 | GET    | `/applications/{clientKey}/subscriptions/{id}`                    | ON_HOLD          | app-level scope decision pending                       |
@@ -239,13 +239,13 @@ wise-go migrated in the same shape (live probe 2026-10-16: old path 404s).
 
 | Method | Path                                         | Status           | wise-go                                                |
 | ------ | -------------------------------------------- | ---------------- | ------------------------------------------------------ |
-| GET    | `/2027Q1/one-time-token/status`              | FULLY_FUNCTIONAL | `GetOTTStatus` (`ott.go:231`)                          |
-| POST   | `/2027Q1/one-time-token/sms/trigger`         | FULLY_FUNCTIONAL | `TriggerOTT` (`ott.go:247`, `OTTChannelSMS`)           |
-| POST   | `/2027Q1/one-time-token/sms/verify`          | FULLY_FUNCTIONAL | `VerifyOTT` (`ott.go:279`, `OTTChannelSMS`)            |
-| POST   | `/2027Q1/one-time-token/whatsapp/trigger`    | FULLY_FUNCTIONAL | `TriggerOTT` (`ott.go:247`, `OTTChannelWhatsApp`)      |
-| POST   | `/2027Q1/one-time-token/whatsapp/verify`     | FULLY_FUNCTIONAL | `VerifyOTT` (`ott.go:279`, `OTTChannelWhatsApp`)       |
-| POST   | `/2027Q1/one-time-token/voice/trigger`       | FULLY_FUNCTIONAL | `TriggerOTT` (`ott.go:247`, `OTTChannelVoice`)         |
-| POST   | `/2027Q1/one-time-token/voice/verify`        | FULLY_FUNCTIONAL | `VerifyOTT` (`ott.go:279`, `OTTChannelVoice`)          |
+| GET    | `/2027Q1/one-time-token/status`              | FULLY_FUNCTIONAL | `GetOTTStatus` (`ott.go:220`)                          |
+| POST   | `/2027Q1/one-time-token/sms/trigger`         | FULLY_FUNCTIONAL | `TriggerOTT` (`ott.go:246`, `OTTChannelSMS`)           |
+| POST   | `/2027Q1/one-time-token/sms/verify`          | FULLY_FUNCTIONAL | `VerifyOTT` (`ott.go:248`, `OTTChannelSMS`)            |
+| POST   | `/2027Q1/one-time-token/whatsapp/trigger`    | FULLY_FUNCTIONAL | `TriggerOTT` (`ott.go:246`, `OTTChannelWhatsApp`)      |
+| POST   | `/2027Q1/one-time-token/whatsapp/verify`     | FULLY_FUNCTIONAL | `VerifyOTT` (`ott.go:248`, `OTTChannelWhatsApp`)       |
+| POST   | `/2027Q1/one-time-token/voice/trigger`       | FULLY_FUNCTIONAL | `TriggerOTT` (`ott.go:246`, `OTTChannelVoice`)         |
+| POST   | `/2027Q1/one-time-token/voice/verify`        | FULLY_FUNCTIONAL | `VerifyOTT` (`ott.go:248`, `OTTChannelVoice`)          |
 | POST   | `/application/users/{id}/phone-numbers`      | OUT_OF_SCOPE     | restricted access (client credentials + Wise approval) |
 | DELETE | `/application/users/{id}/phone-numbers/{id}` | OUT_OF_SCOPE     | restricted access (client credentials + Wise approval) |
 
@@ -329,7 +329,7 @@ the plan; bulk payments only on a consumer demand signal).
 | Feature                                                  | Status               | Evidence                                                                                     |
 | -------------------------------------------------------- | -------------------- | -------------------------------------------------------------------------------------------- |
 | `ListTransactionsRequest.Type` filter forwarding         | FULLY_FUNCTIONAL     | `transactions.go:34`; BDD-tested                                                             |
-| Request validation (empty currency, inverted date range) | FULLY_FUNCTIONAL     | `transactions.go:214`; returns `wise.transactions.invalid_request` (`:204`)                  |
+| Request validation (empty currency, inverted date range) | FULLY_FUNCTIONAL     | `transactions.go:269`; returns `wise.transactions.invalid_request` (`:204`)                  |
 | Transaction type classification                          | FULLY_FUNCTIONAL     | `transactions.go:183`; CARD_PAYMENT / CARD_REFUND split fixed 2026-07-18                     |
 | Cross-currency transaction mapping                       | FULLY_FUNCTIONAL     | `transactions.go:141` `mapExchange`; uses transaction currency, not request currency         |
 | `Transaction.Exchange` (`*TransactionExchange`)          | FULLY_FUNCTIONAL     | `types.go:118`; nil for non-conversion transactions                                          |
@@ -360,28 +360,30 @@ the plan; bulk payments only on a consumer demand signal).
 
 ## Error handling
 
-| Feature                                                                        | Status           | Evidence                                                                                                                        |
-| ------------------------------------------------------------------------------ | ---------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `APIError` base type                                                           | FULLY_FUNCTIONAL | `errors.go:251`; embeds into all subtypes; carries `Headers` (`:252`) and `Details` (`:259`)                                    |
-| `BadRequestError` (HTTP 400)                                                   | FULLY_FUNCTIONAL | `errors.go:435`; granular reason codes arrive in `Details`                                                                      |
-| `RateLimitError` (HTTP 429) with `RetryAfter`                                  | FULLY_FUNCTIONAL | `errors.go:330`; parses delta-seconds + HTTP-date                                                                               |
-| `RateLimitError.RateLimitedBy` (429 header)                                    | FULLY_FUNCTIONAL | `errors.go:334`; captures `X-Rate-Limited-By` header                                                                            |
-| `AuthError` (HTTP 401, 403)                                                    | FULLY_FUNCTIONAL | `errors.go:363`                                                                                                                 |
-| `SCAChallengeError` (403 + 2FA headers, v0.6.0)                                | FULLY_FUNCTIONAL | `errors.go:379`; `TwoFAApprovalToken()` returns the OTT                                                                         |
-| `WithSCAApprovalToken` option (v0.6.0)                                         | FULLY_FUNCTIONAL | `options.go:161`; sends cleared OTT as `x-2fa-approval`                                                                         |
-| `NotFoundError` (HTTP 404)                                                     | FULLY_FUNCTIONAL | `errors.go:416`                                                                                                                 |
-| `ServerError` (HTTP 5xx)                                                       | FULLY_FUNCTIONAL | `errors.go:449`                                                                                                                 |
-| `ErrorCode()` / `ErrorFamily()` / `IsRetryable()`                              | FULLY_FUNCTIONAL | All implement go-error-family interfaces                                                                                        |
-| `errors.AsType` matching                                                       | FULLY_FUNCTIONAL | Demonstrated in README; tested                                                                                                  |
-| `APIError.Details` structured error envelope                                   | FULLY_FUNCTIONAL | `errors.go:261`; Wise's `errors[].code`/`message` per entry, wire order                                                         |
-| `WiseErrorCode` open enum (14 documented codes)                                | FULLY_FUNCTIONAL | `errors.go:201`; unknown wire values pass through                                                                               |
-| Curated code sentinels (11) + `APIError.Is`                                    | FULLY_FUNCTIONAL | `ErrNotValid` (`errors.go:125`) ... `Is` (`errors.go:316`) matches `Details` codes through any wrap                             |
-| `APIError.HasCode(WiseErrorCode)`                                              | FULLY_FUNCTIONAL | `errors.go:292`; open-enum matcher for uncurated codes                                                                          |
-| Subtypes unwrap to `APIError` (`match.go`)                                     | FULLY_FUNCTIONAL | `Unwrap` on all six subtypes; `errors.AsType[*APIError]` reaches every status class through any wrap chain                      |
-| Package matchers: `HasCode`, `Code`, `IsNotFound`, `IsRetryable`, `RetryAfter` | FULLY_FUNCTIONAL | `match.go`; chain-aware, no type extraction; `IsRetryable` is the client's own retry predicate                                  |
-| `wise_code` in `ErrorContext()`                                                | FULLY_FUNCTIONAL | `errors.go:280` (APIError) and `errors.go:345` (RateLimitError); first granular code                                            |
-| Granular-code reference doc                                                    | FULLY_FUNCTIONAL | `docs/error-codes.md`; code, sentinel, status context, retry guidance                                                           |
-| Context wraps carry a stack trace (`samber/oops`)                              | FULLY_FUNCTIONAL | `oops.Wrapf`/`oops.Errorf`/`oops.New` at every construction site; sentinels stay comparable via `newSentinel` (`errors.go:172`) |
+| Feature                                                                        | Status                                                                               | Evidence                                                                                                                        |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| `APIError` base type                                                           | FULLY_FUNCTIONAL                                                                     | `errors.go:251`; embeds into all subtypes; carries `Headers` (`:252`) and `Details` (`:259`)                                    |
+| `BadRequestError` (HTTP 400)                                                   | FULLY_FUNCTIONAL                                                                     | `errors.go:435`; granular reason codes arrive in `Details`                                                                      |
+| `RateLimitError` (HTTP 429) with `RetryAfter`                                  | FULLY_FUNCTIONAL                                                                     | `errors.go:330`; parses delta-seconds + HTTP-date                                                                               |
+| `RateLimitError.RateLimitedBy` (429 header)                                    | FULLY_FUNCTIONAL                                                                     | `errors.go:334`; captures `X-Rate-Limited-By` header                                                                            |
+| `AuthError` (HTTP 401, 403)                                                    | FULLY_FUNCTIONAL                                                                     | `errors.go:363`                                                                                                                 |
+| `SCAChallengeError` (403 + 2FA headers, v0.6.0)                                | FULLY_FUNCTIONAL                                                                     | `errors.go:379`; `TwoFAApprovalToken()` returns the OTT                                                                         |
+| `WithSCAApprovalToken` option (v0.6.0)                                         | FULLY_FUNCTIONAL                                                                     | `options.go:161`; sends cleared OTT as `x-2fa-approval`                                                                         |
+| `NotFoundError` (HTTP 404)                                                     | FULLY_FUNCTIONAL                                                                     | `errors.go:416`                                                                                                                 |
+| `ServerError` (HTTP 5xx)                                                       | FULLY_FUNCTIONAL                                                                     | `errors.go:832`                                                                                                                 |
+| `ErrorCode()` / `ErrorFamily()` / `IsRetryable()`                              | FULLY_FUNCTIONAL                                                                     | All implement go-error-family interfaces                                                                                        |
+| `errors.AsType` matching                                                       | FULLY_FUNCTIONAL                                                                     | Demonstrated in README; tested                                                                                                  |
+| `APIError.Details` structured error envelope                                   | FULLY_FUNCTIONAL                                                                     | `errors.go:261`; Wise's `errors[].code`/`message` per entry, wire order                                                         |
+| `WiseErrorCode` open enum (14 documented codes)                                | FULLY_FUNCTIONAL                                                                     | `errors.go:201`; unknown wire values pass through                                                                               |
+| Curated code sentinels (11) + `APIError.Is`                                    | FULLY_FUNCTIONAL                                                                     | `ErrNotValid` (`errors.go:430`) ... `Is` (`errors.go:699`) matches `Details` codes through any wrap                             |
+| `APIError.HasCode(WiseErrorCode)`                                              | FULLY_FUNCTIONAL                                                                     | `errors.go:292`; open-enum matcher for uncurated codes                                                                          |
+| Subtypes unwrap to `APIError` (`match.go`)                                     | FULLY_FUNCTIONAL                                                                     | `Unwrap` on all six subtypes; `errors.AsType[*APIError]` reaches every status class through any wrap chain                      |
+| Package matchers: `HasCode`, `Code`, `IsNotFound`, `IsRetryable`, `RetryAfter` | FULLY_FUNCTIONAL                                                                     | `match.go`; chain-aware, no type extraction; `IsRetryable` is the client's own retry predicate                                  |
+| SDK failure catalog: 59 `CatalogEntry` sentinels                               | FULLY_FUNCTIONAL                                                                     | `errors.go`; named, coded, classified; runtime errors derive via `newCoded`/`wrapCoded` and match by `errors.Is`                |
+| `CatalogEntry` interface (coded + classified)                                  | FULLY_FUNCTIONAL                                                                     | `errors.go`; the only input `newCoded`/`wrapCoded` accept, so no string code can be minted                                      |
+| FULLY_FUNCTIONAL                                                               | `errors.go:280` (APIError) and `errors.go:345` (RateLimitError); first granular code |                                                                                                                                 |
+| Granular-code reference doc                                                    | FULLY_FUNCTIONAL                                                                     | `docs/error-codes.md`; code, sentinel, status context, retry guidance                                                           |
+| Context wraps carry a stack trace (`samber/oops`)                              | FULLY_FUNCTIONAL                                                                     | `oops.Wrapf`/`oops.Errorf`/`oops.New` at every construction site; sentinels stay comparable via `newSentinel` (`errors.go:403`) |
 
 ## Type system
 
@@ -396,7 +398,7 @@ the plan; bulk payments only on a consumer demand signal).
 | `InvestmentState` typed enum                          | FULLY_FUNCTIONAL | `types.go:154`; used for balance filtering (`balances.go:44`)                             |
 | `DetailType` typed enum + constants                   | FULLY_FUNCTIONAL | `transactions.go:165`; typed filter for `ListTransactionsRequest.Type`                    |
 | `OneTimeToken` typed credential (unreleased)          | FULLY_FUNCTIONAL | `ott.go:39`; `NewOneTimeToken` validates; typed on every OTT-taking surface               |
-| `OTTAction` open enum (unreleased)                    | FULLY_FUNCTIONAL | `ott.go:155`; `OTTStatus.ActionType` (was bare `string`)                                  |
+| `OTTAction` open enum (unreleased)                    | FULLY_FUNCTIONAL | `ott.go:154`; `OTTStatus.ActionType` (was bare `string`)                                  |
 | Enum casing normalization (lowercase SDK values)      | FULLY_FUNCTIONAL | `BalanceType` normalized; `ProfileType`/`TransactionType` already lowercase               |
 
 ## Wire format hardening
@@ -416,7 +418,7 @@ the plan; bulk payments only on a consumer demand signal).
 | `VerifyWebhookSignature` (RSA-SHA256 over raw body)     | FULLY_FUNCTIONAL | `webhooks.go:62`; valid/tampered/wrong-key/malformed/empty/5 MiB tested                               |
 | `HeaderWebhookSignature` / `HeaderDeliveryID` constants | FULLY_FUNCTIONAL | `webhooks.go:22,24`; delivery-dedup guidance in README Webhooks section                               |
 | `ClearSCAChallenge` convenience loop                    | FULLY_FUNCTIONAL | `ott.go:323`; triggers, prompts via callback, verifies, repeats until every challenge passed          |
-| `OTTChannel` typed channel enum                         | FULLY_FUNCTIONAL | `ott.go:55`; single lowercase-wire → UPPERCASE-challenge-type mapping                                 |
+| `OTTChannel` typed channel enum                         | FULLY_FUNCTIONAL | `ott.go:54`; single lowercase-wire → UPPERCASE-challenge-type mapping                                 |
 | OTT secrecy: token never in error strings               | FULLY_FUNCTIONAL | `SCAChallengeError.Error()` reports `token issued: true/false` only; value via `TwoFAApprovalToken()` |
 
 ## Build & tooling

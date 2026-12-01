@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"time"
 
-	errorfamily "github.com/larsartmann/go-error-family"
 	"github.com/larsartmann/wise-go/internal/raw"
 	"github.com/samber/oops"
 )
@@ -31,7 +30,7 @@ func (c *Client) GetMultiCurrencyAccount(
 	ctx context.Context,
 	profileID ProfileID,
 ) (*MultiCurrencyAccount, error) {
-	if err := requireID(profileID, errorCodeAccountInvalidRequest, "profileID"); err != nil {
+	if err := requireID(profileID, ErrAccountInvalidRequest, "profileID"); err != nil {
 		return nil, err
 	}
 
@@ -54,18 +53,18 @@ func (c *Client) GetMultiCurrencyAccount(
 func mapMultiCurrencyAccount(account raw.MultiCurrencyAccount) (MultiCurrencyAccount, error) {
 	created, err := parseWiseTimestamp(account.CreationTime)
 	if err != nil {
-		return MultiCurrencyAccount{}, errorfamily.WrapCorruption(
+		return MultiCurrencyAccount{}, wrapCoded(
 			err,
-			errorCodeAccountParseCreationTime,
+			ErrAccountParseCreationTime,
 			fmt.Sprintf("parse creationTime %q", account.CreationTime),
 		)
 	}
 
 	modified, err := parseWiseTimestamp(account.ModificationTime)
 	if err != nil {
-		return MultiCurrencyAccount{}, errorfamily.WrapCorruption(
+		return MultiCurrencyAccount{}, wrapCoded(
 			err,
-			errorCodeAccountParseModificationTime,
+			ErrAccountParseModificationTime,
 			fmt.Sprintf("parse modificationTime %q", account.ModificationTime),
 		)
 	}
@@ -163,7 +162,7 @@ func (c *Client) GetBankAccountDetails(
 	ctx context.Context,
 	id AccountDetailsID,
 ) (*AccountDetails, error) {
-	if err := requireID(id, errorCodeAccountDetailsInvalidRequest, "id"); err != nil {
+	if err := requireID(id, ErrAccountDetailsInvalidRequest, "id"); err != nil {
 		return nil, err
 	}
 
@@ -186,9 +185,9 @@ func (c *Client) GetBankAccountDetails(
 func mapAccountDetails(detail raw.AccountDetails) (AccountDetails, error) {
 	members := countIdentificationMembers(detail.AccountIdentification)
 	if members != 1 {
-		return AccountDetails{}, errorfamily.WrapCorruption(
+		return AccountDetails{}, wrapCoded(
 			ErrAccountIdentificationCardinality,
-			errorCodeAccountDetailsParseIdentification,
+			ErrAccountDetailsParseIdentification,
 			fmt.Sprintf("expected exactly one identification member, found %d (country %q)", members, detail.Country),
 		)
 	}

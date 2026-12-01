@@ -8,7 +8,6 @@ import (
 	"strings"
 	"time"
 
-	errorfamily "github.com/larsartmann/go-error-family"
 	"github.com/larsartmann/wise-go/internal/raw"
 	"github.com/samber/oops"
 )
@@ -94,7 +93,7 @@ func (c *Client) listTransfersPage(
 	for _, t := range transfers {
 		mapped, mapErr := mapTransfer(t)
 		if mapErr != nil {
-			return nil, errorfamily.WrapCorruption(mapErr, errorCodeTransferMap,
+			return nil, wrapCoded(mapErr, ErrTransferMap,
 				fmt.Sprintf("map transfer %d", t.ID))
 		}
 
@@ -120,7 +119,7 @@ func (c *Client) GetTransfer(ctx context.Context, transferID TransferID) (*Trans
 
 	var transfer raw.Transfer
 
-	if err := fetchByID(ctx, c, transferID, "transfer", errorCodeTransferInvalidRequest, path, &transfer); err != nil {
+	if err := fetchByID(ctx, c, transferID, "transfer", ErrTransferInvalidRequest, path, &transfer); err != nil {
 		return nil, err
 	}
 
@@ -138,7 +137,7 @@ func (c *Client) GetTransfer(ctx context.Context, transferID TransferID) (*Trans
 // regions.
 func (c *Client) GetTransferReceipt(ctx context.Context, transferID TransferID) ([]byte, error) {
 	// art-dupl:accept requireID guard and the per-endpoint path literal are the deliberate two-idiom validation convention; an abstraction would take more parameters than it saves lines
-	if err := requireID(transferID, errorCodeTransferInvalidRequest, "transferID"); err != nil {
+	if err := requireID(transferID, ErrTransferInvalidRequest, "transferID"); err != nil {
 		return nil, err
 	}
 
@@ -160,7 +159,7 @@ func (c *Client) GetTransferReceipt(ctx context.Context, transferID TransferID) 
 // MT103 is nil when no SWIFT message exists for the transfer. The endpoint
 // is not SCA-protected.
 func (c *Client) GetTransferPayoutInfo(ctx context.Context, transferID TransferID) (*TransferPayoutInfo, error) {
-	if err := requireID(transferID, errorCodeTransferInvalidRequest, "transferID"); err != nil {
+	if err := requireID(transferID, ErrTransferInvalidRequest, "transferID"); err != nil {
 		return nil, err
 	}
 
@@ -182,15 +181,15 @@ func (c *Client) GetTransferPayoutInfo(ctx context.Context, transferID TransferI
 }
 
 func (r CreateTransferRequest) validate() error {
-	if err := requireID(r.QuoteID, errorCodeTransferInvalidRequest, "quoteID"); err != nil {
+	if err := requireID(r.QuoteID, ErrTransferInvalidRequest, "quoteID"); err != nil {
 		return err
 	}
 
-	if err := requireID(r.TargetAccount, errorCodeTransferInvalidRequest, "targetAccount"); err != nil {
+	if err := requireID(r.TargetAccount, ErrTransferInvalidRequest, "targetAccount"); err != nil {
 		return err
 	}
 
-	if err := requireID(r.CustomerTransactionID, errorCodeTransferInvalidRequest, "customerTransactionId"); err != nil {
+	if err := requireID(r.CustomerTransactionID, ErrTransferInvalidRequest, "customerTransactionId"); err != nil {
 		return err
 	}
 
@@ -254,7 +253,7 @@ func (c *Client) CreateTransfer(
 // if it has not been processed (not in funds_converted or later state) and
 // has no processing problems. Cancellation is final.
 func (c *Client) CancelTransfer(ctx context.Context, transferID TransferID) (*Transfer, error) {
-	if err := requireID(transferID, errorCodeTransferInvalidRequest, "transferID"); err != nil {
+	if err := requireID(transferID, ErrTransferInvalidRequest, "transferID"); err != nil {
 		return nil, err
 	}
 
@@ -288,11 +287,11 @@ func (c *Client) FundTransfer(
 	transferID TransferID,
 ) (*FundTransferResult, error) {
 	// art-dupl:accept paired requireID guards and the per-endpoint path literal are the deliberate two-idiom validation convention; an abstraction would take more parameters than it saves lines
-	if err := requireID(profileID, errorCodeTransferInvalidRequest, "profileID"); err != nil {
+	if err := requireID(profileID, ErrTransferInvalidRequest, "profileID"); err != nil {
 		return nil, err
 	}
 
-	if err := requireID(transferID, errorCodeTransferInvalidRequest, "transferID"); err != nil {
+	if err := requireID(transferID, ErrTransferInvalidRequest, "transferID"); err != nil {
 		return nil, err
 	}
 
@@ -322,9 +321,9 @@ func mapFundTransferResult(funding raw.FundingResponse) (FundTransferResult, err
 		string(FundingTypeTrustedPreFundTx):   FundingTypeTrustedPreFundTx,
 	}, funding.Type, "funding type")
 	if err != nil {
-		return FundTransferResult{}, errorfamily.WrapCorruption(
+		return FundTransferResult{}, wrapCoded(
 			err,
-			errorCodeFundingParseType,
+			ErrFundingParseType,
 			fmt.Sprintf("parse funding type %q", funding.Type),
 		)
 	}
@@ -335,9 +334,9 @@ func mapFundTransferResult(funding raw.FundingResponse) (FundTransferResult, err
 		string(FundingStatusRejected):  FundingStatusRejected,
 	}, funding.Status, "funding status")
 	if err != nil {
-		return FundTransferResult{}, errorfamily.WrapCorruption(
+		return FundTransferResult{}, wrapCoded(
 			err,
-			errorCodeFundingParseStatus,
+			ErrFundingParseStatus,
 			fmt.Sprintf("parse funding status %q (type %q)", funding.Status, funding.Type),
 		)
 	}
@@ -435,7 +434,7 @@ func (c *Client) ListTransferPayments(
 	ctx context.Context,
 	transferID TransferID,
 ) ([]TransferPayment, error) {
-	if err := requireID(transferID, errorCodeTransferInvalidRequest, "transferID"); err != nil {
+	if err := requireID(transferID, ErrTransferInvalidRequest, "transferID"); err != nil {
 		return nil, err
 	}
 
@@ -463,27 +462,27 @@ func (c *Client) ListTransferPayments(
 func mapTransferPayment(payment raw.TransferPayment) (TransferPayment, error) {
 	created, err := parseWiseTimestamp(payment.TimeCreated)
 	if err != nil {
-		return TransferPayment{}, errorfamily.WrapCorruption(
+		return TransferPayment{}, wrapCoded(
 			err,
-			errorCodeTransferParsePaymentCreated,
+			ErrTransferParsePaymentCreated,
 			fmt.Sprintf("parse timeCreated %q", payment.TimeCreated),
 		)
 	}
 
 	updated, err := parseWiseTimestamp(payment.TimeUpdated)
 	if err != nil {
-		return TransferPayment{}, errorfamily.WrapCorruption(
+		return TransferPayment{}, wrapCoded(
 			err,
-			errorCodeTransferParsePaymentUpdated,
+			ErrTransferParsePaymentUpdated,
 			fmt.Sprintf("parse timeUpdated %q", payment.TimeUpdated),
 		)
 	}
 
 	currency, err := NewCurrency(payment.Currency)
 	if err != nil {
-		return TransferPayment{}, errorfamily.WrapCorruption(
+		return TransferPayment{}, wrapCoded(
 			err,
-			errorCodeTransferParsePaymentCurrency,
+			ErrTransferParsePaymentCurrency,
 			fmt.Sprintf("currency %q", payment.Currency),
 		)
 	}
@@ -508,7 +507,7 @@ func mapTransferPayment(payment raw.TransferPayment) (TransferPayment, error) {
 // issued yet", not a hard failure.
 func (c *Client) GetUSCombinedReceipt(ctx context.Context, transferID TransferID) ([]byte, error) {
 	// art-dupl:accept requireID guard and the per-endpoint path literal are the deliberate two-idiom validation convention; an abstraction would take more parameters than it saves lines
-	if err := requireID(transferID, errorCodeTransferInvalidRequest, "transferID"); err != nil {
+	if err := requireID(transferID, ErrTransferInvalidRequest, "transferID"); err != nil {
 		return nil, err
 	}
 
@@ -530,7 +529,7 @@ func (c *Client) GetUSCombinedReceipt(ctx context.Context, transferID TransferID
 // outgoing_payment_sent; treat that as "not issued yet", not a hard failure.
 func (c *Client) GetTransferNOC(ctx context.Context, transferID TransferID) ([]byte, error) {
 	// art-dupl:accept requireID guard and the per-endpoint path literal are the deliberate two-idiom validation convention; an abstraction would take more parameters than it saves lines
-	if err := requireID(transferID, errorCodeTransferInvalidRequest, "transferID"); err != nil {
+	if err := requireID(transferID, ErrTransferInvalidRequest, "transferID"); err != nil {
 		return nil, err
 	}
 

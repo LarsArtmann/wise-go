@@ -8,7 +8,6 @@ import (
 	"strings"
 	"time"
 
-	errorfamily "github.com/larsartmann/go-error-family"
 	"github.com/larsartmann/wise-go/internal/raw"
 	"github.com/samber/oops"
 )
@@ -38,7 +37,7 @@ type OneTimeToken string
 // credential must never be silently trimmed.
 func NewOneTimeToken(value string) (OneTimeToken, error) {
 	if strings.TrimSpace(value) == "" {
-		return "", errorfamily.NewRejection(errorCodeOTTInvalidRequest,
+		return "", newCoded(ErrOTTInvalidRequest,
 			"one-time token is required — the OTT issued in the x-2fa-approval header "+
 				"of the SCA challenge")
 	}
@@ -256,7 +255,7 @@ func (c *Client) TriggerOTT(ctx context.Context, ott OneTimeToken, channel OTTCh
 	}
 
 	if !isPhoneChannel(channel) {
-		return nil, errorfamily.NewRejection(errorCodeOTTInvalidRequest,
+		return nil, newCoded(ErrOTTInvalidRequest,
 			fmt.Sprintf("channel must be one of sms, whatsapp, voice — got %q", channel))
 	}
 
@@ -287,8 +286,8 @@ func (c *Client) VerifyOTT(
 	}
 
 	if !isPhoneChannel(channel) {
-		return nil, errorfamily.NewRejection(
-			errorCodeOTTInvalidRequest,
+		return nil, newCoded(
+			ErrOTTInvalidRequest,
 			fmt.Sprintf(
 				"channel must be one of sms, whatsapp, voice — got %q",
 				channel,
@@ -297,7 +296,7 @@ func (c *Client) VerifyOTT(
 	}
 
 	if otpCode == "" {
-		return nil, errorfamily.NewRejection(errorCodeOTTInvalidRequest,
+		return nil, newCoded(ErrOTTInvalidRequest,
 			"otpCode is required — trigger the challenge first and submit the code it delivered")
 	}
 
@@ -332,7 +331,7 @@ func (c *Client) ClearSCAChallenge(
 	code OTTCodeProvider,
 ) (*OTTStatus, error) {
 	if code == nil {
-		return nil, errorfamily.NewRejection(errorCodeOTTInvalidRequest,
+		return nil, newCoded(ErrOTTInvalidRequest,
 			"code provider is required — ClearSCAChallenge needs the OTP only the user can supply")
 	}
 
@@ -373,7 +372,7 @@ func (c *Client) ClearSCAChallenge(
 		}
 	}
 
-	return nil, errorfamily.NewRejection(errorCodeOTTUncleared,
+	return nil, newCoded(ErrOTTUncleared,
 		fmt.Sprintf("one-time token still has required challenges after %d verify rounds — "+
 			"inspect the status with GetOTTStatus and clear the rest manually", maxOTTClearRounds))
 }
@@ -381,7 +380,7 @@ func (c *Client) ClearSCAChallenge(
 // rejectionUnsupportedChallenge builds the Rejection for a challenge the
 // channel cannot satisfy, naming every way the challenge CAN be cleared so
 // the operator can pick one.
-func rejectionUnsupportedChallenge(challenge OTTChallenge, channel OTTChannel) *errorfamily.Error {
+func rejectionUnsupportedChallenge(challenge OTTChallenge, channel OTTChannel) error {
 	types := make([]string, 0, 1+len(challenge.Alternatives))
 
 	types = append(types, string(challenge.Primary.Type))
@@ -389,7 +388,7 @@ func rejectionUnsupportedChallenge(challenge OTTChallenge, channel OTTChannel) *
 		types = append(types, string(alt.Type))
 	}
 
-	return errorfamily.NewRejection(errorCodeOTTChannelUnsupported,
+	return newCoded(ErrOTTChannelUnsupported,
 		fmt.Sprintf("challenge of type %s cannot be cleared over the %s channel "+
 			"(available for this challenge: %v) — clear it in the Wise web app by viewing a statement, "+
 			"or verify a different channel",
@@ -399,7 +398,7 @@ func rejectionUnsupportedChallenge(challenge OTTChallenge, channel OTTChannel) *
 // requireOTT rejects an absent one-time token before any request is made.
 func requireOTT(ott OneTimeToken) error {
 	if ott.IsZero() {
-		return errorfamily.NewRejection(errorCodeOTTInvalidRequest,
+		return newCoded(ErrOTTInvalidRequest,
 			"ott is required — the one-time token issued in the x-2fa-approval header of the SCA challenge")
 	}
 
@@ -416,7 +415,7 @@ func toOTTStatus(response raw.OTTResponse) (*OTTStatus, error) {
 	for _, wire := range properties.Challenges {
 		alternatives, err := parseOTTAlternatives(wire.Alternatives)
 		if err != nil {
-			return nil, errorfamily.WrapCorruption(err, errorCodeOTTDecode,
+			return nil, wrapCoded(err, ErrOTTDecode,
 				"decode one-time-token challenges")
 		}
 

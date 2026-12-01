@@ -5,7 +5,6 @@ import (
 	"fmt"
 
 	id "github.com/larsartmann/go-branded-id"
-	errorfamily "github.com/larsartmann/go-error-family"
 	"github.com/larsartmann/wise-go/internal/raw"
 	"github.com/samber/oops"
 )
@@ -16,7 +15,7 @@ func (c *Client) GetProfile(ctx context.Context, profileID ProfileID) (*Profile,
 
 	var profile raw.Profile
 
-	if err := fetchByID(ctx, c, profileID, "profile", errorCodeProfileInvalidRequest, path, &profile); err != nil {
+	if err := fetchByID(ctx, c, profileID, "profile", ErrProfileInvalidRequest, path, &profile); err != nil {
 		return nil, err
 	}
 
@@ -58,18 +57,18 @@ func mapProfile(p raw.Profile) (Profile, error) {
 
 	createdAt, err := parseWiseTimestamp(p.CreatedAt)
 	if err != nil {
-		return Profile{}, errorfamily.WrapCorruption(
+		return Profile{}, wrapCoded(
 			err,
-			errorCodeProfileParseCreatedAt,
+			ErrProfileParseCreatedAt,
 			fmt.Sprintf("parse created_at %q", p.CreatedAt),
 		)
 	}
 
 	profileType, err := parseProfileType(p.Type)
 	if err != nil {
-		return Profile{}, errorfamily.WrapCorruption(
+		return Profile{}, wrapCoded(
 			err,
-			errorCodeProfileParseType,
+			ErrProfileParseType,
 			fmt.Sprintf("parse type %q", p.Type),
 		)
 	}

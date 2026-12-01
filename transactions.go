@@ -7,7 +7,6 @@ import (
 	"time"
 
 	id "github.com/larsartmann/go-branded-id"
-	errorfamily "github.com/larsartmann/go-error-family"
 	"github.com/larsartmann/wise-go/internal/raw"
 	"github.com/samber/oops"
 )
@@ -97,8 +96,8 @@ func mapTransaction(
 	}
 
 	if statementID == "" {
-		return Transaction{}, errorfamily.NewCorruption(
-			errorCodeTransactionIDMissing,
+		return Transaction{}, newCoded(
+			ErrTransactionIDMissing,
 			fmt.Sprintf(
 				"statement row has neither transactionId nor referenceNumber (profileID=%d balanceID=%d currency=%s date=%q)",
 				profileID.Get(),
@@ -111,7 +110,7 @@ func mapTransaction(
 
 	date, err := parseWiseTimestamp(t.Date)
 	if err != nil {
-		return Transaction{}, errorfamily.WrapCorruption(err, errorCodeTransactionParseDate,
+		return Transaction{}, wrapCoded(err, ErrTransactionParseDate,
 			fmt.Sprintf("parse date %q for profileID=%d balanceID=%d currency=%s",
 				t.Date, profileID.Get(), balanceID.Get(), currency))
 	}
@@ -265,18 +264,16 @@ func creditOrDebit(totalCents int64) TransactionType {
 	return TransactionTypeDebit
 }
 
-const invalidRequestCode = errorCodeTransactionsInvalidRequest
-
 // validate checks the request for client-side errors before hitting the API,
 // failing fast with a clear rejection instead of an opaque API error.
 func (r ListTransactionsRequest) validate() error {
 	if r.Currency == "" {
-		return errorfamily.NewRejection(invalidRequestCode, "currency is required")
+		return newCoded(ErrTransactionsInvalidRequest, "currency is required")
 	}
 
 	if r.From.After(r.To) {
-		return errorfamily.NewRejection(
-			invalidRequestCode,
+		return newCoded(
+			ErrTransactionsInvalidRequest,
 			"intervalStart must not be after intervalEnd",
 		)
 	}
@@ -378,35 +375,35 @@ func (c *Client) GetStatement(ctx context.Context, req GetStatementRequest) ([]b
 }
 
 func (r GetStatementRequest) validate() error {
-	if err := requireID(r.ProfileID, invalidRequestCode, "profileID"); err != nil {
+	if err := requireID(r.ProfileID, ErrTransactionsInvalidRequest, "profileID"); err != nil {
 		return err
 	}
 
-	if err := requireID(r.BalanceID, invalidRequestCode, "balanceID"); err != nil {
+	if err := requireID(r.BalanceID, ErrTransactionsInvalidRequest, "balanceID"); err != nil {
 		return err
 	}
 
 	if r.Currency == "" {
-		return errorfamily.NewRejection(invalidRequestCode, "currency is required")
+		return newCoded(ErrTransactionsInvalidRequest, "currency is required")
 	}
 
 	if r.From.After(r.To) {
-		return errorfamily.NewRejection(
-			invalidRequestCode,
+		return newCoded(
+			ErrTransactionsInvalidRequest,
 			"intervalStart must not be after intervalEnd",
 		)
 	}
 
 	if r.To.Sub(r.From) > maxStatementInterval {
-		return errorfamily.NewRejection(
-			invalidRequestCode,
+		return newCoded(
+			ErrTransactionsInvalidRequest,
 			"statement interval must not exceed 469 days; split longer periods into multiple requests",
 		)
 	}
 
 	if !isKnownStatementFormat(r.Format) {
-		return errorfamily.NewRejection(
-			invalidRequestCode,
+		return newCoded(
+			ErrTransactionsInvalidRequest,
 			fmt.Sprintf("unknown statement format %q (want csv, pdf, xlsx, xml, mt940, or qif)", r.Format),
 		)
 	}

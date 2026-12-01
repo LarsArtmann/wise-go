@@ -8,6 +8,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- Every typed error now unwraps to its `APIError`:
+  `errors.AsType[*APIError]` reaches the status, headers and `Details` of
+  every status class through any wrap chain. In an if/else chain, test
+  `*APIError` last.
+- `NewCurrency` and `ParseWebhookPublicKey` return classified, coded
+  Rejections (`ErrCurrencyInvalidLength`, `ErrCurrencyInvalidCharacters`,
+  `ErrWebhookKeyNoPEMBlock`, `ErrWebhookKeyNotRSA`) instead of uncoded
+  errors. Message text is unchanged; `Error()` now carries the
+  `[rejection:wise.*]` prefix every other SDK error has.
 - Error construction moved to `samber/oops` (ADR 004): every contextual wrap
   the SDK adds is an `oops.Wrapf` layer with a stack trace, and new errors are
   built with `oops.Errorf`/`oops.New`. Message text is unchanged and
@@ -18,9 +27,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
-- Every typed error now unwraps to its `APIError`: `errors.AsType[*APIError]`
-  reaches the status, headers and `Details` of every status class through any
-  wrap chain. In an if/else chain, test `*APIError` last.
+- SDK failure catalog: 59 named, exported, matchable entries
+  (`ErrBalanceInvalidRequest`, `ErrResponseDecode`, ...) of the new
+  `CatalogEntry` type replace the private `wise.*` code constants. Consumers
+  match by name with `errors.Is` instead of string-comparing
+  `errorfamily.Code(err)`.
 - Package-level matchers in `match.go`: `HasCode(err, code)` and
   `Code(err)` for any granular Wise code, `IsNotFound(err)` (404 by status,
   so it catches empty bodies the `ErrResourceNotFound` sentinel needs a code

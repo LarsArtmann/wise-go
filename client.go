@@ -10,7 +10,6 @@ import (
 	"net/http"
 	"time"
 
-	errorfamily "github.com/larsartmann/go-error-family"
 	"github.com/larsartmann/go-retry"
 	"github.com/samber/oops"
 )
@@ -312,9 +311,9 @@ func (c *Client) request(
 
 	if target != nil {
 		if err := jsonDecode(resp, target); err != nil {
-			return errorfamily.WrapCorruption(
+			return wrapCoded(
 				err,
-				errorCodeResponseDecode,
+				ErrResponseDecode,
 				"decode response from "+fullURL,
 			)
 		}

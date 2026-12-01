@@ -5,7 +5,6 @@ import (
 	"fmt"
 
 	id "github.com/larsartmann/go-branded-id"
-	errorfamily "github.com/larsartmann/go-error-family"
 	"github.com/larsartmann/wise-go/internal/raw"
 	"github.com/samber/oops"
 )
@@ -65,11 +64,11 @@ func (c *Client) GetBalance(
 	balanceID BalanceID,
 ) (*Balance, error) {
 	// art-dupl:accept paired requireID guards and the per-endpoint path literal are the deliberate two-idiom validation convention; an abstraction would take more parameters than it saves lines
-	if err := requireID(profileID, errorCodeBalanceInvalidRequest, "profileID"); err != nil {
+	if err := requireID(profileID, ErrBalanceInvalidRequest, "profileID"); err != nil {
 		return nil, err
 	}
 
-	if err := requireID(balanceID, errorCodeBalanceInvalidRequest, "balanceID"); err != nil {
+	if err := requireID(balanceID, ErrBalanceInvalidRequest, "balanceID"); err != nil {
 		return nil, err
 	}
 
@@ -153,23 +152,23 @@ func (c *Client) CreateBalance(ctx context.Context, req CreateBalanceRequest) (*
 }
 
 func (r CreateBalanceRequest) validate() error {
-	if err := requireID(r.ProfileID, errorCodeBalanceInvalidRequest, "profileID"); err != nil {
+	if err := requireID(r.ProfileID, ErrBalanceInvalidRequest, "profileID"); err != nil {
 		return err
 	}
 
 	if _, err := NewCurrency(string(r.Currency)); err != nil {
-		return errorfamily.NewRejection(errorCodeBalanceInvalidRequest, "currency is required")
+		return newCoded(ErrBalanceInvalidRequest, "currency is required")
 	}
 
 	if r.Type != BalanceTypeStandard && r.Type != BalanceTypeSavings {
-		return errorfamily.NewRejection(
-			errorCodeBalanceInvalidRequest,
+		return newCoded(
+			ErrBalanceInvalidRequest,
 			"type must be BalanceTypeStandard or BalanceTypeSavings",
 		)
 	}
 
 	if r.Type == BalanceTypeSavings && r.Name == "" {
-		return errorfamily.NewRejection(errorCodeBalanceInvalidRequest, "name is required for savings balances")
+		return newCoded(ErrBalanceInvalidRequest, "name is required for savings balances")
 	}
 
 	return nil
@@ -198,12 +197,12 @@ func (c *Client) GetTotalFunds(
 	profileID ProfileID,
 	currency Currency,
 ) (*TotalFunds, error) {
-	if err := requireID(profileID, errorCodeTotalFundsInvalidRequest, "profileID"); err != nil {
+	if err := requireID(profileID, ErrTotalFundsInvalidRequest, "profileID"); err != nil {
 		return nil, err
 	}
 
 	if _, err := NewCurrency(string(currency)); err != nil {
-		return nil, errorfamily.NewRejection(errorCodeTotalFundsInvalidRequest, "currency is required")
+		return nil, newCoded(ErrTotalFundsInvalidRequest, "currency is required")
 	}
 
 	path := fmt.Sprintf("/v4/profiles/%d/total-funds/%s", profileID.Get(), string(currency))
@@ -230,27 +229,27 @@ func (c *Client) GetTotalFunds(
 func mapBalance(b raw.Balance) (Balance, error) {
 	createdAt, err := parseWiseTimestamp(b.CreationTime)
 	if err != nil {
-		return Balance{}, errorfamily.WrapCorruption(
+		return Balance{}, wrapCoded(
 			err,
-			errorCodeBalanceParseCreationTime,
+			ErrBalanceParseCreationTime,
 			fmt.Sprintf("parse creation_time %q", b.CreationTime),
 		)
 	}
 
 	balanceType, err := parseBalanceType(b.Type)
 	if err != nil {
-		return Balance{}, errorfamily.WrapCorruption(
+		return Balance{}, wrapCoded(
 			err,
-			errorCodeBalanceParseType,
+			ErrBalanceParseType,
 			fmt.Sprintf("parse type %q", b.Type),
 		)
 	}
 
 	currency, err := NewCurrency(b.Currency)
 	if err != nil {
-		return Balance{}, errorfamily.WrapCorruption(
+		return Balance{}, wrapCoded(
 			err,
-			errorCodeBalanceParseCurrency,
+			ErrBalanceParseCurrency,
 			fmt.Sprintf("currency %q", b.Currency),
 		)
 	}

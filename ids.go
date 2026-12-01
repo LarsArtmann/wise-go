@@ -5,7 +5,6 @@ import (
 	"fmt"
 
 	id "github.com/larsartmann/go-branded-id"
-	errorfamily "github.com/larsartmann/go-error-family"
 	"github.com/samber/oops"
 )
 
@@ -200,9 +199,9 @@ func NewTransferPaymentID(v int64) TransferPaymentID {
 // family's invalid-request code. field names the parameter as the Wise API
 // spells it ("profileID" for most fields, but wire names like "targetAccount"
 // and "quoteUuid" where the API uses them).
-func requireID[B any, V comparable](identifier id.ID[B, V], code, field string) error {
+func requireID[B any, V comparable](identifier id.ID[B, V], entry CatalogEntry, field string) error {
 	if identifier.IsZero() {
-		return errorfamily.NewRejection(code, field+" is required")
+		return newCoded(entry, field+" is required")
 	}
 
 	return nil

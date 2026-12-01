@@ -26,66 +26,371 @@ const (
 	errorCodeSCA        = "wise.sca_challenge"
 )
 
-// Error codes carried by errorfamily-classified errors (validation
-// rejections and corruption wraps). This block is the catalog: every code
-// the SDK emits is named here exactly once, call sites reference the
-// constant, and tests pin the wire value.
-const (
-	errorCodeAccountInvalidRequest             = "wise.account.invalid_request"
-	errorCodeAccountParseCreationTime          = "wise.account.parse_creation_time"
-	errorCodeAccountParseModificationTime      = "wise.account.parse_modification_time"
-	errorCodeAccountDetailsInvalidRequest      = "wise.account_details.invalid_request"
-	errorCodeAccountDetailsParseIdentification = "wise.account_details.parse_identification"
-	errorCodeActivityInvalidRequest            = "wise.activity.invalid_request"
-	errorCodeActivityMap                       = "wise.activity.map"
-	errorCodeBalanceInvalidRequest             = "wise.balance.invalid_request"
-	errorCodeBalanceParseCreationTime          = "wise.balance.parse_creation_time"
-	errorCodeBalanceParseCurrency              = "wise.balance.parse_currency"
-	errorCodeBalanceParseType                  = "wise.balance.parse_type"
-	errorCodeDeliveryEstimateParseDate         = "wise.delivery_estimate.parse_date"
-	errorCodeFundingParseStatus                = "wise.funding.parse_status"
-	errorCodeFundingParseType                  = "wise.funding.parse_type"
-	errorCodeMoneyParse                        = "wise.money.parse"
-	errorCodeOTTChannelUnsupported             = "wise.ott.channel_unsupported"
-	errorCodeOTTDecode                         = "wise.ott.decode"
-	errorCodeOTTInvalidRequest                 = "wise.ott.invalid_request"
-	errorCodeOTTUncleared                      = "wise.ott.uncleared"
-	errorCodeProfileInvalidRequest             = "wise.profile.invalid_request"
-	errorCodeProfileParseCreatedAt             = "wise.profile.parse_created_at"
-	errorCodeProfileParseType                  = "wise.profile.parse_type"
-	errorCodeQuoteInvalidRequest               = "wise.quote.invalid_request"
-	errorCodeQuoteParseCreated                 = "wise.quote.parse_created"
-	errorCodeQuoteParseExpiration              = "wise.quote.parse_expiration"
-	errorCodeQuoteParsePaymentOptionDelivery   = "wise.quote.parse_payment_option_delivery"
-	errorCodeQuoteParsePaymentOptionSource     = "wise.quote.parse_payment_option_source"
-	errorCodeQuoteParsePaymentOptionTarget     = "wise.quote.parse_payment_option_target"
-	errorCodeQuoteParseRateExpiration          = "wise.quote.parse_rate_expiration"
-	errorCodeQuoteParseSourceCurrency          = "wise.quote.parse_source_currency"
-	errorCodeQuoteParseTargetCurrency          = "wise.quote.parse_target_currency"
-	errorCodeRatesEmptyResponse                = "wise.rates.empty_response"
-	errorCodeRatesInvalidRequest               = "wise.rates.invalid_request"
-	errorCodeRatesParseSource                  = "wise.rates.parse_source"
-	errorCodeRatesParseTarget                  = "wise.rates.parse_target"
-	errorCodeRatesParseTime                    = "wise.rates.parse_time"
-	errorCodeRecipientInvalidRequest           = "wise.recipient.invalid_request"
-	errorCodeRecipientMap                      = "wise.recipient.map"
-	errorCodeRecipientParseCurrency            = "wise.recipient.parse_currency"
-	errorCodeResponseDecode                    = "wise.response.decode"
-	errorCodeTotalFundsInvalidRequest          = "wise.total_funds.invalid_request"
-	errorCodeTransactionParseDate              = "wise.transaction.parse_date"
-	errorCodeTransactionIDMissing              = "wise.transaction.id_missing"
-	errorCodeTransactionsInvalidRequest        = "wise.transactions.invalid_request"
-	errorCodeTransferInvalidRequest            = "wise.transfer.invalid_request"
-	errorCodeTransferMap                       = "wise.transfer.map"
-	errorCodeTransferParseCreated              = "wise.transfer.parse_created"
-	errorCodeTransferParseCurrency             = "wise.transfer.parse_currency"
-	errorCodeTransferParsePaymentCreated       = "wise.transfer.parse_payment_created"
-	errorCodeTransferParsePaymentCurrency      = "wise.transfer.parse_payment_currency"
-	errorCodeTransferParsePaymentUpdated       = "wise.transfer.parse_payment_updated"
-	errorCodeUserInvalidRequest                = "wise.user.invalid_request"
-	errorCodeUserParseDateOfBirth              = "wise.user.parse_date_of_birth"
-	errorCodeWebhookDecode                     = "wise.webhook.decode"
-	errorCodeWebhookInvalidRequest             = "wise.webhook.invalid_request"
+// CatalogEntry is the type of every SDK failure catalog entry below: a
+// named, coded, classified error. [newCoded] and [wrapCoded] accept only
+// it, so a coded SDK error can be derived from a catalog entry and from
+// nothing else.
+type CatalogEntry interface {
+	error
+	errorfamily.Coded
+	errorfamily.Classified
+}
+
+// SDK failure catalog: one named entry per failure mode the SDK itself
+// produces, as opposed to the Wise verdicts above. Every entry is a
+// go-error-family value, so it classifies (Rejection: the caller's
+// request cannot be sent; Corruption: Wise's response could not be
+// interpreted) and carries a stable machine code. Runtime errors are
+// DERIVED from an entry through [newCoded] or [wrapCoded]: they keep
+// the entry's code and family and add the detail message, so
+// errors.Is(err, ErrBalanceInvalidRequest) matches through any wrap
+// chain whatever the detail says. The two tiers of matching are
+// errorfamily.Classify(err) (which family) and errors.Is (which entry).
+// An entry is the only way to mint a coded SDK error; there is no string
+// code to typo.
+var (
+	// ErrAccountInvalidRequest is the catalog entry for "wise.account.invalid_request";
+	// family Rejection (the request cannot be sent).
+	ErrAccountInvalidRequest CatalogEntry = errorfamily.NewRejection(
+		"wise.account.invalid_request",
+		"account request is invalid",
+	)
+	// ErrAccountParseCreationTime is the catalog entry for "wise.account.parse_creation_time";
+	// family Corruption (the response could not be interpreted).
+	ErrAccountParseCreationTime CatalogEntry = errorfamily.NewCorruption(
+		"wise.account.parse_creation_time",
+		"account creation time could not be parsed",
+	)
+	// ErrAccountParseModificationTime is the catalog entry for "wise.account.parse_modification_time";
+	// family Corruption (the response could not be interpreted).
+	ErrAccountParseModificationTime CatalogEntry = errorfamily.NewCorruption(
+		"wise.account.parse_modification_time",
+		"account modification time could not be parsed",
+	)
+	// ErrAccountDetailsInvalidRequest is the catalog entry for "wise.account_details.invalid_request";
+	// family Rejection (the request cannot be sent).
+	ErrAccountDetailsInvalidRequest CatalogEntry = errorfamily.NewRejection(
+		"wise.account_details.invalid_request",
+		"account details request is invalid",
+	)
+	// ErrAccountDetailsParseIdentification is the catalog entry for "wise.account_details.parse_identification";
+	// family Corruption (the response could not be interpreted).
+	ErrAccountDetailsParseIdentification CatalogEntry = errorfamily.NewCorruption(
+		"wise.account_details.parse_identification",
+		"account details identification could not be parsed",
+	)
+	// ErrActivityInvalidRequest is the catalog entry for "wise.activity.invalid_request";
+	// family Rejection (the request cannot be sent).
+	ErrActivityInvalidRequest CatalogEntry = errorfamily.NewRejection(
+		"wise.activity.invalid_request",
+		"activity request is invalid",
+	)
+	// ErrActivityMap is the catalog entry for "wise.activity.map";
+	// family Corruption (the response could not be interpreted).
+	ErrActivityMap CatalogEntry = errorfamily.NewCorruption("wise.activity.map", "activity could not be mapped")
+	// ErrBalanceInvalidRequest is the catalog entry for "wise.balance.invalid_request";
+	// family Rejection (the request cannot be sent).
+	ErrBalanceInvalidRequest CatalogEntry = errorfamily.NewRejection(
+		"wise.balance.invalid_request",
+		"balance request is invalid",
+	)
+	// ErrBalanceParseCreationTime is the catalog entry for "wise.balance.parse_creation_time";
+	// family Corruption (the response could not be interpreted).
+	ErrBalanceParseCreationTime CatalogEntry = errorfamily.NewCorruption(
+		"wise.balance.parse_creation_time",
+		"balance creation time could not be parsed",
+	)
+	// ErrBalanceParseCurrency is the catalog entry for "wise.balance.parse_currency";
+	// family Corruption (the response could not be interpreted).
+	ErrBalanceParseCurrency CatalogEntry = errorfamily.NewCorruption(
+		"wise.balance.parse_currency",
+		"balance currency could not be parsed",
+	)
+	// ErrBalanceParseType is the catalog entry for "wise.balance.parse_type";
+	// family Corruption (the response could not be interpreted).
+	ErrBalanceParseType CatalogEntry = errorfamily.NewCorruption(
+		"wise.balance.parse_type",
+		"balance type could not be parsed",
+	)
+	// ErrDeliveryEstimateParseDate is the catalog entry for "wise.delivery_estimate.parse_date";
+	// family Corruption (the response could not be interpreted).
+	ErrDeliveryEstimateParseDate CatalogEntry = errorfamily.NewCorruption(
+		"wise.delivery_estimate.parse_date",
+		"delivery estimate date could not be parsed",
+	)
+	// ErrFundingParseStatus is the catalog entry for "wise.funding.parse_status";
+	// family Corruption (the response could not be interpreted).
+	ErrFundingParseStatus CatalogEntry = errorfamily.NewCorruption(
+		"wise.funding.parse_status",
+		"funding status could not be parsed",
+	)
+	// ErrFundingParseType is the catalog entry for "wise.funding.parse_type";
+	// family Corruption (the response could not be interpreted).
+	ErrFundingParseType CatalogEntry = errorfamily.NewCorruption(
+		"wise.funding.parse_type",
+		"funding type could not be parsed",
+	)
+	// ErrMoneyParse is the catalog entry for "wise.money.parse";
+	// family Corruption (the response could not be interpreted).
+	ErrMoneyParse CatalogEntry = errorfamily.NewCorruption("wise.money.parse", "money parse")
+	// ErrOTTChannelUnsupported is the catalog entry for "wise.ott.channel_unsupported";
+	// family Rejection (the request cannot be sent).
+	ErrOTTChannelUnsupported CatalogEntry = errorfamily.NewRejection(
+		"wise.ott.channel_unsupported",
+		"OTT channel is not supported",
+	)
+	// ErrOTTDecode is the catalog entry for "wise.ott.decode";
+	// family Corruption (the response could not be interpreted).
+	ErrOTTDecode CatalogEntry = errorfamily.NewCorruption("wise.ott.decode", "OTT could not be decoded")
+	// ErrOTTInvalidRequest is the catalog entry for "wise.ott.invalid_request";
+	// family Rejection (the request cannot be sent).
+	ErrOTTInvalidRequest CatalogEntry = errorfamily.NewRejection(
+		"wise.ott.invalid_request",
+		"ott request is invalid",
+	)
+	// ErrOTTUncleared is the catalog entry for "wise.ott.uncleared";
+	// family Rejection (the request cannot be sent).
+	ErrOTTUncleared CatalogEntry = errorfamily.NewRejection(
+		"wise.ott.uncleared",
+		"OTT challenge was not cleared",
+	)
+	// ErrProfileInvalidRequest is the catalog entry for "wise.profile.invalid_request";
+	// family Rejection (the request cannot be sent).
+	ErrProfileInvalidRequest CatalogEntry = errorfamily.NewRejection(
+		"wise.profile.invalid_request",
+		"profile request is invalid",
+	)
+	// ErrProfileParseCreatedAt is the catalog entry for "wise.profile.parse_created_at";
+	// family Corruption (the response could not be interpreted).
+	ErrProfileParseCreatedAt CatalogEntry = errorfamily.NewCorruption(
+		"wise.profile.parse_created_at",
+		"profile created at could not be parsed",
+	)
+	// ErrProfileParseType is the catalog entry for "wise.profile.parse_type";
+	// family Corruption (the response could not be interpreted).
+	ErrProfileParseType CatalogEntry = errorfamily.NewCorruption(
+		"wise.profile.parse_type",
+		"profile type could not be parsed",
+	)
+	// ErrQuoteInvalidRequest is the catalog entry for "wise.quote.invalid_request";
+	// family Rejection (the request cannot be sent).
+	ErrQuoteInvalidRequest CatalogEntry = errorfamily.NewRejection(
+		"wise.quote.invalid_request",
+		"quote request is invalid",
+	)
+	// ErrQuoteParseCreated is the catalog entry for "wise.quote.parse_created";
+	// family Corruption (the response could not be interpreted).
+	ErrQuoteParseCreated CatalogEntry = errorfamily.NewCorruption(
+		"wise.quote.parse_created",
+		"quote created could not be parsed",
+	)
+	// ErrQuoteParseExpiration is the catalog entry for "wise.quote.parse_expiration";
+	// family Corruption (the response could not be interpreted).
+	ErrQuoteParseExpiration CatalogEntry = errorfamily.NewCorruption(
+		"wise.quote.parse_expiration",
+		"quote expiration could not be parsed",
+	)
+	// ErrQuoteParsePaymentOptionDelivery is the catalog entry for "wise.quote.parse_payment_option_delivery";
+	// family Corruption (the response could not be interpreted).
+	ErrQuoteParsePaymentOptionDelivery CatalogEntry = errorfamily.NewCorruption(
+		"wise.quote.parse_payment_option_delivery",
+		"quote payment option delivery could not be parsed",
+	)
+	// ErrQuoteParsePaymentOptionSource is the catalog entry for "wise.quote.parse_payment_option_source";
+	// family Corruption (the response could not be interpreted).
+	ErrQuoteParsePaymentOptionSource CatalogEntry = errorfamily.NewCorruption(
+		"wise.quote.parse_payment_option_source",
+		"quote payment option source could not be parsed",
+	)
+	// ErrQuoteParsePaymentOptionTarget is the catalog entry for "wise.quote.parse_payment_option_target";
+	// family Corruption (the response could not be interpreted).
+	ErrQuoteParsePaymentOptionTarget CatalogEntry = errorfamily.NewCorruption(
+		"wise.quote.parse_payment_option_target",
+		"quote payment option target could not be parsed",
+	)
+	// ErrQuoteParseRateExpiration is the catalog entry for "wise.quote.parse_rate_expiration";
+	// family Corruption (the response could not be interpreted).
+	ErrQuoteParseRateExpiration CatalogEntry = errorfamily.NewCorruption(
+		"wise.quote.parse_rate_expiration",
+		"quote rate expiration could not be parsed",
+	)
+	// ErrQuoteParseSourceCurrency is the catalog entry for "wise.quote.parse_source_currency";
+	// family Corruption (the response could not be interpreted).
+	ErrQuoteParseSourceCurrency CatalogEntry = errorfamily.NewCorruption(
+		"wise.quote.parse_source_currency",
+		"quote source currency could not be parsed",
+	)
+	// ErrQuoteParseTargetCurrency is the catalog entry for "wise.quote.parse_target_currency";
+	// family Corruption (the response could not be interpreted).
+	ErrQuoteParseTargetCurrency CatalogEntry = errorfamily.NewCorruption(
+		"wise.quote.parse_target_currency",
+		"quote target currency could not be parsed",
+	)
+	// ErrRatesEmptyResponse is the catalog entry for "wise.rates.empty_response";
+	// family Corruption (the response could not be interpreted).
+	ErrRatesEmptyResponse CatalogEntry = errorfamily.NewCorruption(
+		"wise.rates.empty_response",
+		"rates response is empty",
+	)
+	// ErrRatesInvalidRequest is the catalog entry for "wise.rates.invalid_request";
+	// family Rejection (the request cannot be sent).
+	ErrRatesInvalidRequest CatalogEntry = errorfamily.NewRejection(
+		"wise.rates.invalid_request",
+		"rates request is invalid",
+	)
+	// ErrRatesParseSource is the catalog entry for "wise.rates.parse_source";
+	// family Corruption (the response could not be interpreted).
+	ErrRatesParseSource CatalogEntry = errorfamily.NewCorruption(
+		"wise.rates.parse_source",
+		"rates source could not be parsed",
+	)
+	// ErrRatesParseTarget is the catalog entry for "wise.rates.parse_target";
+	// family Corruption (the response could not be interpreted).
+	ErrRatesParseTarget CatalogEntry = errorfamily.NewCorruption(
+		"wise.rates.parse_target",
+		"rates target could not be parsed",
+	)
+	// ErrRatesParseTime is the catalog entry for "wise.rates.parse_time";
+	// family Corruption (the response could not be interpreted).
+	ErrRatesParseTime CatalogEntry = errorfamily.NewCorruption(
+		"wise.rates.parse_time",
+		"rates time could not be parsed",
+	)
+	// ErrRecipientInvalidRequest is the catalog entry for "wise.recipient.invalid_request";
+	// family Rejection (the request cannot be sent).
+	ErrRecipientInvalidRequest CatalogEntry = errorfamily.NewRejection(
+		"wise.recipient.invalid_request",
+		"recipient request is invalid",
+	)
+	// ErrRecipientMap is the catalog entry for "wise.recipient.map";
+	// family Corruption (the response could not be interpreted).
+	ErrRecipientMap CatalogEntry = errorfamily.NewCorruption(
+		"wise.recipient.map",
+		"recipient could not be mapped",
+	)
+	// ErrRecipientParseCurrency is the catalog entry for "wise.recipient.parse_currency";
+	// family Corruption (the response could not be interpreted).
+	ErrRecipientParseCurrency CatalogEntry = errorfamily.NewCorruption(
+		"wise.recipient.parse_currency",
+		"recipient currency could not be parsed",
+	)
+	// ErrResponseDecode is the catalog entry for "wise.response.decode";
+	// family Corruption (the response could not be interpreted).
+	ErrResponseDecode CatalogEntry = errorfamily.NewCorruption(
+		"wise.response.decode",
+		"response could not be decoded",
+	)
+	// ErrTotalFundsInvalidRequest is the catalog entry for "wise.total_funds.invalid_request";
+	// family Rejection (the request cannot be sent).
+	ErrTotalFundsInvalidRequest CatalogEntry = errorfamily.NewRejection(
+		"wise.total_funds.invalid_request",
+		"total funds request is invalid",
+	)
+	// ErrTransactionParseDate is the catalog entry for "wise.transaction.parse_date";
+	// family Corruption (the response could not be interpreted).
+	ErrTransactionParseDate CatalogEntry = errorfamily.NewCorruption(
+		"wise.transaction.parse_date",
+		"transaction date could not be parsed",
+	)
+	// ErrTransactionIDMissing is the catalog entry for "wise.transaction.id_missing";
+	// family Corruption (the response could not be interpreted).
+	ErrTransactionIDMissing CatalogEntry = errorfamily.NewCorruption(
+		"wise.transaction.id_missing",
+		"transaction has no ID",
+	)
+	// ErrTransactionsInvalidRequest is the catalog entry for "wise.transactions.invalid_request";
+	// family Rejection (the request cannot be sent).
+	ErrTransactionsInvalidRequest CatalogEntry = errorfamily.NewRejection(
+		"wise.transactions.invalid_request",
+		"transactions request is invalid",
+	)
+	// ErrTransferInvalidRequest is the catalog entry for "wise.transfer.invalid_request";
+	// family Rejection (the request cannot be sent).
+	ErrTransferInvalidRequest CatalogEntry = errorfamily.NewRejection(
+		"wise.transfer.invalid_request",
+		"transfer request is invalid",
+	)
+	// ErrTransferMap is the catalog entry for "wise.transfer.map";
+	// family Corruption (the response could not be interpreted).
+	ErrTransferMap CatalogEntry = errorfamily.NewCorruption("wise.transfer.map", "transfer could not be mapped")
+	// ErrTransferParseCreated is the catalog entry for "wise.transfer.parse_created";
+	// family Corruption (the response could not be interpreted).
+	ErrTransferParseCreated CatalogEntry = errorfamily.NewCorruption(
+		"wise.transfer.parse_created",
+		"transfer created could not be parsed",
+	)
+	// ErrTransferParseCurrency is the catalog entry for "wise.transfer.parse_currency";
+	// family Corruption (the response could not be interpreted).
+	ErrTransferParseCurrency CatalogEntry = errorfamily.NewCorruption(
+		"wise.transfer.parse_currency",
+		"transfer currency could not be parsed",
+	)
+	// ErrTransferParsePaymentCreated is the catalog entry for "wise.transfer.parse_payment_created";
+	// family Corruption (the response could not be interpreted).
+	ErrTransferParsePaymentCreated CatalogEntry = errorfamily.NewCorruption(
+		"wise.transfer.parse_payment_created",
+		"transfer payment created could not be parsed",
+	)
+	// ErrTransferParsePaymentCurrency is the catalog entry for "wise.transfer.parse_payment_currency";
+	// family Corruption (the response could not be interpreted).
+	ErrTransferParsePaymentCurrency CatalogEntry = errorfamily.NewCorruption(
+		"wise.transfer.parse_payment_currency",
+		"transfer payment currency could not be parsed",
+	)
+	// ErrTransferParsePaymentUpdated is the catalog entry for "wise.transfer.parse_payment_updated";
+	// family Corruption (the response could not be interpreted).
+	ErrTransferParsePaymentUpdated CatalogEntry = errorfamily.NewCorruption(
+		"wise.transfer.parse_payment_updated",
+		"transfer payment updated could not be parsed",
+	)
+	// ErrUserInvalidRequest is the catalog entry for "wise.user.invalid_request";
+	// family Rejection (the request cannot be sent).
+	ErrUserInvalidRequest CatalogEntry = errorfamily.NewRejection(
+		"wise.user.invalid_request",
+		"user request is invalid",
+	)
+	// ErrUserParseDateOfBirth is the catalog entry for "wise.user.parse_date_of_birth";
+	// family Corruption (the response could not be interpreted).
+	ErrUserParseDateOfBirth CatalogEntry = errorfamily.NewCorruption(
+		"wise.user.parse_date_of_birth",
+		"user date of birth could not be parsed",
+	)
+	// ErrWebhookDecode is the catalog entry for "wise.webhook.decode";
+	// family Corruption (the response could not be interpreted).
+	ErrWebhookDecode CatalogEntry = errorfamily.NewCorruption(
+		"wise.webhook.decode",
+		"webhook could not be decoded",
+	)
+	// ErrWebhookInvalidRequest is the catalog entry for "wise.webhook.invalid_request";
+	// family Rejection (the request cannot be sent).
+	ErrWebhookInvalidRequest CatalogEntry = errorfamily.NewRejection(
+		"wise.webhook.invalid_request",
+		"webhook request is invalid",
+	)
+	// ErrCurrencyInvalidLength is the catalog entry for "wise.currency.invalid_length";
+	// family Rejection (the request cannot be sent).
+	ErrCurrencyInvalidLength CatalogEntry = errorfamily.NewRejection(
+		"wise.currency.invalid_length",
+		"currency must be exactly 3 letters",
+	)
+	// ErrCurrencyInvalidCharacters is the catalog entry for "wise.currency.invalid_characters";
+	// family Rejection (the request cannot be sent).
+	ErrCurrencyInvalidCharacters CatalogEntry = errorfamily.NewRejection(
+		"wise.currency.invalid_characters",
+		"currency must be uppercase ASCII letters",
+	)
+	// ErrWebhookKeyNoPEMBlock is the catalog entry for "wise.webhook_key.no_pem_block";
+	// family Rejection (the request cannot be sent).
+	ErrWebhookKeyNoPEMBlock CatalogEntry = errorfamily.NewRejection(
+		"wise.webhook_key.no_pem_block",
+		"webhook public key has no PEM block",
+	)
+	// ErrWebhookKeyNotRSA is the catalog entry for "wise.webhook_key.not_rsa";
+	// family Rejection (the request cannot be sent).
+	ErrWebhookKeyNotRSA CatalogEntry = errorfamily.NewRejection(
+		"wise.webhook_key.not_rsa",
+		"webhook public key is not RSA",
+	)
 )
 
 // Sentinel errors name distinct response-shape failures so consumers can
@@ -171,6 +476,84 @@ var (
 // values on purpose: they are compared by value and key codeSentinels.
 func newSentinel(message string) error {
 	return errors.New(message) //nolint:erraudit, err113 // OopsError holds maps; cannot key codeSentinels
+}
+
+// newCoded derives a fresh error from a catalog entry: the entry's code
+// and family with the caller's detail message. It never formats, so detail
+// text containing % from the wire is safe.
+func newCoded(entry CatalogEntry, message string) error {
+	return errorfamily.New(entry.ErrorFamily(), entry.ErrorCode(), message)
+}
+
+// wrapCoded is [newCoded] with a cause, for corruption entries.
+func wrapCoded(cause error, entry CatalogEntry, message string) error {
+	return errorfamily.Wrap(cause, entry.ErrorFamily(), entry.ErrorCode(), message)
+}
+
+// catalogEntries lists every SDK failure catalog entry, for tests that pin
+// the catalog as a whole (unique codes, every entry matchable).
+func catalogEntries() []CatalogEntry {
+	return []CatalogEntry{
+		ErrAccountInvalidRequest,
+		ErrAccountParseCreationTime,
+		ErrAccountParseModificationTime,
+		ErrAccountDetailsInvalidRequest,
+		ErrAccountDetailsParseIdentification,
+		ErrActivityInvalidRequest,
+		ErrActivityMap,
+		ErrBalanceInvalidRequest,
+		ErrBalanceParseCreationTime,
+		ErrBalanceParseCurrency,
+		ErrBalanceParseType,
+		ErrDeliveryEstimateParseDate,
+		ErrFundingParseStatus,
+		ErrFundingParseType,
+		ErrMoneyParse,
+		ErrOTTChannelUnsupported,
+		ErrOTTDecode,
+		ErrOTTInvalidRequest,
+		ErrOTTUncleared,
+		ErrProfileInvalidRequest,
+		ErrProfileParseCreatedAt,
+		ErrProfileParseType,
+		ErrQuoteInvalidRequest,
+		ErrQuoteParseCreated,
+		ErrQuoteParseExpiration,
+		ErrQuoteParsePaymentOptionDelivery,
+		ErrQuoteParsePaymentOptionSource,
+		ErrQuoteParsePaymentOptionTarget,
+		ErrQuoteParseRateExpiration,
+		ErrQuoteParseSourceCurrency,
+		ErrQuoteParseTargetCurrency,
+		ErrRatesEmptyResponse,
+		ErrRatesInvalidRequest,
+		ErrRatesParseSource,
+		ErrRatesParseTarget,
+		ErrRatesParseTime,
+		ErrRecipientInvalidRequest,
+		ErrRecipientMap,
+		ErrRecipientParseCurrency,
+		ErrResponseDecode,
+		ErrTotalFundsInvalidRequest,
+		ErrTransactionParseDate,
+		ErrTransactionIDMissing,
+		ErrTransactionsInvalidRequest,
+		ErrTransferInvalidRequest,
+		ErrTransferMap,
+		ErrTransferParseCreated,
+		ErrTransferParseCurrency,
+		ErrTransferParsePaymentCreated,
+		ErrTransferParsePaymentCurrency,
+		ErrTransferParsePaymentUpdated,
+		ErrUserInvalidRequest,
+		ErrUserParseDateOfBirth,
+		ErrWebhookDecode,
+		ErrWebhookInvalidRequest,
+		ErrCurrencyInvalidLength,
+		ErrCurrencyInvalidCharacters,
+		ErrWebhookKeyNoPEMBlock,
+		ErrWebhookKeyNotRSA,
+	}
 }
 
 // codeSentinels maps the curated code sentinels to the Wise wire code each
@@ -481,7 +864,10 @@ func newAPIError(
 
 		for _, e := range errResp.Errors {
 			msgs = append(msgs, fmt.Sprintf("%s: %s", e.Code, e.Message))
-			details = append(details, WiseErrorDetail{Code: WiseErrorCode(e.Code), Message: e.Message})
+			details = append(
+				details,
+				WiseErrorDetail{Code: WiseErrorCode(e.Code), Message: e.Message},
+			)
 		}
 
 		msg = strings.Join(msgs, "; ")

@@ -6,7 +6,6 @@ import (
 	"net/url"
 	"time"
 
-	errorfamily "github.com/larsartmann/go-error-family"
 	"github.com/larsartmann/wise-go/internal/raw"
 	"github.com/samber/oops"
 )
@@ -36,7 +35,7 @@ func (c *Client) GetDeliveryEstimate(
 	transferID TransferID,
 	timezone string,
 ) (*DeliveryEstimate, error) {
-	if err := requireID(transferID, errorCodeTransferInvalidRequest, "transferID"); err != nil {
+	if err := requireID(transferID, ErrTransferInvalidRequest, "transferID"); err != nil {
 		return nil, err
 	}
 
@@ -68,9 +67,9 @@ func (c *Client) GetDeliveryEstimate(
 func mapDeliveryEstimate(estimate rawDeliveryEstimate) (*DeliveryEstimate, error) {
 	deliveryTime, err := parseWiseTimestamp(estimate.EstimatedDeliveryDate)
 	if err != nil {
-		return nil, errorfamily.WrapCorruption(
+		return nil, wrapCoded(
 			err,
-			errorCodeDeliveryEstimateParseDate,
+			ErrDeliveryEstimateParseDate,
 			fmt.Sprintf("parse estimatedDeliveryDate %q", estimate.EstimatedDeliveryDate),
 		)
 	}

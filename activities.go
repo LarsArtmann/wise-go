@@ -9,7 +9,6 @@ import (
 	"strings"
 	"time"
 
-	errorfamily "github.com/larsartmann/go-error-family"
 	"github.com/larsartmann/wise-go/internal/raw"
 	"github.com/samber/oops"
 )
@@ -216,13 +215,13 @@ func (c *Client) ListActivities(ctx context.Context, req ListActivitiesRequest) 
 }
 
 func (r ListActivitiesRequest) validate() error {
-	if err := requireID(r.ProfileID, errorCodeActivityInvalidRequest, "profileID"); err != nil {
+	if err := requireID(r.ProfileID, ErrActivityInvalidRequest, "profileID"); err != nil {
 		return err
 	}
 
 	if r.Size < 0 || r.Size > activitiesPageSizeMax {
-		return errorfamily.NewRejection(
-			errorCodeActivityInvalidRequest,
+		return newCoded(
+			ErrActivityInvalidRequest,
 			fmt.Sprintf("size must be between 1 and %d (or 0 for Wise's default)", activitiesPageSizeMax),
 		)
 	}
@@ -265,18 +264,18 @@ func (r ListActivitiesRequest) query() string {
 func mapActivity(activity raw.Activity) (Activity, error) {
 	createdOn, err := parseWiseTimestamp(activity.CreatedOn)
 	if err != nil {
-		return Activity{}, errorfamily.WrapCorruption(
+		return Activity{}, wrapCoded(
 			err,
-			errorCodeActivityMap,
+			ErrActivityMap,
 			fmt.Sprintf("parse createdOn %q of activity %q", activity.CreatedOn, activity.ID),
 		)
 	}
 
 	updatedOn, err := parseWiseTimestamp(activity.UpdatedOn)
 	if err != nil {
-		return Activity{}, errorfamily.WrapCorruption(
+		return Activity{}, wrapCoded(
 			err,
-			errorCodeActivityMap,
+			ErrActivityMap,
 			fmt.Sprintf("parse updatedOn %q of activity %q", activity.UpdatedOn, activity.ID),
 		)
 	}

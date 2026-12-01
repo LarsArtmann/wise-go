@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"time"
 
-	errorfamily "github.com/larsartmann/go-error-family"
 	"github.com/larsartmann/wise-go/internal/raw"
 	"github.com/samber/oops"
 )
@@ -97,20 +96,20 @@ func (c *Client) CreateThirdPartyTransfer(
 	ctx context.Context,
 	req CreateThirdPartyTransferRequest,
 ) (*ThirdPartyTransfer, error) {
-	if err := requireID(req.ProfileID, errorCodeTransferInvalidRequest, "profileID"); err != nil {
+	if err := requireID(req.ProfileID, ErrTransferInvalidRequest, "profileID"); err != nil {
 		return nil, err
 	}
 
-	if err := requireID(req.TargetAccount, errorCodeTransferInvalidRequest, "targetAccount"); err != nil {
+	if err := requireID(req.TargetAccount, ErrTransferInvalidRequest, "targetAccount"); err != nil {
 		return nil, err
 	}
 
-	if err := requireID(req.QuoteID, errorCodeTransferInvalidRequest, "quoteUuid"); err != nil {
+	if err := requireID(req.QuoteID, ErrTransferInvalidRequest, "quoteUuid"); err != nil {
 		return nil, err
 	}
 
 	if req.OriginalTransferID == "" {
-		return nil, errorfamily.NewRejection(errorCodeTransferInvalidRequest, "originalTransferId is required")
+		return nil, newCoded(ErrTransferInvalidRequest, "originalTransferId is required")
 	}
 
 	body := map[string]any{
@@ -148,11 +147,11 @@ func (c *Client) GetThirdPartyTransfer(
 	profileID ProfileID,
 	transferID TransferID,
 ) (*ThirdPartyTransfer, error) {
-	if err := requireID(profileID, errorCodeTransferInvalidRequest, "profileID"); err != nil {
+	if err := requireID(profileID, ErrTransferInvalidRequest, "profileID"); err != nil {
 		return nil, err
 	}
 
-	if err := requireID(transferID, errorCodeTransferInvalidRequest, "transferID"); err != nil {
+	if err := requireID(transferID, ErrTransferInvalidRequest, "transferID"); err != nil {
 		return nil, err
 	}
 
@@ -253,27 +252,27 @@ func originatorAddressToWire(address OriginatorAddress) map[string]any {
 func toThirdPartyTransfer(label string, transfer raw.ThirdPartyTransfer) (ThirdPartyTransfer, error) {
 	created, err := parseWiseTimestamp(transfer.Created)
 	if err != nil {
-		return ThirdPartyTransfer{}, errorfamily.WrapCorruption(
+		return ThirdPartyTransfer{}, wrapCoded(
 			err,
-			errorCodeTransferParseCreated,
+			ErrTransferParseCreated,
 			fmt.Sprintf("%s: parse created %q", label, transfer.Created),
 		)
 	}
 
 	sourceCurrency, err := NewCurrency(transfer.SourceCurrency)
 	if err != nil {
-		return ThirdPartyTransfer{}, errorfamily.WrapCorruption(
+		return ThirdPartyTransfer{}, wrapCoded(
 			err,
-			errorCodeTransferParseCurrency,
+			ErrTransferParseCurrency,
 			fmt.Sprintf("%s: source currency %q", label, transfer.SourceCurrency),
 		)
 	}
 
 	targetCurrency, err := NewCurrency(transfer.TargetCurrency)
 	if err != nil {
-		return ThirdPartyTransfer{}, errorfamily.WrapCorruption(
+		return ThirdPartyTransfer{}, wrapCoded(
 			err,
-			errorCodeTransferParseCurrency,
+			ErrTransferParseCurrency,
 			fmt.Sprintf("%s: target currency %q", label, transfer.TargetCurrency),
 		)
 	}

@@ -12,7 +12,6 @@ import (
 	"time"
 
 	id "github.com/larsartmann/go-branded-id"
-	errorfamily "github.com/larsartmann/go-error-family"
 	"github.com/larsartmann/wise-go/internal/raw"
 	"github.com/samber/oops"
 )
@@ -36,11 +35,11 @@ func fetchByID[T any, B any, V comparable](
 	client *Client,
 	identifier id.ID[B, V],
 	resource string,
-	invalidRequestCode string,
+	entry CatalogEntry,
 	path string,
 	target *T,
 ) error {
-	if err := requireID(identifier, invalidRequestCode, resource+"ID"); err != nil {
+	if err := requireID(identifier, entry, resource+"ID"); err != nil {
 		return err
 	}
 
@@ -58,13 +57,13 @@ const maxRepresentableUnits = 9.2e16
 func toMoney(a raw.BalanceAmount) (Money, error) {
 	currency, err := NewCurrency(a.Currency)
 	if err != nil {
-		return Money{}, errorfamily.WrapCorruption(err, errorCodeMoneyParse, fmt.Sprintf("currency %q", a.Currency))
+		return Money{}, wrapCoded(err, ErrMoneyParse, fmt.Sprintf("currency %q", a.Currency))
 	}
 
 	if math.IsNaN(a.Value) || math.Abs(a.Value) > maxRepresentableUnits {
-		return Money{}, errorfamily.WrapCorruption(
+		return Money{}, wrapCoded(
 			oops.Errorf("amount %v is outside the representable cent range", a.Value),
-			errorCodeMoneyParse,
+			ErrMoneyParse,
 			fmt.Sprintf("amount %v %q", a.Value, a.Currency),
 		)
 	}

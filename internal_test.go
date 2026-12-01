@@ -54,26 +54,26 @@ func TestRequireID(t *testing.T) {
 		wantMsg  string
 	}{
 		{
-			"zero int64 ID", requireID(NewProfileID(0), "wise.profile.invalid_request", "profileID"),
+			"zero int64 ID", requireID(NewProfileID(0), ErrProfileInvalidRequest, "profileID"),
 			"wise.profile.invalid_request",
 			"[rejection:wise.profile.invalid_request] profileID is required",
 		},
 		{
-			"nonzero int64 ID", requireID(NewProfileID(12345), "wise.profile.invalid_request", "profileID"),
+			"nonzero int64 ID", requireID(NewProfileID(12345), ErrProfileInvalidRequest, "profileID"),
 			"", "",
 		},
 		{
-			"empty string ID", requireID(NewQuoteID(""), "wise.quote.invalid_request", "quoteID"),
+			"empty string ID", requireID(NewQuoteID(""), ErrQuoteInvalidRequest, "quoteID"),
 			"wise.quote.invalid_request",
 			"[rejection:wise.quote.invalid_request] quoteID is required",
 		},
 		{
-			"nonempty string ID", requireID(NewQuoteID("11114444-..."), "wise.quote.invalid_request", "quoteID"),
+			"nonempty string ID", requireID(NewQuoteID("11114444-..."), ErrQuoteInvalidRequest, "quoteID"),
 			"", "",
 		},
 		{
 			"empty webhook subscription ID",
-			requireID(NewWebhookSubscriptionID(""), "wise.webhook.invalid_request", "subscriptionID"),
+			requireID(NewWebhookSubscriptionID(""), ErrWebhookInvalidRequest, "subscriptionID"),
 			"wise.webhook.invalid_request",
 			"[rejection:wise.webhook.invalid_request] subscriptionID is required",
 		},

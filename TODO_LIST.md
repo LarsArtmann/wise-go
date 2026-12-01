@@ -108,6 +108,21 @@ unfreezes on that first run (coverage-badge job, master pushes).
 
 ### Open
 
+Catalog follow-ups (source:
+`docs/status/2026-12-01_16-23_sdk-failure-catalog-named-entries.md` §f):
+
+[ ] Commit the catalog batch (`--no-verify` or after the docs-gates debt is
+cleared): 31 dirty files on top of `5e5200a`.
+[ ] Decide the family-tier matcher question: a `wise.IsSDKFailure(err)` for
+"Wise answered vs the SDK failed around the wire" (a naive `IsRejection`
+would be wrong because Wise 4xx are also family Rejection). Build it or
+record the decline.
+[ ] Add the catalog dimension to `TestErrorSurfaceMappingMatrix`.
+[ ] Annotate the 82 struck-without-verdict items in archived planning docs
+(docs-gates annotate is red; blocks the pre-commit hook).
+[ ] `VACUUM` the 1.18 GB buildflow state DB
+(`~/.local/state/buildflow/buildflow.db`).
+
 Error-matcher follow-ups (source:
 `docs/status/2026-12-01_14-18_error-matcher-unwrap-and-package-matchers.md` §f,
 Unwrap + package matchers shipped in `match.go`):
@@ -117,10 +132,13 @@ subtype check; since the subtypes unwrap, such a chain now classifies every
 error as the base type. Fix or document "test `*APIError` last".
 [ ] `nix run .#apidiff` against v0.18.0 and read the report for the
 `Unwrap` addition before the next tag.
-[ ] Move the `Unwrap` behavior change under CHANGELOG "Changed" with the
-"test `*APIError` last" warning (it currently sits under "Added").
-[ ] `buildflow -s erraudit` and `buildflow -s art-dupl` after the change;
-expect the 58 `generic_return` warnings and nothing new.
+[x] ~~Move the `Unwrap` behavior change under CHANGELOG "Changed" with the
+warning to test `*APIError` last~~ done 2026-12-01, see `CHANGELOG.md`
+Unreleased "Changed".
+[ ] `buildflow -s art-dupl` after the catalog change; erraudit is clean:
+`erraudit lint ./... --type-aware --enforce-coded-errors --enforce-samber-oops`
+exits 0 with zero findings and `--max` reports only the 58 accepted
+`generic_return` warnings (2026-12-01).
 [ ] Full buildflow run after the `flake.nix` change landed:
 `BUILDFLOW_NO_RESULT_CACHE=1 GOTOOLCHAIN=auto buildflow --fix --build-mode=full`.
 [ ] Add the "unwraps to `*APIError`" dimension to

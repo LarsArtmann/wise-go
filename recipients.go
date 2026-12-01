@@ -7,7 +7,6 @@ import (
 	"strconv"
 
 	id "github.com/larsartmann/go-branded-id"
-	errorfamily "github.com/larsartmann/go-error-family"
 	"github.com/larsartmann/wise-go/internal/raw"
 	"github.com/samber/oops"
 )
@@ -26,7 +25,7 @@ func (c *Client) ListRecipients(
 	ctx context.Context,
 	req ListRecipientsRequest,
 ) ([]Recipient, error) {
-	if err := requireID(req.ProfileID, errorCodeRecipientInvalidRequest, "profileID"); err != nil {
+	if err := requireID(req.ProfileID, ErrRecipientInvalidRequest, "profileID"); err != nil {
 		return nil, err
 	}
 
@@ -85,7 +84,7 @@ func (c *Client) listRecipientsPage(
 	for _, r := range page.Content {
 		mapped, mapErr := mapRecipient(r)
 		if mapErr != nil {
-			return nil, nil, errorfamily.WrapCorruption(mapErr, errorCodeRecipientMap,
+			return nil, nil, wrapCoded(mapErr, ErrRecipientMap,
 				fmt.Sprintf("map recipient %d", r.ID))
 		}
 
@@ -102,7 +101,7 @@ func (c *Client) GetRecipient(ctx context.Context, recipientID RecipientID) (*Re
 	var recipient raw.Recipient
 
 	if err := fetchByID(
-		ctx, c, recipientID, "recipient", errorCodeRecipientInvalidRequest, path, &recipient,
+		ctx, c, recipientID, "recipient", ErrRecipientInvalidRequest, path, &recipient,
 	); err != nil {
 		return nil, err
 	}
@@ -142,34 +141,34 @@ func (c *Client) CreateRecipient(
 }
 
 func (r CreateRecipientRequest) validate() error {
-	if err := requireID(r.ProfileID, errorCodeRecipientInvalidRequest, "profileID"); err != nil {
+	if err := requireID(r.ProfileID, ErrRecipientInvalidRequest, "profileID"); err != nil {
 		return err
 	}
 
 	if r.Currency == "" {
-		return errorfamily.NewRejection(
-			errorCodeRecipientInvalidRequest,
+		return newCoded(
+			ErrRecipientInvalidRequest,
 			"currency is required",
 		)
 	}
 
 	if r.AccountHolderName == "" {
-		return errorfamily.NewRejection(
-			errorCodeRecipientInvalidRequest,
+		return newCoded(
+			ErrRecipientInvalidRequest,
 			"accountHolderName is required",
 		)
 	}
 
 	if r.Type == "" {
-		return errorfamily.NewRejection(
-			errorCodeRecipientInvalidRequest,
+		return newCoded(
+			ErrRecipientInvalidRequest,
 			"type is required",
 		)
 	}
 
 	if len(r.Details) == 0 {
-		return errorfamily.NewRejection(
-			errorCodeRecipientInvalidRequest,
+		return newCoded(
+			ErrRecipientInvalidRequest,
 			"details are required",
 		)
 	}
@@ -197,9 +196,9 @@ func (r CreateRecipientRequest) toWire() map[string]any {
 func mapRecipient(r raw.Recipient) (Recipient, error) {
 	currency, err := NewCurrency(r.Currency)
 	if err != nil {
-		return Recipient{}, errorfamily.WrapCorruption(
+		return Recipient{}, wrapCoded(
 			err,
-			errorCodeRecipientParseCurrency,
+			ErrRecipientParseCurrency,
 			fmt.Sprintf("currency %q", r.Currency),
 		)
 	}

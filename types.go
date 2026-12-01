@@ -49,12 +49,18 @@ type Currency string
 // Returns an error if the string is not exactly 3 uppercase ASCII letters.
 func NewCurrency(s string) (Currency, error) {
 	if len(s) != currencyCodeLength {
-		return "", oops.Errorf("currency must be exactly 3 letters, got %d", len(s))
+		return "", newCoded(
+			ErrCurrencyInvalidLength,
+			fmt.Sprintf("currency must be exactly 3 letters, got %d", len(s)),
+		)
 	}
 
 	for _, c := range s {
 		if c < 'A' || c > 'Z' {
-			return "", oops.Errorf("currency must be uppercase ASCII letters, got %q", s)
+			return "", newCoded(
+				ErrCurrencyInvalidCharacters,
+				fmt.Sprintf("currency must be uppercase ASCII letters, got %q", s),
+			)
 		}
 	}
 

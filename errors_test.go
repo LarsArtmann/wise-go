@@ -1078,67 +1078,19 @@ func TestIsRetryableContract(t *testing.T) {
 func TestErrorCodesUniqueAndWellFormed(t *testing.T) {
 	t.Parallel()
 
-	codes := []string{
+	codes := make([]string, 0, 7+len(catalogEntries()))
+
+	codes = append(codes,
 		errorCodeAPI,
 		errorCodeRateLimit,
 		errorCodeAuth,
 		errorCodeNotFound,
+		errorCodeBadRequest,
 		errorCodeServer,
 		errorCodeSCA,
-		errorCodeAccountInvalidRequest,
-		errorCodeAccountParseCreationTime,
-		errorCodeAccountParseModificationTime,
-		errorCodeAccountDetailsInvalidRequest,
-		errorCodeAccountDetailsParseIdentification,
-		errorCodeActivityInvalidRequest,
-		errorCodeActivityMap,
-		errorCodeBalanceInvalidRequest,
-		errorCodeBalanceParseCreationTime,
-		errorCodeBalanceParseCurrency,
-		errorCodeBalanceParseType,
-		errorCodeDeliveryEstimateParseDate,
-		errorCodeFundingParseStatus,
-		errorCodeFundingParseType,
-		errorCodeMoneyParse,
-		errorCodeOTTChannelUnsupported,
-		errorCodeOTTDecode,
-		errorCodeOTTInvalidRequest,
-		errorCodeOTTUncleared,
-		errorCodeProfileInvalidRequest,
-		errorCodeProfileParseCreatedAt,
-		errorCodeProfileParseType,
-		errorCodeQuoteInvalidRequest,
-		errorCodeQuoteParseCreated,
-		errorCodeQuoteParseExpiration,
-		errorCodeQuoteParsePaymentOptionDelivery,
-		errorCodeQuoteParsePaymentOptionSource,
-		errorCodeQuoteParsePaymentOptionTarget,
-		errorCodeQuoteParseRateExpiration,
-		errorCodeQuoteParseSourceCurrency,
-		errorCodeQuoteParseTargetCurrency,
-		errorCodeRatesEmptyResponse,
-		errorCodeRatesInvalidRequest,
-		errorCodeRatesParseSource,
-		errorCodeRatesParseTarget,
-		errorCodeRatesParseTime,
-		errorCodeRecipientInvalidRequest,
-		errorCodeRecipientMap,
-		errorCodeRecipientParseCurrency,
-		errorCodeResponseDecode,
-		errorCodeTotalFundsInvalidRequest,
-		errorCodeTransactionParseDate,
-		errorCodeTransactionsInvalidRequest,
-		errorCodeTransferInvalidRequest,
-		errorCodeTransferMap,
-		errorCodeTransferParseCreated,
-		errorCodeTransferParseCurrency,
-		errorCodeTransferParsePaymentCreated,
-		errorCodeTransferParsePaymentCurrency,
-		errorCodeTransferParsePaymentUpdated,
-		errorCodeUserInvalidRequest,
-		errorCodeUserParseDateOfBirth,
-		errorCodeWebhookDecode,
-		errorCodeWebhookInvalidRequest,
+	)
+	for _, entry := range catalogEntries() {
+		codes = append(codes, entry.ErrorCode())
 	}
 
 	wellFormed := regexp.MustCompile(`^wise\.[a-z0-9_]+(\.[a-z0-9_]+)*$`)
@@ -1270,21 +1222,21 @@ func TestSentinelsStayComparable(t *testing.T) {
 func TestSentinelsMatchThroughProductionWraps(t *testing.T) {
 	t.Parallel()
 
-	wrapped := errorfamily.WrapCorruption(ErrEmptyRateList, errorCodeRatesEmptyResponse, "no rates")
+	wrapped := wrapCoded(ErrEmptyRateList, ErrRatesEmptyResponse, "no rates")
 	if !errors.Is(wrapped, ErrEmptyRateList) {
 		t.Error("WrapCorruption wrap lost sentinel match for ErrEmptyRateList")
 	}
 
-	wrapped = errorfamily.WrapCorruption(
+	wrapped = wrapCoded(
 		ErrAccountIdentificationCardinality,
-		errorCodeAccountDetailsParseIdentification,
+		ErrAccountDetailsParseIdentification,
 		"found 2",
 	)
 	if !errors.Is(wrapped, ErrAccountIdentificationCardinality) {
 		t.Error("WrapCorruption wrap lost sentinel match for ErrAccountIdentificationCardinality")
 	}
 
-	wrapped = errorfamily.WrapCorruption(ErrTransferRefundAmountMissing, errorCodeWebhookDecode, "refund")
+	wrapped = wrapCoded(ErrTransferRefundAmountMissing, ErrWebhookDecode, "refund")
 	if !errors.Is(wrapped, ErrTransferRefundAmountMissing) {
 		t.Error("WrapCorruption wrap lost sentinel match for ErrTransferRefundAmountMissing")
 	}
@@ -1366,7 +1318,7 @@ func TestAPIErrorMatchesCuratedCodeSentinels(t *testing.T) {
 		t.Parallel()
 
 		err := newAPIError(http.StatusNotFound, notFoundBody, nil, 0, "")
-		wrapped := errorfamily.WrapCorruption(err, errorCodeResponseDecode, "decode context")
+		wrapped := wrapCoded(err, ErrResponseDecode, "decode context")
 
 		if !errors.Is(wrapped, ErrResourceNotFound) {
 			t.Errorf("Corruption-wrapped error lost ErrResourceNotFound match")

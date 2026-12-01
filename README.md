@@ -1095,9 +1095,29 @@ token), so in an if/else chain test `*APIError` last, as above.
 on it behaves exactly like the client's built-in retry.
 
 Every error the SDK emits is named in one central catalog (`errors.go`): the
-typed errors above with their `ErrorCode()` values, one named constant per
-`errorfamily` error code, the `WiseErrorCode` constants for Wise's granular
-wire codes, and exported sentinel errors. Two sentinel families exist:
+typed errors above with their `ErrorCode()` values, the `WiseErrorCode`
+constants for Wise's granular wire codes, the SDK failure catalog (one named
+entry per failure mode the SDK itself produces), and exported sentinel
+errors. Three families exist:
+
+- **SDK failure catalog** (59 entries of type `CatalogEntry`): everything the
+  SDK itself does to a call, as opposed to what Wise answers. A _Rejection_
+  entry (`ErrBalanceInvalidRequest`, `ErrCurrencyInvalidLength`, ...) means
+  the SDK refused the request before it reached Wise; a _Corruption_ entry
+  (`ErrBalanceParseCurrency`, `ErrResponseDecode`, ...) means Wise's response
+  could not be interpreted. Runtime errors are derived from an entry, so
+  they match it by name through any wrap chain, and `errorfamily.Classify`
+  gives the family:
+
+  ```go
+  if errors.Is(err, wise.ErrCurrencyInvalidLength) {
+      fmt.Println("fix the currency code; this never reached Wise")
+  }
+
+  if errorfamily.Classify(err) == errorfamily.Corruption {
+      fmt.Println("wise sent something the SDK could not read")
+  }
+  ```
 
 - **Wise code sentinels** (wave 1): `ErrNotValid`, `ErrInvalidValue`,
   `ErrParameterMissing`, `ErrParameterInvalid`, `ErrInvalidRequest`,

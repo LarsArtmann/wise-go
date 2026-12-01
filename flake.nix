@@ -86,6 +86,7 @@
         ./internal_test.go
         ./errors_test.go
         ./match_test.go
+        ./catalog_test.go
         ./activities_internal_test.go
         ./helpers_test.go
         ./bench_test.go

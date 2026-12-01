@@ -8,7 +8,6 @@ import (
 	"net/url"
 	"time"
 
-	errorfamily "github.com/larsartmann/go-error-family"
 	"github.com/larsartmann/wise-go/internal/raw"
 	"github.com/samber/oops"
 )
@@ -22,22 +21,22 @@ func (c *Client) GetExchangeRate(
 	atTime time.Time,
 ) (*ExchangeRate, error) {
 	if source == "" {
-		return nil, errorfamily.NewRejection(
-			errorCodeRatesInvalidRequest,
+		return nil, newCoded(
+			ErrRatesInvalidRequest,
 			"source currency is required",
 		)
 	}
 
 	if target == "" {
-		return nil, errorfamily.NewRejection(
-			errorCodeRatesInvalidRequest,
+		return nil, newCoded(
+			ErrRatesInvalidRequest,
 			"target currency is required",
 		)
 	}
 
 	if source == target {
-		return nil, errorfamily.NewRejection(
-			errorCodeRatesInvalidRequest,
+		return nil, newCoded(
+			ErrRatesInvalidRequest,
 			"source and target currency must be different",
 		)
 	}
@@ -95,9 +94,9 @@ func decodeExchangeRates(
 	}
 
 	if len(rates) == 0 {
-		return raw.ExchangeRate{}, errorfamily.WrapCorruption(
+		return raw.ExchangeRate{}, wrapCoded(
 			ErrEmptyRateList,
-			errorCodeRatesEmptyResponse,
+			ErrRatesEmptyResponse,
 			fmt.Sprintf("no rates for %s-%s", source, target),
 		)
 	}
@@ -115,27 +114,27 @@ func decodeExchangeRates(
 func mapExchangeRate(r raw.ExchangeRate) (*ExchangeRate, error) {
 	atTime, err := parseWiseTimestamp(r.Time)
 	if err != nil {
-		return nil, errorfamily.WrapCorruption(
+		return nil, wrapCoded(
 			err,
-			errorCodeRatesParseTime,
+			ErrRatesParseTime,
 			fmt.Sprintf("parse time %q", r.Time),
 		)
 	}
 
 	source, err := NewCurrency(r.Source)
 	if err != nil {
-		return nil, errorfamily.WrapCorruption(
+		return nil, wrapCoded(
 			err,
-			errorCodeRatesParseSource,
+			ErrRatesParseSource,
 			fmt.Sprintf("source currency %q", r.Source),
 		)
 	}
 
 	target, err := NewCurrency(r.Target)
 	if err != nil {
-		return nil, errorfamily.WrapCorruption(
+		return nil, wrapCoded(
 			err,
-			errorCodeRatesParseTarget,
+			ErrRatesParseTarget,
 			fmt.Sprintf("target currency %q", r.Target),
 		)
 	}

@@ -9,8 +9,10 @@ again:
    `[]WiseErrorDetail{Code WiseErrorCode, Message string}`, in wire order.
 2. **`errors.Is(err, wise.ErrX)`** — the curated wave-1 sentinels below match
    by value through any wrap chain (the SDK's context wraps are `oops.Wrapf` layers).
-3. **`APIError.HasCode(WiseErrorCode)`** — any code, curated or not
-   (`WiseErrorCode` is an open enum: unknown wire values pass through).
+3. **`wise.HasCode(err, WiseErrorCode)`** — any code, curated or not, through
+   any wrap chain and any status class (`WiseErrorCode` is an open enum:
+   unknown wire values pass through). The method form `APIError.HasCode`
+   does the same once you hold the type.
 
 The first granular code also lands in `ErrorContext()` as `wise_code` for log
 pipelines.
@@ -71,6 +73,22 @@ mapping (400 → `*BadRequestError`, 401/403 → `*AuthError`, 403 + 2FA headers
 → `*SCAChallengeError`, 404 → `*NotFoundError`, 429 → `*RateLimitError`,
 5xx → `*ServerError`, everything else → `*APIError`). Only `RateLimitError`
 and `ServerError` are retryable.
+
+## SDK failure catalog (the SDK's own errors)
+
+Everything above is a Wise verdict. The SDK's own failures — a request it
+refuses before sending, a response it cannot interpret — are the 59-entry
+catalog in `errors.go`, each entry a `CatalogEntry` (coded + classified):
+
+| Family     | Meaning                                    | Examples                                                                         |
+| ---------- | ------------------------------------------ | -------------------------------------------------------------------------------- |
+| Rejection  | the request cannot be sent; fix the caller | `ErrBalanceInvalidRequest`, `ErrQuoteInvalidRequest`, `ErrCurrencyInvalidLength` |
+| Corruption | Wise's response could not be interpreted   | `ErrBalanceParseCurrency`, `ErrResponseDecode`, `ErrWebhookDecode`               |
+
+Match an entry by name (`errors.Is`); ask the family with
+`errorfamily.Classify(err)`. There is no string-typed code to copy: an entry
+is the only thing the SDK derives a coded error from (`newCoded`/`wrapCoded`
+take a `CatalogEntry`, nothing else).
 
 ## Funding errors are a separate surface
 

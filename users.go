@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"time"
 
-	errorfamily "github.com/larsartmann/go-error-family"
 	"github.com/larsartmann/wise-go/internal/raw"
 	"github.com/samber/oops"
 )
@@ -67,7 +66,7 @@ func (c *Client) GetMe(ctx context.Context) (*User, error) {
 func (c *Client) GetUser(ctx context.Context, userID UserID) (*User, error) {
 	var user raw.User
 
-	if err := fetchByID(ctx, c, userID, "user", errorCodeUserInvalidRequest,
+	if err := fetchByID(ctx, c, userID, "user", ErrUserInvalidRequest,
 		fmt.Sprintf("/v1/users/%d", userID.Get()), &user); err != nil {
 		return nil, err
 	}
@@ -96,9 +95,9 @@ func mapUser(user raw.User) (User, error) {
 
 	dateOfBirth, err := parseWiseDate(user.Detail.DateOfBirth)
 	if err != nil {
-		return User{}, errorfamily.WrapCorruption(
+		return User{}, wrapCoded(
 			err,
-			errorCodeUserParseDateOfBirth,
+			ErrUserParseDateOfBirth,
 			fmt.Sprintf("parse dateOfBirth %q", user.Detail.DateOfBirth),
 		)
 	}

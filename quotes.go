@@ -8,7 +8,6 @@ import (
 	"time"
 
 	id "github.com/larsartmann/go-branded-id"
-	errorfamily "github.com/larsartmann/go-error-family"
 	"github.com/larsartmann/wise-go/internal/raw"
 	"github.com/samber/oops"
 )
@@ -64,11 +63,11 @@ func (c *Client) GetQuote(
 	quoteID QuoteID,
 ) (*Quote, error) {
 	// art-dupl:accept paired requireID guards and the per-endpoint path literal are the deliberate two-idiom validation convention; an abstraction would take more parameters than it saves lines
-	if err := requireID(profileID, errorCodeQuoteInvalidRequest, "profileID"); err != nil {
+	if err := requireID(profileID, ErrQuoteInvalidRequest, "profileID"); err != nil {
 		return nil, err
 	}
 
-	if err := requireID(quoteID, errorCodeQuoteInvalidRequest, "quoteID"); err != nil {
+	if err := requireID(quoteID, ErrQuoteInvalidRequest, "quoteID"); err != nil {
 		return nil, err
 	}
 
@@ -96,7 +95,7 @@ func (c *Client) GetQuoteAccountRequirements(
 	ctx context.Context,
 	req QuoteAccountRequirementsRequest,
 ) ([]AccountRequirement, error) {
-	if err := requireID(req.QuoteID, errorCodeQuoteInvalidRequest, "quoteID"); err != nil {
+	if err := requireID(req.QuoteID, ErrQuoteInvalidRequest, "quoteID"); err != nil {
 		return nil, err
 	}
 
@@ -205,27 +204,27 @@ func (c *Client) quoteAccountRequirements(
 }
 
 func (r RefreshQuoteAccountRequirementsRequest) validate() error {
-	if err := requireID(r.QuoteID, errorCodeQuoteInvalidRequest, "quoteID"); err != nil {
+	if err := requireID(r.QuoteID, ErrQuoteInvalidRequest, "quoteID"); err != nil {
 		return err
 	}
 
 	if r.Recipient.Currency == "" {
-		return errorfamily.NewRejection(
-			errorCodeRecipientInvalidRequest,
+		return newCoded(
+			ErrRecipientInvalidRequest,
 			"recipient currency is required",
 		)
 	}
 
 	if r.Recipient.Type == "" {
-		return errorfamily.NewRejection(
-			errorCodeRecipientInvalidRequest,
+		return newCoded(
+			ErrRecipientInvalidRequest,
 			"recipient type is required",
 		)
 	}
 
 	if len(r.Recipient.Details) == 0 {
-		return errorfamily.NewRejection(
-			errorCodeRecipientInvalidRequest,
+		return newCoded(
+			ErrRecipientInvalidRequest,
 			"recipient details are required (at least the field that triggered the refresh)",
 		)
 	}
@@ -265,7 +264,7 @@ func (r CreateQuoteRequest) validate() error {
 }
 
 func (r CreateQuoteRequest) validateAuthenticated(profileID ProfileID) error {
-	if err := requireID(profileID, errorCodeQuoteInvalidRequest, "profileID"); err != nil {
+	if err := requireID(profileID, ErrQuoteInvalidRequest, "profileID"); err != nil {
 		return err
 	}
 
@@ -274,50 +273,50 @@ func (r CreateQuoteRequest) validateAuthenticated(profileID ProfileID) error {
 
 func (r CreateQuoteRequest) validateCommon() error {
 	if r.SourceCurrency == "" {
-		return errorfamily.NewRejection(
-			errorCodeQuoteInvalidRequest,
+		return newCoded(
+			ErrQuoteInvalidRequest,
 			"sourceCurrency is required",
 		)
 	}
 
 	if r.TargetCurrency == "" {
-		return errorfamily.NewRejection(
-			errorCodeQuoteInvalidRequest,
+		return newCoded(
+			ErrQuoteInvalidRequest,
 			"targetCurrency is required",
 		)
 	}
 
 	if r.SourceCurrency == r.TargetCurrency {
-		return errorfamily.NewRejection(
-			errorCodeQuoteInvalidRequest,
+		return newCoded(
+			ErrQuoteInvalidRequest,
 			"sourceCurrency and targetCurrency must be different",
 		)
 	}
 
 	if r.SourceAmount == nil && r.TargetAmount == nil {
-		return errorfamily.NewRejection(
-			errorCodeQuoteInvalidRequest,
+		return newCoded(
+			ErrQuoteInvalidRequest,
 			"either sourceAmount or targetAmount is required",
 		)
 	}
 
 	if r.SourceAmount != nil && r.TargetAmount != nil {
-		return errorfamily.NewRejection(
-			errorCodeQuoteInvalidRequest,
+		return newCoded(
+			ErrQuoteInvalidRequest,
 			"only one of sourceAmount or targetAmount may be set",
 		)
 	}
 
 	if r.SourceAmount != nil && r.SourceAmount.Currency != r.SourceCurrency {
-		return errorfamily.NewRejection(
-			errorCodeQuoteInvalidRequest,
+		return newCoded(
+			ErrQuoteInvalidRequest,
 			"sourceAmount currency must match sourceCurrency",
 		)
 	}
 
 	if r.TargetAmount != nil && r.TargetAmount.Currency != r.TargetCurrency {
-		return errorfamily.NewRejection(
-			errorCodeQuoteInvalidRequest,
+		return newCoded(
+			ErrQuoteInvalidRequest,
 			"targetAmount currency must match targetCurrency",
 		)
 	}
@@ -412,9 +411,9 @@ func parseQuoteRateExpiration(quote raw.Quote) (time.Time, error) {
 
 	rateExpiration, err := parseWiseTimestamp(quote.RateExpirationTime)
 	if err != nil {
-		return time.Time{}, errorfamily.WrapCorruption(
+		return time.Time{}, wrapCoded(
 			err,
-			errorCodeQuoteParseRateExpiration,
+			ErrQuoteParseRateExpiration,
 			fmt.Sprintf("parse rateExpirationTime %q", quote.RateExpirationTime),
 		)
 	}
@@ -427,18 +426,18 @@ func parseQuoteRateExpiration(quote raw.Quote) (time.Time, error) {
 func parseQuoteCreated(quote raw.Quote) (time.Time, time.Time, error) {
 	created, err := parseWiseTimestamp(quote.CreatedTime)
 	if err != nil {
-		return time.Time{}, time.Time{}, errorfamily.WrapCorruption(
+		return time.Time{}, time.Time{}, wrapCoded(
 			err,
-			errorCodeQuoteParseCreated,
+			ErrQuoteParseCreated,
 			fmt.Sprintf("parse createdTime %q", quote.CreatedTime),
 		)
 	}
 
 	expiration, err := parseWiseTimestamp(quote.ExpirationTime)
 	if err != nil {
-		return time.Time{}, time.Time{}, errorfamily.WrapCorruption(
+		return time.Time{}, time.Time{}, wrapCoded(
 			err,
-			errorCodeQuoteParseExpiration,
+			ErrQuoteParseExpiration,
 			fmt.Sprintf("parse expirationTime %q", quote.ExpirationTime),
 		)
 	}
@@ -451,18 +450,18 @@ func parseQuoteCreated(quote raw.Quote) (time.Time, time.Time, error) {
 func mapQuoteMonetary(quote raw.Quote) (Money, Money, error) {
 	sourceCurrency, err := NewCurrency(quote.SourceCurrency)
 	if err != nil {
-		return Money{}, Money{}, errorfamily.WrapCorruption(
+		return Money{}, Money{}, wrapCoded(
 			err,
-			errorCodeQuoteParseSourceCurrency,
+			ErrQuoteParseSourceCurrency,
 			fmt.Sprintf("source currency %q", quote.SourceCurrency),
 		)
 	}
 
 	targetCurrency, err := NewCurrency(quote.TargetCurrency)
 	if err != nil {
-		return Money{}, Money{}, errorfamily.WrapCorruption(
+		return Money{}, Money{}, wrapCoded(
 			err,
-			errorCodeQuoteParseTargetCurrency,
+			ErrQuoteParseTargetCurrency,
 			fmt.Sprintf("target currency %q", quote.TargetCurrency),
 		)
 	}
@@ -481,27 +480,27 @@ func mapQuotePaymentOptions(options []raw.QuotePaymentOption) ([]QuotePaymentOpt
 	for _, option := range options {
 		delivery, err := parseWiseTimestamp(option.EstimatedDelivery)
 		if err != nil {
-			return nil, errorfamily.WrapCorruption(
+			return nil, wrapCoded(
 				err,
-				errorCodeQuoteParsePaymentOptionDelivery,
+				ErrQuoteParsePaymentOptionDelivery,
 				fmt.Sprintf("parse estimatedDelivery %q", option.EstimatedDelivery),
 			)
 		}
 
 		sourceCurrency, err := NewCurrency(option.SourceCurrency)
 		if err != nil {
-			return nil, errorfamily.WrapCorruption(
+			return nil, wrapCoded(
 				err,
-				errorCodeQuoteParsePaymentOptionSource,
+				ErrQuoteParsePaymentOptionSource,
 				fmt.Sprintf("payment option source currency %q", option.SourceCurrency),
 			)
 		}
 
 		targetCurrency, err := NewCurrency(option.TargetCurrency)
 		if err != nil {
-			return nil, errorfamily.WrapCorruption(
+			return nil, wrapCoded(
 				err,
-				errorCodeQuoteParsePaymentOptionTarget,
+				ErrQuoteParsePaymentOptionTarget,
 				fmt.Sprintf("payment option target currency %q", option.TargetCurrency),
 			)
 		}
