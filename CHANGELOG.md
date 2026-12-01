@@ -6,8 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added
+
+- Nothing yet.
+
+### Fixed
+
+- Nothing yet.
+
+## [0.19.0] - 2026-12-01
+
 ### Changed
 
+- The module floor is the patchless `go 1.27` (was `go 1.27.3`): a lower
+  floor, so nothing that built against v0.18.0 stops building.
 - Every typed error now unwraps to its `APIError`:
   `errors.AsType[*APIError]` reaches the status, headers and `Details` of
   every status class through any wrap chain. In an if/else chain, test
@@ -37,10 +49,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   so it catches empty bodies the `ErrResourceNotFound` sentinel needs a code
   for), `IsRetryable(err)` (the client's own retry predicate, now public)
   and `RetryAfter(err)`.
-
-### Fixed
-
-- Nothing yet.
 
 ## [0.18.0] - 2026-11-26
 

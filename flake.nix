@@ -118,10 +118,10 @@
         description = "Unofficial Go SDK for the Wise (TransferWise) API";
         inherit src;
         vendorHash = import ./vendorHash.nix;
-        # go.mod requires >= 1.27.3 since the 2026-11-04 deps bump; the
-        # nixpkgs default go is 1.26.x. Pin the branch explicitly (the
+        # go.mod requires go 1.27 (deps floor: go-error-family's `go 1.27`);
+        # the nixpkgs default go is 1.26.x. Pin the branch explicitly (the
         # bank-sync pattern) or every devshell go command fails
-        # GOTOOLCHAIN=local with "requires go >= 1.27.3".
+        # GOTOOLCHAIN=local with "requires go >= 1.27".
         goPkgAttr = "go_1_27";
         # D5 (docs/planning/2026-10-16_decision-memos.md): x86_64-darwin is
         # dropped from the check matrix — nixpkgs-26.11 no longer ships it
@@ -299,7 +299,7 @@
           # README's webhook block #27 once shipped an invalid shape that
           # only a hand run of md-go-validator caught (fixed 2026-09-29);
           # this fails that class at check time. The tool builds with go
-          # 1.27 — independent of the SDK's pinned 1.26 toolchain.
+          # 1.27 (its own go.mod floor), the same branch the SDK requires.
           checks.md-go-snippets =
             let
               md-go-validator = (pkgs.buildGoModule.override { go = pkgs.go_1_27; }) {

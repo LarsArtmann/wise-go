@@ -6,10 +6,10 @@
 # subprocesses.
 
 # go-version-auto-configure UNSKIPPED 2026-10-07: gvac v0.2.5's
-# respect_patch_floor makes the `go 1.26.0` pin policy instead of drift —
-# at or below the installed toolchain (1.26.7 fleet nixpkgs, 1.27.1
-# workstations) the directive is reported by no rule and never rewritten.
-# The go-version flipflop is structurally over.
+# respect_patch_floor makes the `go 1.27` floor (patchless since
+# 2026-12-01, the fleet go-mod-normalize shape) policy instead of drift —
+# at or below the installed toolchain the directive is reported by no rule
+# and never rewritten. The go-version flipflop is structurally over.
 tool_options:
   go-version-auto-configure:
     respect_patch_floor: true
@@ -39,12 +39,12 @@ tool_options:
     disabled_rules: "duplicate_type,composition_mixin,anti_pattern_large-struct"
 
 skip_steps:
-  # go-auto-upgrade cannot act in this repo by policy, so its 20 findings
-  # are permanent noise: (a) the jsonv1tov2 migrations require a go >= 1.27
-  # module directive and this repo pins the nixpkgs 1.26 toolchain line
-  # (AGENTS.md invariant, directive <= 1.26.x); (b) the samber/lo
-  # import-adding suggestions are declined by ADR 003 (dependency-light
-  # SDK). Re-enable when the go pin moves or the ADR is revisited.
+  # go-auto-upgrade cannot act in this repo by policy, so its findings
+  # are permanent noise: the samber/lo import-adding suggestions are
+  # declined by ADR 004 (samber/lo sits in the graph only as an oops
+  # transitive; a third-party call per loop buys no readability — AGENTS.md
+  # "go-auto-upgrade samber/lo + jsonv1tov2 findings are deliberate
+  # non-fixes"). Re-enable only when that disposition is revisited.
   - go-auto-upgrade
 
   # file-size-check: the max_file_size setting is DEAD at every layer —

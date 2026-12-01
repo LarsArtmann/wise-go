@@ -345,14 +345,12 @@ split multiplies sync surface for 40 KB of content). **BLOCKED: user
 memory-architecture call.** Source:
 `docs/status/2026-10-23_07-22_agents-md-split-brain-sweep.md` §g1/§f15.
 
-[ ] Go 1.27 toolchain migration — execute
-`docs/planning/2026-10-07_go-1.27-migration-plan.md` (4 unlock conditions,
-single-commit flip/rollback) when its conditions hold. Latest probe
-2026-10-31: nixpkgs go = **1.26.10** → condition 1 STILL not met (the 48
-govulncheck stdlib advisories therefore stay warning-class; see the resolved
-go-directive row above). Blocked on:
-nixpkgs stable 1.27, in-house deps verified on 1.27, erraudit local install,
-buildflow skip_steps removal. Source:
+[x] ~~Go 1.27 toolchain migration — execute~~ resolved 2026-12-01 (owner:
+"go.mod should be 1.27"): the module floor is the patchless `go 1.27`, the
+flake builds on `go_1_27`, govulncheck reports 0 vulnerabilities under it,
+and `buildflow -s gomod-check --fix` leaves the directive untouched. The
+plan's nixpkgs-default-go condition is met by the explicit `goPkgAttr` pin
+rather than by a nixpkgs bump. Source:
 `docs/status/2026-10-07_03-45_buildflow-red-to-green-repair-status.md` §g1.
 
 [x] ~~samber/do + health recheck cadence~~ resolved 2026-10-31 (blanket-directive

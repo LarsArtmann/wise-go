@@ -25,7 +25,7 @@
 git clone https://github.com/LarsArtmann/wise-go.git
 cd wise-go
 
-# 2. Enter the dev shell (sets GOEXPERIMENT, Go 1.26, golangci-lint, gopls)
+# 2. Enter the dev shell (sets GOEXPERIMENT, Go 1.27, golangci-lint, gopls)
 nix develop
 
 # 3. Verify the build
@@ -43,11 +43,11 @@ If you do not use Nix, see [Development Setup](#development-setup) for the manua
 
 ### Prerequisites
 
-| Tool          | Version | Purpose                                                 |
-| ------------- | ------- | ------------------------------------------------------- |
-| Go            | 1.26+   | Language runtime. Required for the `jsonv2` experiment. |
-| Nix (flakes)  | 2.18+   | Reproducible dev + CI environment (recommended)         |
-| golangci-lint | v2.13   | Linting (the `nix develop` shell provides this)         |
+| Tool          | Version | Purpose                                                                               |
+| ------------- | ------- | ------------------------------------------------------------------------------------- |
+| Go            | 1.27+   | Language runtime. Required by the `go 1.27` module floor and the `jsonv2` experiment. |
+| Nix (flakes)  | 2.18+   | Reproducible dev + CI environment (recommended)                                       |
+| golangci-lint | v2.13   | Linting (the `nix develop` shell provides this)                                       |
 
 ### Recommended: Nix
 

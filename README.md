@@ -3,7 +3,7 @@
 [![Go Reference](https://pkg.go.dev/badge/github.com/larsartmann/wise-go.svg)](https://pkg.go.dev/github.com/larsartmann/wise-go)
 [![Coverage](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Flarsartmann%2Fwise-go%2Fmaster%2F.github%2Fbadges%2Fcoverage.json&query=%24.message&label=coverage&color=%24.color)](https://github.com/larsartmann/wise-go/actions)
 [![Lint](https://img.shields.io/badge/lint-0%20issues-success)](https://github.com/larsartmann/wise-go)
-[![Go](https://img.shields.io/badge/Go-1.26+-00ADD8?logo=go&logoColor=white)](https://go.dev/)
+[![Go](https://img.shields.io/badge/Go-1.27+-00ADD8?logo=go&logoColor=white)](https://go.dev/)
 
 <!-- Coverage badge reads .github/badges/coverage.json, committed by the
      coverage-badge CI job. Measurement basis: total statement coverage over
@@ -90,7 +90,7 @@ Wise publishes no official Go SDK. An OpenAPI spec exists, but it reflects Wise'
 go get github.com/larsartmann/wise-go
 ```
 
-Requires **Go 1.26 or later** with the **`jsonv2` experiment** enabled. The `go-branded-id` and `go-error-family` dependencies use `encoding/json/v2`, which only builds when the experiment is on:
+Requires **Go 1.27 or later** with the **`jsonv2` experiment** enabled. The `go-branded-id` and `go-error-family` dependencies use `encoding/json/v2`, which only builds when the experiment is on:
 
 ```bash
 export GOEXPERIMENT=jsonv2   # add to ~/.bashrc / ~/.zshrc for persistence

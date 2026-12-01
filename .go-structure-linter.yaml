@@ -2,9 +2,10 @@
 # /pkg would break every consumer import path. Flat single-package layout
 # by design (same pattern as go-datastar ADR-002).
 presets: [flat]
-# go-version excluded: this repo deliberately pins go 1.26 (AGENTS.md
-# documents it as a deliberate non-fix); the go.mod pin satisfies the
-# toolchain policy and must not be auto-bumped.
+# go-version excluded: the go.mod directive is a patchless MINIMUM floor
+# (`go 1.27`, the highest dependency floor), not a claim about the newest
+# toolchain; the nixpkgs toolchain line moves independently. A go-version
+# finding here is noise by construction, so the rule is excluded.
 #
 # Layout-rule dispositions (2026-10-17, not covered by the flat preset):
 # - assets-directory: the SVGs are architecture-visualization skill output,
