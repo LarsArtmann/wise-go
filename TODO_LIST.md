@@ -118,6 +118,16 @@ cleared): 31 dirty files on top of `5e5200a`.
 would be wrong because Wise 4xx are also family Rejection). Build it or
 record the decline.
 [ ] Add the catalog dimension to `TestErrorSurfaceMappingMatrix`.
+[ ] Decide `IsRetryable` for SDK-local Rejections: it returns true for every
+error that is not a Wise verdict, including `NewCurrency`'s validation error,
+so a caller re-dispatching on it would loop. Document, or return false for a
+family Rejection that is not an `APIError`. Source:
+`docs/status/2026-12-01_20-30_go-floor-1.27-and-v0.19.0-release.md` §b.
+[ ] `go-humanize-linter` error at `activities.go:315` (comma-grouped number
+parsing): its fix would add a dependency against ADR 003. Disposition it
+(narrow the rule for this file, or accept the dependency) so the pre-commit
+hook can go green once the docs-gates debt is cleared. Source:
+`docs/status/2026-12-01_20-30_go-floor-1.27-and-v0.19.0-release.md` §b.
 [ ] Annotate the 82 struck-without-verdict items in archived planning docs
 (docs-gates annotate is red; blocks the pre-commit hook).
 [ ] `VACUUM` the 1.18 GB buildflow state DB
