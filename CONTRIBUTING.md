@@ -333,9 +333,9 @@ tag.
 
 ## Pre-commit Hooks
 
-Pre-commit hooks are provided via [git-hooks.nix](https://github.com/cachix/git-hooks.nix) and wired into `flake.nix`. They run `nix fmt` and (if installed) `buildflow` validation including `govalid-generate`.
+The pre-commit hook is BuildFlow's (`buildflow precommit install` runs `buildflow --build-mode pre-commit --staged-only`: formatting, lint, and the error-severity findings gate). It is not a flake check; `checks.pre-commit` was removed on 2026-12-01 because the imported git-hooks module configured zero hooks and failed unconditionally.
 
-Because the hooks invoke the Go toolchain, **you must commit with `GOEXPERIMENT=jsonv2` in your environment**:
+Because the hook invokes the Go toolchain, **commit from the dev shell** (or with `GOEXPERIMENT=jsonv2` in your environment):
 
 ```bash
 GOEXPERIMENT=jsonv2 git commit -m "..."
