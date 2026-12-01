@@ -1022,10 +1022,9 @@ Three matchers, one decision tree:
    `%w`) and the SDK's own context wraps ("create transfer for quote ...: ...") —
    and never breaks the match.
 3. **Any other granular code?** (the open enum — Wise adds codes over time) —
-   read the structured details with `APIError.Details` or branch with
-   `APIError.HasCode`. Both are promoted onto **every** typed error, so
-   extract the type your HTTP status maps to (table above) and call them
-   there.
+   branch with the package-level `wise.HasCode(err, code)` or read the first
+   code with `wise.Code(err)`. Both see through every wrap chain and every
+   typed error, so no type extraction comes first.
 
 ```go
 transfers, err := client.ListTransfers(ctx, wise.ListTransfersRequest{
@@ -1059,6 +1058,41 @@ the fields, sentinels carry the codes. A 429 whose body says
 `rate_limit_exceeded` satisfies both; a 5xx whose body says `system_error` is
 still a retryable `*ServerError` — the status drives the type, the body code
 drives the match.
+
+### Shortcuts for the common questions
+
+Five package-level matchers answer the questions a caller actually asks,
+through every wrap layer and without extracting a type first:
+
+| Question                              | Matcher                                                     |
+| ------------------------------------- | ----------------------------------------------------------- |
+| Did Wise say this code? (any code)    | `wise.HasCode(err, wise.WiseErrorCodeInvalidFileExtension)` |
+| What was Wise's first granular code?  | `code, ok := wise.Code(err)`                                |
+| Is the resource gone? (404, any body) | `wise.IsNotFound(err)`                                      |
+| Is it worth sending again?            | `wise.IsRetryable(err)`                                     |
+| How long did Wise ask us to wait?     | `delay, ok := wise.RetryAfter(err)`                         |
+
+```go
+if wise.IsNotFound(err) {
+    fmt.Println("gone; ErrResourceNotFound alone would miss a 404 with an empty body")
+}
+
+if code, ok := wise.Code(err); ok {
+    fmt.Printf("wise said %q\n", code)
+}
+
+if delay, ok := wise.RetryAfter(err); ok {
+    fmt.Printf("throttled; wait at least %s\n", delay)
+}
+```
+
+They rest on one property: every typed error unwraps to its `APIError`, so
+`errors.AsType[*wise.APIError]` reaches the status, headers and `Details` of
+**every** status class. The subtype is still the richer match (only
+`*RateLimitError` carries `RetryAfter`, only `*SCAChallengeError` carries the
+token), so in an if/else chain test `*APIError` last, as above.
+`wise.IsRetryable` is the SDK's own retry decision: a loop that re-dispatches
+on it behaves exactly like the client's built-in retry.
 
 Every error the SDK emits is named in one central catalog (`errors.go`): the
 typed errors above with their `ErrorCode()` values, one named constant per

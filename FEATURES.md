@@ -311,16 +311,16 @@ the plan; bulk payments only on a consumer demand signal).
 | Feature                                 | Status           | Evidence                                                                                                                                                 |
 | --------------------------------------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `wise.New(apiKey, opts...)` constructor | FULLY_FUNCTIONAL | `client.go:53`; functional-options pattern                                                                                                               |
-| Bearer-token authentication             | FULLY_FUNCTIONAL | `client.go:393` `setHeaders`                                                                                                                             |
+| Bearer-token authentication             | FULLY_FUNCTIONAL | `client.go:418` `setHeaders`                                                                                                                             |
 | Sandbox environment (`WithSandbox`)     | FULLY_FUNCTIONAL | `options.go:64`; `SandboxURL` const in `types.go:33`                                                                                                     |
 | Custom base URL (`WithBaseURL`)         | FULLY_FUNCTIONAL | `options.go:71`                                                                                                                                          |
 | Custom HTTP timeout (`WithTimeout`)     | FULLY_FUNCTIONAL | `options.go:95`                                                                                                                                          |
 | Custom retry policy (`WithRetry`)       | FULLY_FUNCTIONAL | `options.go:103`; exponential backoff with jitter via go-retry                                                                                           |
 | Custom HTTP client (`WithHTTPClient`)   | FULLY_FUNCTIONAL | `options.go:114`; accepts `Doer` interface (`client.go:42`)                                                                                              |
 | Correlation ID (`WithCorrelationID`)    | FULLY_FUNCTIONAL | `options.go:127`; sets `X-External-Correlation-Id` header on all requests                                                                                |
-| Retry with backoff (429, 5xx, network)  | FULLY_FUNCTIONAL | `client.go:146` `isRetryableError`; `Retry-After` honored via `DelayFunc` (capped)                                                                       |
-| `Authenticate(ctx)`                     | FULLY_FUNCTIONAL | `client.go:186`; delegates to `ListProfiles`                                                                                                             |
-| `Health(ctx)`                           | FULLY_FUNCTIONAL | `client.go:200`; credential-validating readiness probe (authenticated `ListProfiles` through the retry executor — not a cheap liveness check; see godoc) |
+| Retry with backoff (429, 5xx, network)  | FULLY_FUNCTIONAL | `client.go:119` binds the public `IsRetryable` matcher as the retry predicate; `Retry-After` honored via `DelayFunc` (capped)                            |
+| `Authenticate(ctx)`                     | FULLY_FUNCTIONAL | `client.go:153`; delegates to `ListProfiles`                                                                                                             |
+| `Health(ctx)`                           | FULLY_FUNCTIONAL | `client.go:168`; credential-validating readiness probe (authenticated `ListProfiles` through the retry executor — not a cheap liveness check; see godoc) |
 | `WithUserAgent` option (v0.11.0)        | FULLY_FUNCTIONAL | `options.go:88`; custom `User-Agent` on every request, default preserved (BDD)                                                                           |
 | Shared-client concurrency (v0.11.0)     | FULLY_FUNCTIONAL | `wise_test.go:269`; 16 parallel requests, per-request correlation-ID isolation, `-race`                                                                  |
 
@@ -360,26 +360,28 @@ the plan; bulk payments only on a consumer demand signal).
 
 ## Error handling
 
-| Feature                                           | Status           | Evidence                                                                                                                        |
-| ------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `APIError` base type                              | FULLY_FUNCTIONAL | `errors.go:251`; embeds into all subtypes; carries `Headers` (`:252`) and `Details` (`:259`)                                    |
-| `BadRequestError` (HTTP 400)                      | FULLY_FUNCTIONAL | `errors.go:435`; granular reason codes arrive in `Details`                                                                      |
-| `RateLimitError` (HTTP 429) with `RetryAfter`     | FULLY_FUNCTIONAL | `errors.go:330`; parses delta-seconds + HTTP-date                                                                               |
-| `RateLimitError.RateLimitedBy` (429 header)       | FULLY_FUNCTIONAL | `errors.go:334`; captures `X-Rate-Limited-By` header                                                                            |
-| `AuthError` (HTTP 401, 403)                       | FULLY_FUNCTIONAL | `errors.go:363`                                                                                                                 |
-| `SCAChallengeError` (403 + 2FA headers, v0.6.0)   | FULLY_FUNCTIONAL | `errors.go:379`; `TwoFAApprovalToken()` returns the OTT                                                                         |
-| `WithSCAApprovalToken` option (v0.6.0)            | FULLY_FUNCTIONAL | `options.go:161`; sends cleared OTT as `x-2fa-approval`                                                                         |
-| `NotFoundError` (HTTP 404)                        | FULLY_FUNCTIONAL | `errors.go:416`                                                                                                                 |
-| `ServerError` (HTTP 5xx)                          | FULLY_FUNCTIONAL | `errors.go:449`                                                                                                                 |
-| `ErrorCode()` / `ErrorFamily()` / `IsRetryable()` | FULLY_FUNCTIONAL | All implement go-error-family interfaces                                                                                        |
-| `errors.AsType` matching                          | FULLY_FUNCTIONAL | Demonstrated in README; tested                                                                                                  |
-| `APIError.Details` structured error envelope      | FULLY_FUNCTIONAL | `errors.go:261`; Wise's `errors[].code`/`message` per entry, wire order                                                         |
-| `WiseErrorCode` open enum (14 documented codes)   | FULLY_FUNCTIONAL | `errors.go:201`; unknown wire values pass through                                                                               |
-| Curated code sentinels (11) + `APIError.Is`       | FULLY_FUNCTIONAL | `ErrNotValid` (`errors.go:125`) ... `Is` (`errors.go:316`) matches `Details` codes through any wrap                             |
-| `APIError.HasCode(WiseErrorCode)`                 | FULLY_FUNCTIONAL | `errors.go:292`; open-enum matcher for uncurated codes                                                                          |
-| `wise_code` in `ErrorContext()`                   | FULLY_FUNCTIONAL | `errors.go:280` (APIError) and `errors.go:345` (RateLimitError); first granular code                                            |
-| Granular-code reference doc                       | FULLY_FUNCTIONAL | `docs/error-codes.md`; code, sentinel, status context, retry guidance                                                           |
-| Context wraps carry a stack trace (`samber/oops`) | FULLY_FUNCTIONAL | `oops.Wrapf`/`oops.Errorf`/`oops.New` at every construction site; sentinels stay comparable via `newSentinel` (`errors.go:172`) |
+| Feature                                                                        | Status           | Evidence                                                                                                                        |
+| ------------------------------------------------------------------------------ | ---------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `APIError` base type                                                           | FULLY_FUNCTIONAL | `errors.go:251`; embeds into all subtypes; carries `Headers` (`:252`) and `Details` (`:259`)                                    |
+| `BadRequestError` (HTTP 400)                                                   | FULLY_FUNCTIONAL | `errors.go:435`; granular reason codes arrive in `Details`                                                                      |
+| `RateLimitError` (HTTP 429) with `RetryAfter`                                  | FULLY_FUNCTIONAL | `errors.go:330`; parses delta-seconds + HTTP-date                                                                               |
+| `RateLimitError.RateLimitedBy` (429 header)                                    | FULLY_FUNCTIONAL | `errors.go:334`; captures `X-Rate-Limited-By` header                                                                            |
+| `AuthError` (HTTP 401, 403)                                                    | FULLY_FUNCTIONAL | `errors.go:363`                                                                                                                 |
+| `SCAChallengeError` (403 + 2FA headers, v0.6.0)                                | FULLY_FUNCTIONAL | `errors.go:379`; `TwoFAApprovalToken()` returns the OTT                                                                         |
+| `WithSCAApprovalToken` option (v0.6.0)                                         | FULLY_FUNCTIONAL | `options.go:161`; sends cleared OTT as `x-2fa-approval`                                                                         |
+| `NotFoundError` (HTTP 404)                                                     | FULLY_FUNCTIONAL | `errors.go:416`                                                                                                                 |
+| `ServerError` (HTTP 5xx)                                                       | FULLY_FUNCTIONAL | `errors.go:449`                                                                                                                 |
+| `ErrorCode()` / `ErrorFamily()` / `IsRetryable()`                              | FULLY_FUNCTIONAL | All implement go-error-family interfaces                                                                                        |
+| `errors.AsType` matching                                                       | FULLY_FUNCTIONAL | Demonstrated in README; tested                                                                                                  |
+| `APIError.Details` structured error envelope                                   | FULLY_FUNCTIONAL | `errors.go:261`; Wise's `errors[].code`/`message` per entry, wire order                                                         |
+| `WiseErrorCode` open enum (14 documented codes)                                | FULLY_FUNCTIONAL | `errors.go:201`; unknown wire values pass through                                                                               |
+| Curated code sentinels (11) + `APIError.Is`                                    | FULLY_FUNCTIONAL | `ErrNotValid` (`errors.go:125`) ... `Is` (`errors.go:316`) matches `Details` codes through any wrap                             |
+| `APIError.HasCode(WiseErrorCode)`                                              | FULLY_FUNCTIONAL | `errors.go:292`; open-enum matcher for uncurated codes                                                                          |
+| Subtypes unwrap to `APIError` (`match.go`)                                     | FULLY_FUNCTIONAL | `Unwrap` on all six subtypes; `errors.AsType[*APIError]` reaches every status class through any wrap chain                      |
+| Package matchers: `HasCode`, `Code`, `IsNotFound`, `IsRetryable`, `RetryAfter` | FULLY_FUNCTIONAL | `match.go`; chain-aware, no type extraction; `IsRetryable` is the client's own retry predicate                                  |
+| `wise_code` in `ErrorContext()`                                                | FULLY_FUNCTIONAL | `errors.go:280` (APIError) and `errors.go:345` (RateLimitError); first granular code                                            |
+| Granular-code reference doc                                                    | FULLY_FUNCTIONAL | `docs/error-codes.md`; code, sentinel, status context, retry guidance                                                           |
+| Context wraps carry a stack trace (`samber/oops`)                              | FULLY_FUNCTIONAL | `oops.Wrapf`/`oops.Errorf`/`oops.New` at every construction site; sentinels stay comparable via `newSentinel` (`errors.go:172`) |
 
 ## Type system
 

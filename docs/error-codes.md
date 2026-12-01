@@ -87,16 +87,27 @@ if errors.Is(err, wise.ErrResourceNotFound) {
     fmt.Println("gone; refresh before retrying")
 }
 
-// Any code (open enum). Status drives the type — a 400 is *BadRequestError —
-// and HasCode/Details are promoted onto every typed error:
-if br, ok := errors.AsType[*wise.BadRequestError](err); ok {
-    if br.HasCode(wise.WiseErrorCodeNotValid) {
-        fmt.Println("do not retry; fix the request")
-    }
+// Any code (open enum), through any wrap chain and any status class, with
+// no type extraction first:
+if wise.HasCode(err, wise.WiseErrorCodeNotValid) {
+    fmt.Println("do not retry; fix the request")
+}
 
-    for _, detail := range br.Details {
+// Every typed error unwraps to *wise.APIError, so the structured details
+// are one extraction away regardless of the status class:
+if apiErr, ok := errors.AsType[*wise.APIError](err); ok {
+    for _, detail := range apiErr.Details {
         fmt.Printf("%s: %s\n", detail.Code, detail.Message)
     }
+}
+
+// The common questions, without a type switch:
+if wise.IsNotFound(err) {
+    fmt.Println("gone (404, any body)")
+}
+
+if code, ok := wise.Code(err); ok {
+    fmt.Printf("wise said %q\n", code)
 }
 
 // The type still carries the fields:

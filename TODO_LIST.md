@@ -108,6 +108,41 @@ unfreezes on that first run (coverage-badge job, master pushes).
 
 ### Open
 
+Error-matcher follow-ups (source:
+`docs/status/2026-12-01_14-18_error-matcher-unwrap-and-package-matchers.md` §f,
+Unwrap + package matchers shipped in `match.go`):
+
+[ ] Audit bank-sync for `errors.AsType[*wise.APIError]` ordered BEFORE a
+subtype check; since the subtypes unwrap, such a chain now classifies every
+error as the base type. Fix or document "test `*APIError` last".
+[ ] `nix run .#apidiff` against v0.18.0 and read the report for the
+`Unwrap` addition before the next tag.
+[ ] Move the `Unwrap` behavior change under CHANGELOG "Changed" with the
+"test `*APIError` last" warning (it currently sits under "Added").
+[ ] `buildflow -s erraudit` and `buildflow -s art-dupl` after the change;
+expect the 58 `generic_return` warnings and nothing new.
+[ ] Full buildflow run after the `flake.nix` change landed:
+`BUILDFLOW_NO_RESULT_CACHE=1 GOTOOLCHAIN=auto buildflow --fix --build-mode=full`.
+[ ] Add the "unwraps to `*APIError`" dimension to
+`TestErrorSurfaceMappingMatrix` and a Ginkgo `Describe("Package matchers")`.
+[ ] Add `ExampleHasCode` / `ExampleIsRetryable` compile-only twins (with
+`//nolint:testableexamples`).
+[ ] Finish `docs/error-codes.md`: the top numbered list still names
+`APIError.HasCode` as the "any code" matcher; point it at `wise.HasCode`.
+[ ] Add "status-driven match vs code-driven match" to
+`docs/DOMAIN_LANGUAGE.md`.
+[ ] `checks.pre-commit` fails (`prek run --all-files`: no hooks found; the
+repo has no prek config). Delete the check or add a config.
+[ ] Refresh the vendored OpenAPI snapshot so CI Spec Drift goes green
+(`docs/reviews/wise-api-openapi.json`; the job is red since run
+`46366313011`).
+[ ] `flake.lock` locks `flake-parts` twice (`flake-parts`,
+`go-nix-helpers/flake-parts`): add
+`inputs.go-nix-helpers.flake-parts.follows = "flake-parts"`.
+[ ] Replace the deprecated `--go-upgrade-blame all` invocation with
+`--go-upgrade-blame touched` (buildflow preflight warning).
+[ ] Confirm the CI `dprint-format` failure is gone on the next pushed run.
+
 [x] ~~Close the daemon-commit format gap~~ closed at the gate level
 2026-10-31 — `checks.dprint-format` in `flake.nix`: the four plugin .wasm
 files are fetchurl-pinned, a wrapper config rewrites `dprint.json`'s

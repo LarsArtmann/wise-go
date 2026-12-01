@@ -18,7 +18,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
-- Nothing yet.
+- Every typed error now unwraps to its `APIError`: `errors.AsType[*APIError]`
+  reaches the status, headers and `Details` of every status class through any
+  wrap chain. In an if/else chain, test `*APIError` last.
+- Package-level matchers in `match.go`: `HasCode(err, code)` and
+  `Code(err)` for any granular Wise code, `IsNotFound(err)` (404 by status,
+  so it catches empty bodies the `ErrResourceNotFound` sentinel needs a code
+  for), `IsRetryable(err)` (the client's own retry predicate, now public)
+  and `RetryAfter(err)`.
 
 ### Fixed
 

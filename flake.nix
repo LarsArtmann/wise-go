@@ -62,6 +62,7 @@
         ./activities.go
         ./balances.go
         ./errors.go
+        ./match.go
         ./client.go
         ./transactions.go
         ./transfers.go
@@ -84,6 +85,7 @@
         ./internal/raw/types_test.go
         ./internal_test.go
         ./errors_test.go
+        ./match_test.go
         ./activities_internal_test.go
         ./helpers_test.go
         ./bench_test.go

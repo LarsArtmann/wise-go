@@ -116,7 +116,7 @@ func New(apiKey string, opts ...Option) *Client {
 	retryCfg.MaxAttempts = retryMax + 1
 	retryCfg.InitialDelay = retryMin
 	retryCfg.MaxDelay = retryMaxDelay
-	retryCfg.IsRetryable = isRetryableError
+	retryCfg.IsRetryable = IsRetryable
 	retryCfg.DelayFunc = func(attempt int, err error) time.Duration {
 		rle, ok := errors.AsType[*RateLimitError](err)
 		if !ok || rle.RetryAfter <= 0 {
@@ -147,40 +147,6 @@ func New(apiKey string, opts ...Option) *Client {
 		httpClient:       httpClient,
 		logger:           cfg.logger,
 	}
-}
-
-// isRetryableError decides whether a failed attempt triggers a retry. It
-// enumerates every type newAPIError produces: rate limits (429) and server
-// errors (5xx) retry; auth, not-found, SCA-challenge, and other client
-// errors are terminal. Untyped errors (network failures, request
-// construction) retry, matching the transport-error handling this
-// classification had before go-retry.
-func isRetryableError(err error) bool {
-	if _, ok := errors.AsType[*RateLimitError](err); ok {
-		return true
-	}
-
-	if _, ok := errors.AsType[*ServerError](err); ok {
-		return true
-	}
-
-	if _, ok := errors.AsType[*AuthError](err); ok {
-		return false
-	}
-
-	if _, ok := errors.AsType[*NotFoundError](err); ok {
-		return false
-	}
-
-	if _, ok := errors.AsType[*SCAChallengeError](err); ok {
-		return false
-	}
-
-	if _, ok := errors.AsType[*APIError](err); ok {
-		return false
-	}
-
-	return true
 }
 
 // Authenticate validates the API key by calling ListProfiles.
