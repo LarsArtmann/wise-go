@@ -44,17 +44,17 @@
     "go-branded-id": {
       "flake": false,
       "locked": {
-        "lastModified": 1790667043,
-        "narHash": "sha256-I1nyYWNCUdIixs4qJs2/ZJ6f09rqcHIw24WGl/C/Rx8=",
+        "lastModified": 1795271164,
+        "narHash": "sha256-ElQJ0DYqNDc7rBxQy07jVsKmZ6xJSCnF19JrIv/L/Ts=",
         "owner": "LarsArtmann",
         "repo": "go-branded-id",
-        "rev": "0fe9f367e6176d446634312c462477d2276ba025",
+        "rev": "dcc52f5067e8cf05eab191f9d071ae67b3c7c84a",
         "type": "github"
       },
       "original": {
         "owner": "LarsArtmann",
         "repo": "go-branded-id",
-        "rev": "0fe9f367e6176d446634312c462477d2276ba025",
+        "rev": "dcc52f5067e8cf05eab191f9d071ae67b3c7c84a",
         "type": "github"
       }
     },
