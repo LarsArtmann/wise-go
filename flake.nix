@@ -15,7 +15,7 @@
     };
 
     go-branded-id = {
-      url = "github:LarsArtmann/go-branded-id?rev=0fe9f367e6176d446634312c462477d2276ba025";
+      url = "github:LarsArtmann/go-branded-id?rev=dcc52f5067e8cf05eab191f9d071ae67b3c7c84a";
       flake = false;
     };
 
