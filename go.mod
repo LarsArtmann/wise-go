@@ -8,7 +8,7 @@ go 1.27
 
 require (
 	github.com/getkin/kin-openapi v0.149.0
-	github.com/larsartmann/go-branded-id v0.7.0
+	github.com/larsartmann/go-branded-id v0.8.0
 	github.com/larsartmann/go-composable-business-types/money v0.6.0
 	github.com/larsartmann/go-error-family v0.12.0
 	github.com/larsartmann/go-retry v0.9.0
