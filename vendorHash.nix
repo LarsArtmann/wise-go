@@ -11,4 +11,4 @@
 # Repair policy (AGENTS.md): never hand-paste a new hash — run
 # `buildflow -s nix-hash-fix --fix` (or the fake-hash dance for the
 # md-go-validator hash in vendorHashMdGoValidator.nix).
-"sha256-8a9zDHGQfHNmqVCeBtO0KUxGlZfCzGWviPcQAqETQdc="
+"sha256-8LLd6Wt0jr7/Z1CG0S6wre6k/SoP6WxTwY5G25VgNoM="
