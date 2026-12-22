@@ -7,7 +7,7 @@ Completed work lives in [CHANGELOG.md](CHANGELOG.md), never here.
 
 ## P2 — User-gated
 
-[ ] Push bank-sync's v0.16.0 pin bump — committed locally 2026-10-17 (go.mod +
+- [ ] Push bank-sync's v0.16.0 pin bump — committed locally 2026-10-17 (go.mod +
 flake input/lock + vendorHash dance + SCA mock paths flipped Q3→Q4 + sentinel-sweep
 verdict in its AGENTS/07); the parallel `internal/server` refactor landing green
 is the other input. **Recipe sweep done locally 2026-10-31** (bank-sync
@@ -16,21 +16,21 @@ docs/error-codes.md pointer; sweep verdict: all five existing branches are
 type-idiom-appropriate, no code-based branches to convert yet). Remaining:
 the PUSH. **User-gated: pushes to other repos need the explicit word.**
 
-[ ] Sandbox assumptions 1+3 — one capped (~30 min) browser SCA attempt
+- [ ] Sandbox assumptions 1+3 — one capped (~30 min) browser SCA attempt
 (existing `/tmp` tooling; DOM probe with a 20s timeout first, sandbox 2FA
 catch-all `111111`) would close the COMPACT-vs-FLAT content diff and the
 statement `details.type` census; otherwise bank the PARTIAL/BLOCKED verdicts
 permanently and delete the browser tooling. **User-gated (Q1 of the
 2026-10-17 self-review).**
 
-[ ] Lock the public API at v1.0 — audit is green (re-audit + growth lineage in
+- [ ] Lock the public API at v1.0 — audit is green (re-audit + growth lineage in
 `docs/reviews/archived/2026-08-21_v1.0-api-audit.md`, growth lineage maintained through
 the current 47-method surface); remaining: tag `v1.0.0`.
 User decision 2026-10-17: hold v1.0.0 — v0.16.0 (breaking allowed) ships the
 sandbox lane instead; revisit the tag once the v1 blockers in ROADMAP clear.
 **BLOCKED: needs the user's explicit approval (tagging is irreversible).**
 
-[ ] `RequestLog.RetryAfterDelay` API freeze — **PARKED FOR v1.0** (owner
+- [ ] `RequestLog.RetryAfterDelay` API freeze — **PARKED FOR v1.0** (owner
 decision 2026-10-17: breaking changes are allowed in v0.x, so freezing early
 buys nothing). When v1.0 planning starts: lock the delay-decision-entry shape
 (entry riding the `LogRequest` channel, `Method`/`URL` empty, honored wait as a
@@ -42,7 +42,7 @@ entry as-is at v1.x; the observer interface waits for a consumer need.
 Remaining: the owner's word at v1.x + the 3-line execution checklist in the
 memo.
 
-[x] ~~Typed recipient `Details`~~ resolved 2026-10-31 — spike memo
+- [x] ~~Typed recipient `Details`~~ resolved 2026-10-31 — spike memo
 `docs/planning/2026-10-31_12-28_typed-details-spike.md`: keep the map (the
 field vocabulary is server-owned and route-polymorphic; typed structs would
 promise what the SDK has no authority over), v1.0 freezes the map, and a
@@ -51,12 +51,12 @@ decision, not the vocabulary) sits in the parked demand-gated set. Census:
 only the GBP corridor appears in fixtures; a per-corridor census is
 implementation work for when a demand signal exists.
 
-[ ] Set the `CACHIX_AUTH_TOKEN` secret (and confirm the `larsartmann` cache
+- [ ] Set the `CACHIX_AUTH_TOKEN` secret (and confirm the `larsartmann` cache
 exists) — the CI cachix step (pinned to verified v15 commit `ad2ddac`) is
 `continue-on-error: true` until then.
 **BLOCKED: needs the user's cachix token.**
 
-[ ] Set the `ERRAUDIT_TOKEN` secret (PAT with read access to the private
+- [ ] Set the `ERRAUDIT_TOKEN` secret (PAT with read access to the private
 `github.com/larsartmann/erraudit` repo — the module is not on the public proxy)
 so the erraudit CI job can install the tool; until then that job's install step
 fails, the gate is skipped, and the job stays green (`continue-on-error` pattern,
@@ -64,7 +64,7 @@ fails, the gate is skipped, and the job stays green (`continue-on-error` pattern
 lines in the `erraudit` job to make the gate blocking.
 **BLOCKED: needs the user's PAT.**
 
-[x] ~~Rebuild the BuildFlow binary + swap the global profile~~ done 2026-10-31
+- [x] ~~Rebuild the BuildFlow binary + swap the global profile~~ done 2026-10-31
 (blanket directive; reversible via the same `nix profile remove/add` dance) —
 profile now carries **`74a9212`** (BuildFlow repo HEAD at execution time; was
 `4acfb12`), `buildflow doctor` clean (go1.27.3 embedded toolchain), and a
@@ -75,7 +75,7 @@ the 2026-10-31 status report). Historical: stale-binary era `e547e2b`→
 [#35](https://github.com/LarsArtmann/BuildFlow/issues/35). Source:
 `docs/status/2026-10-23_07-48_buildflow-recovery.md` §f4.
 
-[ ] Daemon observability — locate the auto-git daemon (no process/unit/log
+- [ ] Daemon observability — locate the auto-git daemon (no process/unit/log
 findable from inside a session), document a heartbeat/log location, and
 record whether the hook bypass (`--no-verify`) is intentional. Until then
 "is the daemon alive?" is answerable only from `git log` timestamps.
@@ -88,7 +88,7 @@ is about observability only. **BLOCKED: the owner knows where the daemon
 lives.** Source:
 `docs/status/2026-10-23_08-25_continuation-backlog-execution.md` §f4.
 
-[ ] Re-enable CI on GitHub — the auth blocker is RESOLVED (2026-09-13): all
+- [ ] Re-enable CI on GitHub — the auth blocker is RESOLVED (2026-09-13): all
 flake inputs moved from `git+ssh` to public `github:` URLs pinned by rev, so CI
 needs no secrets; the workflow file is refreshed (8 jobs incl. the network
 `pin-sync` job, 92.0 coverage gate single-sourced, tool pins).
@@ -111,67 +111,67 @@ unfreezes on that first run (coverage-badge job, master pushes).
 Catalog follow-ups (source:
 `docs/status/2026-12-01_16-23_sdk-failure-catalog-named-entries.md` §f):
 
-[ ] Commit the catalog batch (`--no-verify` or after the docs-gates debt is
+- [ ] Commit the catalog batch (`--no-verify` or after the docs-gates debt is
 cleared): 31 dirty files on top of `5e5200a`.
-[ ] Decide the family-tier matcher question: a `wise.IsSDKFailure(err)` for
+- [ ] Decide the family-tier matcher question: a `wise.IsSDKFailure(err)` for
 "Wise answered vs the SDK failed around the wire" (a naive `IsRejection`
 would be wrong because Wise 4xx are also family Rejection). Build it or
 record the decline.
-[ ] Add the catalog dimension to `TestErrorSurfaceMappingMatrix`.
-[ ] Decide `IsRetryable` for SDK-local Rejections: it returns true for every
+- [ ] Add the catalog dimension to `TestErrorSurfaceMappingMatrix`.
+- [ ] Decide `IsRetryable` for SDK-local Rejections: it returns true for every
 error that is not a Wise verdict, including `NewCurrency`'s validation error,
 so a caller re-dispatching on it would loop. Document, or return false for a
 family Rejection that is not an `APIError`. Source:
 `docs/status/2026-12-01_20-30_go-floor-1.27-and-v0.19.0-release.md` §b.
-[ ] `go-humanize-linter` error at `activities.go:315` (comma-grouped number
+- [ ] `go-humanize-linter` error at `activities.go:315` (comma-grouped number
 parsing): its fix would add a dependency against ADR 003. Disposition it
 (narrow the rule for this file, or accept the dependency) so the pre-commit
 hook can go green once the docs-gates debt is cleared. Source:
 `docs/status/2026-12-01_20-30_go-floor-1.27-and-v0.19.0-release.md` §b.
-[ ] Annotate the 82 struck-without-verdict items in archived planning docs
+- [ ] Annotate the 82 struck-without-verdict items in archived planning docs
 (docs-gates annotate is red; blocks the pre-commit hook).
-[ ] `VACUUM` the 1.18 GB buildflow state DB
+- [ ] `VACUUM` the 1.18 GB buildflow state DB
 (`~/.local/state/buildflow/buildflow.db`).
 
 Error-matcher follow-ups (source:
 `docs/status/2026-12-01_14-18_error-matcher-unwrap-and-package-matchers.md` §f,
 Unwrap + package matchers shipped in `match.go`):
 
-[ ] Audit bank-sync for `errors.AsType[*wise.APIError]` ordered BEFORE a
+- [ ] Audit bank-sync for `errors.AsType[*wise.APIError]` ordered BEFORE a
 subtype check; since the subtypes unwrap, such a chain now classifies every
 error as the base type. Fix or document "test `*APIError` last".
-[ ] `nix run .#apidiff` against v0.18.0 and read the report for the
+- [ ] `nix run .#apidiff` against v0.18.0 and read the report for the
 `Unwrap` addition before the next tag.
-[x] ~~Move the `Unwrap` behavior change under CHANGELOG "Changed" with the
+- [x] ~~Move the `Unwrap` behavior change under CHANGELOG "Changed" with the
 warning to test `*APIError` last~~ done 2026-12-01, see `CHANGELOG.md`
 Unreleased "Changed".
-[ ] `buildflow -s art-dupl` after the catalog change; erraudit is clean:
+- [ ] `buildflow -s art-dupl` after the catalog change; erraudit is clean:
 `erraudit lint ./... --type-aware --enforce-coded-errors --enforce-samber-oops`
 exits 0 with zero findings and `--max` reports only the 58 accepted
 `generic_return` warnings (2026-12-01).
-[ ] Full buildflow run after the `flake.nix` change landed:
+- [ ] Full buildflow run after the `flake.nix` change landed:
 `BUILDFLOW_NO_RESULT_CACHE=1 GOTOOLCHAIN=auto buildflow --fix --build-mode=full`.
-[ ] Add the "unwraps to `*APIError`" dimension to
+- [ ] Add the "unwraps to `*APIError`" dimension to
 `TestErrorSurfaceMappingMatrix` and a Ginkgo `Describe("Package matchers")`.
-[ ] Add `ExampleHasCode` / `ExampleIsRetryable` compile-only twins (with
+- [ ] Add `ExampleHasCode` / `ExampleIsRetryable` compile-only twins (with
 `//nolint:testableexamples`).
-[ ] Finish `docs/error-codes.md`: the top numbered list still names
+- [ ] Finish `docs/error-codes.md`: the top numbered list still names
 `APIError.HasCode` as the "any code" matcher; point it at `wise.HasCode`.
-[ ] Add "status-driven match vs code-driven match" to
+- [ ] Add "status-driven match vs code-driven match" to
 `docs/DOMAIN_LANGUAGE.md`.
-[ ] `checks.pre-commit` fails (`prek run --all-files`: no hooks found; the
+- [ ] `checks.pre-commit` fails (`prek run --all-files`: no hooks found; the
 repo has no prek config). Delete the check or add a config.
-[ ] Refresh the vendored OpenAPI snapshot so CI Spec Drift goes green
+- [ ] Refresh the vendored OpenAPI snapshot so CI Spec Drift goes green
 (`docs/reviews/wise-api-openapi.json`; the job is red since run
 `46366313011`).
-[ ] `flake.lock` locks `flake-parts` twice (`flake-parts`,
+- [ ] `flake.lock` locks `flake-parts` twice (`flake-parts`,
 `go-nix-helpers/flake-parts`): add
 `inputs.go-nix-helpers.flake-parts.follows = "flake-parts"`.
-[ ] Replace the deprecated `--go-upgrade-blame all` invocation with
+- [ ] Replace the deprecated `--go-upgrade-blame all` invocation with
 `--go-upgrade-blame touched` (buildflow preflight warning).
-[ ] Confirm the CI `dprint-format` failure is gone on the next pushed run.
+- [ ] Confirm the CI `dprint-format` failure is gone on the next pushed run.
 
-[x] ~~Close the daemon-commit format gap~~ closed at the gate level
+- [x] ~~Close the daemon-commit format gap~~ closed at the gate level
 2026-10-31 — `checks.dprint-format` in `flake.nix`: the four plugin .wasm
 files are fetchurl-pinned, a wrapper config rewrites `dprint.json`'s
 plugins to store paths, plugins compile into a throwaway `DPRINT_CACHE_DIR`,
@@ -182,7 +182,7 @@ A daemon-side post-commit hook remains available via the P2 observability
 row but is no longer load-bearing. Source:
 `docs/status/2026-10-23_08-25_continuation-backlog-execution.md` §f5/f6.
 
-[x] ~~Reconcile buildflow finding counts against direct tool output~~ done
+- [x] ~~Reconcile buildflow finding counts against direct tool output~~ done
 2026-10-31 (fresh binary `74a9212`): bandit direct = 0 and buildflow-reported
 = 0 — the 78-vs-1 inflation was a stale-binary artifact, gone with the
 rebuild. The "9 tools unavailable" set is non-applicable ecosystem tooling
@@ -193,7 +193,7 @@ Also: govulncheck reports 12 findings under the fresh binary (was 48 under
 the stale one) — AGENTS warning-class bullet updated. Source:
 `docs/status/2026-10-23_08-25_continuation-backlog-execution.md` §f7/f8.
 
-[x] ~~Upstream filings/proposals~~ done 2026-10-31 — (1) nixpkgs/vulnix:
+- [x] ~~Upstream filings/proposals~~ done 2026-10-31 — (1) nixpkgs/vulnix:
 **nothing to file — the premise healed**: NIST serves the
 `nvdcve-2.0-modified.json.gz` archive again (HEAD 200, ~14.5 MB, verified
 2026-10-31) and vulnix 1.12.5 completes (on-demand run over `./result`:
@@ -208,7 +208,7 @@ report-producing skill flows; voice-checked, draft kept in
 `docs/status/2026-10-23_07-48_buildflow-recovery.md` §f7,
 `docs/status/2026-10-23_08-25_continuation-backlog-execution.md` §f19.
 
-[x] ~~Continue the AGENTS.md prune~~ part 3 done 2026-10-31 (full-rewrite pass):
+- [x] ~~Continue the AGENTS.md prune~~ part 3 done 2026-10-31 (full-rewrite pass):
 56,812 → 40,634 bytes with every title preserved (69→69, pointer registry
 intact — anchor-check + doc-verify green) and every removed clause verified
 greppable at its evidence owner (narratives doc, `.buildflow.yml`, dprint
@@ -221,7 +221,7 @@ further would drop operative rules (Verschlimmbessern guard). History: part 1
 (→40,634). The remaining size lever is the per-area split decision (row
 below). Source: 21:45 plan M24/T87; 2026-10-23 plan T11; 2026-10-31 plan M6.
 
-[x] ~~Extend the anchor gate to `###`-heading pointers~~ done 2026-10-31 —
+- [x] ~~Extend the anchor gate to `###`-heading pointers~~ done 2026-10-31 —
 the shape-3 title registry in `scripts/anchor_check.py` now also registers
 `##`-and-deeper markdown headings from the living docs (generic headings —
 under two tokens or eight chars — are skipped for prefix safety; registry
@@ -233,7 +233,7 @@ pointers existed. Remaining prose-blind surface: backtick-form titles
 (``the `Gotcha` gotcha``) — deliberate, inline code is wire-string territory.
 Source: `docs/status/2026-10-23_16-07_pareto-unblocked-set-execution-title-gate-prune-battery.md` §e3.
 
-[ ] Consume the committed `benchstat` baseline
+- [ ] Consume the committed `benchstat` baseline
 (`docs/bench/2026-10-17_v0150_baseline.txt`) in the next perf-touching PR.
 Verdict 2026-10-17 (M25): NO benchmarked-path change shipped post-v0.15.0
 (Quote mapper + the money guard are not in the benchmark set), so there was
@@ -243,21 +243,21 @@ capture-hygiene rule (idle machine, capture at the tag) is written in
 with identical B/op and was discarded. benchstat is NOT in the devShell —
 install with `go install golang.org/x/perf/cmd/benchstat@latest`.
 
-[x] ~~`Health` deadline-mitigation BDD test~~ done 2026-10-31 — two
+- [x] ~~`Health` deadline-mitigation BDD test~~ done 2026-10-31 — two
 contexts in the `Health` describe: a deadline firing mid-backoff aborts
 inside the delay (context deadline exceeded, one request-log entry, &lt;1 s)
 and a deadline firing during an honored Retry-After wait emits the delay
 decision then stops (2 entries, no post-abort noise). Landed with
 `VerifyCredentials`.
 
-[x] ~~Health operability docs bundle~~ done 2026-10-31 — README DI recipe
+- [x] ~~Health operability docs bundle~~ done 2026-10-31 — README DI recipe
 carries the ctx-timeout bounding snippet (delay aborts mid-backoff because
 the retry delay is context-aware); `ExampleClient_Health` +
 `ExampleClient_VerifyCredentials` are compile-only godoc examples; `Health`
 godoc states the exact default budget (4 attempts x 30 s + up to 3 x 5 s
 honored Retry-After = 2 min 15 s).
 
-[x] ~~Harmonize surface-count denominators in AGENTS.md~~ done 2026-10-31 —
+- [x] ~~Harmonize surface-count denominators in AGENTS.md~~ done 2026-10-31 —
 convention: **47 public `*Client` methods / 46 Wise operations shipped /
 15 resource files** everywhere ("17 resource families" survives only as
 ROADMAP's enumerated trigger list; README's `16 resources` claims dropped).
@@ -266,7 +266,7 @@ bullet; the doc-verify gate pins the method count (FEATURES pattern updated
 in the same change — methods and operations diverged at `VerifyCredentials`).
 Source: 2026-10-31 status report §c5.
 
-[x] ~~Series index for `docs/architecture-understanding/`~~ done 2026-10-31 —
+- [x] ~~Series index for `docs/architecture-understanding/`~~ done 2026-10-31 —
 `docs/architecture-understanding/README.md`: table of all five artifacts with
 verdict one-liners, supersession chain (2026-10-31 recheck supersedes
 2026-10-16 on current-state claims), leave-alone note for generated
@@ -275,7 +275,7 @@ report §e6.
 
 ### Decisions (P3)
 
-[x] ~~`Health` code-half~~ done 2026-10-31 — executed memo D2-b's
+- [x] ~~`Health` code-half~~ done 2026-10-31 — executed memo D2-b's
 recommendation under the 2026-10-31 blanket execute directive: additive
 `VerifyCredentials(ctx)` (single authenticated `ListProfiles` round-trip,
 retry ladder disabled via a stateless-client shallow copy with
@@ -296,7 +296,7 @@ exhausted 5xx → `*ServerError`), and the consumer-side DI recipe (README
 "Dependency Injection & Health Checks", compile-verified vs v0.13.0 +
 master).
 
-[ ] Spec-drift gate posture — decide whether `--fail-on-drift` should be
+- [ ] Spec-drift gate posture — decide whether `--fail-on-drift` should be
 wired into `nix run .#pre-release` (releases then require a fresh vendored
 spec; today vendored-snapshot staleness is report-only) and where spec-drift
 recurs while CI is disabled (scheduled local run, buildflow step, or
@@ -308,22 +308,22 @@ pre-release stays report-only; the snapshot was re-vendored 2026-10-31
 remaining wire-up — lands with the CI re-enable (row in P2). Flip = wire
 `--fail-on-drift` into pre-release instead.
 
-[x] ~~Flake pinning strategy~~ resolved 2026-10-31 — (a) kept: rev pins +
+- [x] ~~Flake pinning strategy~~ resolved 2026-10-31 — (a) kept: rev pins +
 pin-sync gates stay the invariant (memo D4 annotated; the recommendation
 describes the standing state, no flake change needed).
 
-[x] ~~`BUILDFLOW_NO_RESULT_CACHE=1` standing default~~ resolved 2026-10-31 —
+- [x] ~~`BUILDFLOW_NO_RESULT_CACHE=1` standing default~~ resolved 2026-10-31 —
 (a) applied (blanket-directive default, reversible): every buildflow run in
 this repo uses the bypass invocation shape until BuildFlow #67 lands
 (documented in the AGENTS result-cache gotcha; memo D6 annotated). Source:
 `docs/status/2026-10-17_01-55_buildflow-warning-zero-full-session-status.md` §g3.
 
-[x] ~~`nix flake check --all-systems`~~ resolved 2026-10-31 — (b) applied:
+- [x] ~~`nix flake check --all-systems`~~ resolved 2026-10-31 — (b) applied:
 x86_64-darwin dropped from the `flake.nix` `systems` list (reversible
 one-liner; memo D5 annotated; AGENTS all-systems gotcha updated to shipped
 state).
 
-[x] ~~Vulnix replacement~~ resolved 2026-10-31 — **no replacement needed:
+- [x] ~~Vulnix replacement~~ resolved 2026-10-31 — **no replacement needed:
 NIST healed the feed** (archive HEAD 200 verified; vulnix completes). The
 step stays skip'd (unmaintained tool + closure-noise rationales, updated
 in `.buildflow.yml`), and non-Go closure scanning is available ON DEMAND:
@@ -334,7 +334,7 @@ ever wanted; the third-party NVD mirror stays declined. Re-enable trigger:
 a triage-worthy advisory class. Source:
 `docs/status/2026-10-23_07-48_buildflow-recovery.md` §g1.
 
-[x] ~~Stdlib-advisory go-directive policy~~ resolved 2026-10-31 (standing
+- [x] ~~Stdlib-advisory go-directive policy~~ resolved 2026-10-31 (standing
 posture applied, blanket directive): the go-mod-normalize policy wins — the
 directive stays `1.26.0`, the 48 govulncheck findings / 10 advisories stay
 warning-class until the Go 1.27 migration (M25/TODO row below retires
@@ -342,7 +342,7 @@ them). Clean findings output was never worth a policy violation that
 go-mod-normalize would revert anyway. Flip = the owner explicitly ordering
 a patch pin. Source: `docs/status/2026-10-23_07-48_buildflow-recovery.md` §g2.
 
-[ ] AGENTS.md structural split — keep the single file (with taxonomy/index,
+- [ ] AGENTS.md structural split — keep the single file (with taxonomy/index,
 see the split-brain sweep's systemic analysis) or split into per-area files
 loaded via `context_paths`. The 2026-10-23 split-brain recurrence is a
 direct symptom of the append-to-one-file pattern. Part-3 rewrite landed
@@ -355,7 +355,7 @@ split multiplies sync surface for 40 KB of content). **BLOCKED: user
 memory-architecture call.** Source:
 `docs/status/2026-10-23_07-22_agents-md-split-brain-sweep.md` §g1/§f15.
 
-[x] ~~Go 1.27 toolchain migration — execute~~ resolved 2026-12-01 (owner:
+- [x] ~~Go 1.27 toolchain migration — execute~~ resolved 2026-12-01 (owner:
 "go.mod should be 1.27"): the module floor is the patchless `go 1.27`, the
 flake builds on `go_1_27`, govulncheck reports 0 vulnerabilities under it,
 and `buildflow -s gomod-check --fix` leaves the directive untouched. The
@@ -363,7 +363,7 @@ plan's nixpkgs-default-go condition is met by the explicit `goPkgAttr` pin
 rather than by a nixpkgs bump. Source:
 `docs/status/2026-10-07_03-45_buildflow-red-to-green-repair-status.md` §g1.
 
-[x] ~~samber/do + health recheck cadence~~ resolved 2026-10-31 (blanket-directive
+- [x] ~~samber/do + health recheck cadence~~ resolved 2026-10-31 (blanket-directive
 default, reversible) — joins the ~8-week seasonal sweep (next ~2026-12-16)
 AND re-triggers on `samber/do` lifecycle releases (>v2.1.0). Wired in the
 AGENTS "Seasonal conventions" bullet + the series index
