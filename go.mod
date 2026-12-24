@@ -7,6 +7,7 @@ retract v0.6.0
 go 1.27
 
 require (
+	github.com/dustin/go-humanize v1.1.0
 	github.com/getkin/kin-openapi v0.149.0
 	github.com/larsartmann/go-branded-id v0.8.0
 	github.com/larsartmann/go-composable-business-types/money v0.6.0

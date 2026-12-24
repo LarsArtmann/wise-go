@@ -7,6 +7,8 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+
+	"github.com/dustin/go-humanize"
 	"time"
 
 	"github.com/larsartmann/wise-go/internal/raw"
@@ -320,13 +322,13 @@ func parseActivityAmount(text string) ActivityAmount {
 		return result
 	}
 
-	whole, fraction, _ := strings.Cut(strings.ReplaceAll(match[2], ",", ""), ".")
+	whole, fraction, _ := strings.Cut(match[2], ".")
 
-	if len(whole) > activityAmountWholeDigits {
+	if len(whole)-strings.Count(whole, ",") > activityAmountWholeDigits {
 		return result
 	}
 
-	wholeValue, err := strconv.ParseInt(whole, 10, 64)
+	wholeValue, err := humanize.ParseComma(whole)
 	if err != nil {
 		return result
 	}
