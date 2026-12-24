@@ -220,7 +220,7 @@ first audit against the v0.14.0 release state (no earlier baseline claimed).
 > Sources: this session's verification + the routed queues it left behind.
 > Items without a "routed" mark are the residue THIS report adds.
 
-1. ✅ ~~**Cut v0.15.0** — the structured error surface in `[Unreleased]` is~~ SHIPPED 2026-10-17: tag `415cce4` (pre-release chain exit 0, GitHub Release live, proxy + clean-dir `go get` verified); the original
+1. ✅ ~~**Cut v0.15.0** — the structured error surface in `[Unreleased]` is~~ SHIPPED 2026-10-17: commit `415cce4` (tag `v0.15.0`; pre-release chain exit 0, GitHub Release live, proxy + clean-dir `go get` verified); the original
    breaking (400s → `*BadRequestError`, 11 sentinels, `Details`); pre-release
    chain + release notes + bank-sync recipe pointer (routed: TODO P1).
 2. ⏳ **Security window: nixpkgs → go 1.26.9** when it lands (9 stdlib vulns
@@ -237,7 +237,7 @@ first audit against the v0.14.0 release state (no earlier baseline claimed).
 7. ⏳ **`Health` code-half decision** (routed: TODO P3 Decisions).
 8. ⏳ **Spec-drift `--fail-on-drift` posture** (routed: TODO P3 Decisions).
 9. ⏳ **Flake pinning strategy (rev vs tag)** (routed: TODO P3 Decisions).
-10. ✅ ~~**Darwin check matrix**~~ APPLIED 2026-10-17 (D5 option b under the train's blanket execution order, reversible): `go-standard.systems` 3-system list, `--all-systems` exit 0 (`03ad312`).
+10. ✅ ~~**Darwin check matrix**~~ done 2026-10-17 (D5 option b under the train's blanket execution order, reversible): `go-standard.systems` 3-system list, `--all-systems` exit 0 (`03ad312`).
 11. ⏳ **`BUILDFLOW_NO_RESULT_CACHE` standing default** (routed: TODO P3
     Decisions, new this session).
 12. ✅ ~~**Buildflow/infra micro-batch**~~ DONE 2026-10-17 (T56–T60: only `lll` lost; nested-fence filed as md-go-validator#11; #64 reproductions measured + commented; legacy db deleted after mtime proof; interrogate skip_steps'd) —
@@ -253,7 +253,7 @@ first audit against the v0.14.0 release state (no earlier baseline claimed).
 16. ✅ ~~**`Quote` residual wire fields**~~ DONE 2026-10-17 (all four incl. `preferredPayIn`; corruption-pinned; `bd584ca`) — original:
     `targetAmountAllowed`, `user` (routed: ROADMAP, new this session).
 17. ✅ ~~**Property tests for `Money` cents conversion**~~ DONE 2026-10-17 — the fuzz found a REAL boundary bug (non-representable amounts mapped to garbage cents) and `toMoney` now rejects them as Corruption (`2e64a4d`).
-18. ✅ ~~**CI fuzz smoke job**~~ SPEC'D 2026-10-17 (`4d3343d`: auto-discovering 3s-per-target job landed in ci.yml; activates with the workflow enable).
+18. ✅ ~~**CI fuzz smoke job**~~ done 2026-10-17 (`4d3343d`: auto-discovering 3s-per-target job landed in ci.yml; activates with the workflow enable).
 19. ✅ ~~**Repo polish** — `.github/ISSUE_TEMPLATE/config.yml`~~ DONE 2026-10-17 (`7e51ede`, discussions enabled repo-side) — original:
     toggle); session-claim convention for parallel sessions (routed: ROADMAP,
     new).
