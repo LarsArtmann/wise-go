@@ -5,6 +5,10 @@ ownership, and can be completed in one sitting. For long-term vision and raw ide
 see [ROADMAP.md](ROADMAP.md). For shipped features see [FEATURES.md](FEATURES.md).
 Completed work lives in [CHANGELOG.md](CHANGELOG.md), never here.
 
+## P1 — Docs-gates corpus debt (2026-12-23; pins ratchet DOWN, never up)
+
+- [ ] **Docs-gates corpus pass: drain the audit/annotate pins and run the cadence archive ritual** (Documentation; L; repo: wise-go; source: the 2026-12-23 `.docs-gates.json` adoption — the pins un-gated commits, the debt is real and rowed): three axes, one ritual. (a) **audit-all pin 607** — 607 unharvested open items replay across 86 reports (live + archived); verify each inline (done / Won't implement / NOT-DO / route with quoted row titles), then lower `audit_max`; at 0 restore strict (delete the key). (b) **annotate pin 79** — 79 findings (E/A + F) across archived/planning-archived files: repair verdict vocabulary (`APPLIED`/`SPEC'D` shapes → done/routed), fix the remaining ref/spacing findings, then lower `annotate_max`; the 3 LIVE findings were already fixed 2026-12-23 (tag→commit citation at 2026-10-17_03-36:223, two non-vocabulary verdicts at :240/:256). (c) **cadence** — 38 unarchived reports, oldest 74 days (fleet thresholds 15/21); only 3 December reports exist, so the gate stays RED until the archive ritual lands: skim/resolve + archive pre-December reports into `docs/status/archived/` with manifest rows (the cvagent 2026-12-23 shape), then the fleet thresholds hold again WITHOUT a per-repo override — none was written, deliberately. Until (c) lands, the BuildFlow findings gate fails on cadence alone; commits carry the footer via `--no-verify` with the red gate named (2026-12-23 precedent, commit `wise-<hash>` below).
+
 ## P2 — User-gated
 
 - [ ] Push bank-sync's v0.16.0 pin bump — committed locally 2026-10-17 (go.mod +
