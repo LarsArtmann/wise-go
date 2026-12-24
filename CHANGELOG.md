@@ -6,9 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
-### Added
+### Changed
 
-- Nothing yet.
+- The activity-feed amount reader parses comma-grouped whole parts via
+  `go-humanize`'s `ParseComma` instead of a hand-rolled comma strip
+  (dependency v1.1.0 added). Parsing behavior is unchanged: same accepted
+  shapes, same reject table, same exact int64 cents and the same 15-digit
+  whole-part bound.
 
 ### Fixed
 
