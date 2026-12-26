@@ -206,19 +206,19 @@ All code builds, tests, lints, and passes `nix flake check`. No broken state was
 20. ~~Statements (CSV/PDF) — `GetStatement` with format parameter~~ done — v0.9.0 (all six formats)
 21. Service-client sub-structure when resource count crosses 6-8 (ROADMAP Axis 3 trigger) ← still gated (threshold reached; sequencing decision in ROADMAP.md)
 22. Extract narrow service interfaces (`ProfileLister`, `BalanceLister`) when a consumer asks
-23. Add `context.Context` awareness to retry policy (currently uses `executor.WithContext`)
+23. ~~Add `context.Context` awareness to retry policy (currently uses `executor.WithContext`)~~ done — context-aware retry shipped via the go-retry v0.6 migration (ADR 003; ROADMAP Axis 3 "Context-aware retry")
 24. Add request/response logging hook (`WithLogger` option)
 25. Add metrics hook (`WithMetrics` option for Prometheus/OpenTelemetry)
-26. Add request ID header for tracing (`X-Request-ID` injection via `WithRequestID`)
+26. ~~Add request ID header for tracing (`X-Request-ID` injection via `WithRequestID`)~~ superseded — shipped as the correlation-ID hooks instead: client-wide `WithCorrelationID` + per-request `WithRequestCorrelationID` on Wise's documented `X-External-Correlation-Id` header (ROADMAP Axis 3, 2026-08-21)
 27. Add mTLS support documentation (Transport wrapping is documented but mTLS isn't)
-28. Add connection pooling configuration (`WithTransport(http.RoundTriper)`)
-29. Consider `BatchListTransactions` for multi-balance fetching
+28. ~~Add connection pooling configuration (`WithTransport(http.RoundTriper)`)~~ superseded — transport customization ships via `WithHTTPClient(Doer)`: callers bring their own http.Client/Transport (options.go; ROADMAP Axis 3 mTLS/otelhttp recipe)
+29. Consider `BatchListTransactions` for multi-balance fetching **→ routed to ROADMAP, the "Wishlist-era leftovers (Postman collection, currency-conversion helpers, batch APIs, mock server)" row**
 
 ### Documentation
 
 30. Write CONTRIBUTING.md section on the Money/Currency type system
 31. Write CONTRIBUTING.md section on the `internal/raw` boundary
-32. Add architecture decision record (ADR) for Money value object
+32. ~~Add architecture decision record (ADR) for Money value object~~ done — docs/adr/001-money-value-object-no-arithmetic.md
 33. Add ADR for internal/raw package boundary
 34. Add ADR for enum casing normalization rule
 35. Update README "Design Decisions" table with Money/Currency rationale
@@ -226,17 +226,17 @@ All code builds, tests, lints, and passes `nix flake check`. No broken state was
 37. Add "Date Handling" README section (UTC assumption, parseWiseDate vs parseRFC3339)
 38. Add godoc package example with end-to-end flow
 39. Create `.github/ISSUE_TEMPLATE/bug_report.md` with API version field
-40. Create `.github/PULL_REQUEST_TEMPLATE.md` with CHANGELOG checklist
+40. ~~Create `.github/PULL_REQUEST_TEMPLATE.md` with CHANGELOG checklist~~ done — .github/PULL_REQUEST_TEMPLATE.md carries the CHANGELOG checklist (plus race/lint/fmt/godoc items)
 
 ### Infrastructure / CI
 
 41. Add `nix flake check` without `--no-build` to CI (currently `--no-build` to skip the expensive build; should run the full check)
 42. Add Cachix cache to Nix CI job for Go module fetch performance
-43. Add `paths-ignore` for `internal/raw/**` when only docs change (consistency)
+43. ~~Add `paths-ignore` for `internal/raw/**` when only docs change (consistency)~~ done — ci.yml ignores doc-only changes at the workflow level (`**/*.md`, docs/**, LICENSE, badges), which subsumes the raw-layer case
 44. Add `gofumpt` to CI lint job (currently only runs locally via Nix)
 45. Add coverage threshold check to CI (fail if coverage drops below 90%)
-46. Add `govulncheck` for `internal/raw` dependencies
-47. Set up Renovate/Dependabot for Go module updates
+46. ~~Add `govulncheck` for `internal/raw` dependencies~~ done — the CI govulncheck job scans the whole module (`govulncheck ./...`), which covers internal/raw
+47. ~~Set up Renovate/Dependabot for Go module updates~~ done — .github/dependabot.yml (gomod + github-actions, weekly, grouped minor/patch)
 48. Add `go mod tidy` check to Nix flake check (currently only in GitHub Actions)
 49. Add pre-commit hook for `golangci-lint` (currently only `nix fmt`)
 50. Add release automation (goreleaser or Nix-based tag → GitHub release)

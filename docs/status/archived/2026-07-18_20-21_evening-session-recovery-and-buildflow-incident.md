@@ -120,7 +120,7 @@ All 13 skills from the prior session are committed and pushed: code-quality-scan
 | #     | Task                                                                                                                                    | Effort    |
 | ----- | --------------------------------------------------------------------------------------------------------------------------------------- | --------- |
 | ~~1~~ | ~~Add `env: GOEXPERIMENT: jsonv2` to `.github/workflows/ci.yml` all three jobs~~ done — GOEXPERIMENT wired into ci.yml env (v0.3.0 era) | ~~5 min~~ |
-| 2     | Verify CI passes after the fix                                                                                                          | 10 min    |
+| ~~2~~ | ~~Verify CI passes after the fix~~ done — GOEXPERIMENT=jsonv2 sits in ci.yml's global env (all jobs inherit) and the suite ran green through every release train since (v0.4.0–v0.19.0, CHANGELOG); GitHub CI re-enabled 2026-10-31 (TODO_LIST P2) | ~~10 min~~ |
 
 ### P1 — High urgency (this session's unfinished work)
 
@@ -129,7 +129,7 @@ All 13 skills from the prior session are committed and pushed: code-quality-scan
 | ~~3~~ | ~~Add `nix` job to ci.yml (cachix/install-nix-action + nix flake check)~~ done — nix job added to ci.yml                | ~~30 min~~ |
 | ~~4~~ | ~~Add README "Mocking the client" section~~ done — README Mocking the Client section                                    | ~~10 min~~ |
 | ~~5~~ | ~~Add README "Request middleware via WithHTTPClient" section~~ done — README Request Middleware section                 | ~~10 min~~ |
-| 6     | Review `CONTRIBUTING.md` for drift                                                                                      | 15 min     |
+| ~~6~~ | ~~Review `CONTRIBUTING.md` for drift~~ done — CONTRIBUTING.md was overhauled since (Go 1.27 floor, "The GOEXPERIMENT=jsonv2 Requirement" section, dev-shell + .envrc workflow, Flake-pin invariant, quarterly rollover ritual) | ~~15 min~~ |
 | ~~7~~ | ~~Expose `EndOfStatementBalance` on `ListTransactionsResponse`~~ done — EndOfStatementBalance exposed (v0.4.0, 4902dc3) | ~~30 min~~ |
 
 ### P2 — Medium (from the Pareto plan Phase 3)
@@ -137,28 +137,28 @@ All 13 skills from the prior session are committed and pushed: code-quality-scan
 | #  | Task                                                           | Effort |
 | -- | -------------------------------------------------------------- | ------ |
 | 8  | Wire `Retry-After` into failsafe-go backoff policy             | 60 min |
-| 9  | Register error types with `errorfamily.RegisterClassification` | 30 min |
-| 10 | Extract `wiseDateFormat` constant                              | 5 min  |
-| 11 | Document `GetBalance` O(n) cost                                | 5 min  |
-| 12 | Investigate 5.2% coverage gap                                  | 30 min |
+| ~~9~~ | ~~Register error types with `errorfamily.RegisterClassification`~~ won't implement — declined 2026-09-13: owned errors implement the Classified interface directly (go-error-family's prescribed path); overtaken by the samber/oops error system (ADR 004, v0.19.0) | ~~30 min~~ |
+| ~~10~~ | ~~Extract `wiseDateFormat` constant~~ done — `wiseDateFormat` is a named const (users.go) | ~~5 min~~ |
+| ~~11~~ | ~~Document `GetBalance` O(n) cost~~ moot — v0.9.0 switched GetBalance to the direct per-balance endpoint; the linear scan no longer exists (CHANGELOG [0.9.0]) | ~~5 min~~ |
+| ~~12~~ | ~~Investigate 5.2% coverage gap~~ done — coverage is CI-gated at 92% fail-below (ci.yml; measured 92.8% 2026-10-11) | ~~30 min~~ |
 | 13 | Add `WithUserAgent` option                                     | 20 min |
-| 14 | Add `WithLogger` option                                        | 45 min |
+| ~~14~~ | ~~Add `WithLogger` option~~ done — v0.9.0 WithLogger + per-attempt RequestLog (CHANGELOG [0.9.0] observability bullet) | ~~45 min~~ |
 
 ### P3 — Low (quality polish)
 
 | #  | Task                                           | Effort |
 | -- | ---------------------------------------------- | ------ |
-| 15 | Add benchmarks for hot paths                   | 45 min |
+| ~~15~~ | ~~Add benchmarks for hot paths~~ done 2026-09-13 (dbab2e4 — bench_test.go) | ~~45 min~~ |
 | 16 | Add `Example_*` test functions for godoc       | 30 min |
-| 17 | Add `fmt.Stringer` for enum types              | 30 min |
-| 18 | Consider `go:generate` for enum maps           | 60 min |
-| 19 | Run `brutal-self-review` skill                 | 45 min |
-| 20 | Run `status-report` skill (capstone dashboard) | 30 min |
-| 21 | Run `library-deep-dive` on failsafe-go         | 45 min |
-| 22 | Run `library-deep-dive` on go-branded-id       | 30 min |
-| 23 | Run `library-deep-dive` on go-error-family     | 30 min |
-| 24 | Run `bdd-testing` skill                        | 60 min |
-| 25 | Add integration test skeleton (live build tag) | 60 min |
+| ~~17~~ | ~~Add `fmt.Stringer` for enum types~~ won't implement — declined 2026-09-13: plain string enums; String() would print exactly what fmt already prints (07-05 report row 9) | ~~30 min~~ |
+| ~~18~~ | ~~Consider `go:generate` for enum maps~~ superseded — the duplicated switch-parsers were replaced by the generic `parseEnum[T]` helper (4f0604c, 2026-07-18); generation is moot | ~~60 min~~ |
+| ~~19~~ | ~~Run `brutal-self-review` skill~~ done — ran 2026-10-17 (docs/status/2026-10-17_09-27_post-v0160-brutal-self-review-and-full-status.md) | ~~45 min~~ |
+| ~~20~~ | ~~Run `status-report` skill (capstone dashboard)~~ done — standing practice: the report corpus (86 reports) is replayed by the docs-gates freshness battery | ~~30 min~~ |
+| ~~21~~ | ~~Run `library-deep-dive` on failsafe-go~~ superseded — failsafe-go was replaced by go-retry v0.6 (ADR 003, 2026-09); the deep-dive target left the dependency graph | ~~45 min~~ |
+| ~~22~~ | ~~Run `library-deep-dive` on go-branded-id~~ done — branded IDs are the standing design: go.mod pins go-branded-id and every ID is branded (CHANGELOG v0.11.0/v0.12.0 breaking branded-ID entries) | ~~30 min~~ |
+| ~~23~~ | ~~Run `library-deep-dive` on go-error-family~~ done — go-error-family is the error-family backbone since v0.1.0 (AGENTS Conventions), with construction via samber/oops (ADR 004) | ~~30 min~~ |
+| ~~24~~ | ~~Run `bdd-testing` skill~~ done — the suite is Ginkgo/Gomega BDD throughout; error-path BDD per endpoint shipped [0.10.0] and Health deadline BDD 2026-10-31 | ~~60 min~~ |
+| ~~25~~ | ~~Add integration test skeleton (live build tag)~~ done — sandbox_live_test.go (env-key-gated) + .github/workflows/sandbox-live.yml (ecdc738) | ~~60 min~~ |
 
 ### P4 — v0.3.0 (breaking changes)
 
@@ -177,32 +177,32 @@ All 13 skills from the prior session are committed and pushed: code-quality-scan
 | ------ | ------------------------------------------------------------------------------------------ | --------- |
 | ~~32~~ | ~~Remove `HasMore`; return `[]Transaction`~~ done — HasMore removed (v0.4.0)               | ~~1 hr~~  |
 | ~~33~~ | ~~Move raw types to `internal/raw`~~ done — raw types to internal/raw (v0.4.0)             | ~~2 hr~~  |
-| 34     | Lock public API                                                                            | 2 hr      |
+| 34     | Lock public API **→ routed to TODO_LIST, the "Lock the public API at v1.0" row** | 2 hr |
 | 35     | Write operations (POST/PATCH/DELETE helpers)                                               | 2 hr      |
-| 36     | Transfers resource                                                                         | 1 day     |
-| 37     | Recipients resource                                                                        | 1 day     |
-| 38     | Quotes resource                                                                            | 1 day     |
+| ~~36~~ | ~~Transfers resource~~ done — transfers.go: ListTransfers v0.7.0; CreateTransfer/FundTransfer/CancelTransfer v0.8.0+ (CHANGELOG) | ~~1 day~~ |
+| ~~37~~ | ~~Recipients resource~~ done — recipients.go (v0.8.0: ListRecipients/GetRecipient/CreateRecipient) | ~~1 day~~ |
+| ~~38~~ | ~~Quotes resource~~ done — quotes.go (v0.8.0 quotes API; expanded v0.8.19-era and v0.16.0) | ~~1 day~~ |
 | ~~39~~ | ~~Webhook signature verification~~ done — webhook signature verification (v0.9.0, e508572) | ~~1 day~~ |
 
 ### P6 — Tooling
 
 | #  | Task                                                                  | Effort |
 | -- | --------------------------------------------------------------------- | ------ |
-| 40 | Investigate buildflow `govalid-generate` failure (needs GOEXPERIMENT) | 30 min |
+| ~~40~~ | ~~Investigate buildflow `govalid-generate` failure (needs GOEXPERIMENT)~~ fixed 2026-07-23 — root cause was the missing GOEXPERIMENT in buildflow's subprocess env; the `.buildflow.yml` env key fixed govalid-generate (07-23 report), later superseded by buildflow's jsonv2 auto-detection (.buildflow.yml header, 2026-10-07) | ~~30 min~~ |
 | 41 | Consider adding `GOEXPERIMENT=jsonv2` to buildflow config             | 15 min |
 | 42 | Run `govulncheck` locally (blocked by security policy)                | 5 min  |
 | 43 | Consider pinning go-branded-id back to v0.3.1 if jsonv2 is too costly | 15 min |
-| 44 | Add `.envrc` support documentation                                    | 10 min |
-| 45 | Add nix CI caching (cachix)                                           | 30 min |
+| ~~44~~ | ~~Add `.envrc` support documentation~~ done — CONTRIBUTING documents .envrc (`use flake` + `use_go_env` via direnv) | ~~10 min~~ |
+| ~~45~~ | ~~Add nix CI caching (cachix)~~ done — Cachix CI steps landed (install-nix-action + Push to Cachix in ci.yml); the token stays user-gated (TODO_LIST P2 row) | ~~30 min~~ |
 
 ### P7 — Documentation
 
 | #  | Task                                                                  | Effort |
 | -- | --------------------------------------------------------------------- | ------ |
-| 46 | Update ROADMAP.md with jsonv2 dependency note                         | 10 min |
+| ~~46~~ | ~~Update ROADMAP.md with jsonv2 dependency note~~ superseded — the jsonv2 consumer note landed in CONTRIBUTING ("The GOEXPERIMENT=jsonv2 Requirement") instead of ROADMAP; buildflow's explicit pin was dropped 2026-10-07 (auto-detection, .buildflow.yml header) | ~~10 min~~ |
 | 47 | Update FEATURES.md with Doer interface + DetailType constants         | 10 min |
 | 48 | Document the buildflow auto-configure anti-pattern in CONTRIBUTING.md | 15 min |
-| 49 | Add "How to upgrade dependencies safely" to CONTRIBUTING.md           | 20 min |
+| ~~49~~ | ~~Add "How to upgrade dependencies safely" to CONTRIBUTING.md~~ superseded — delivered as CONTRIBUTING's "Flake-pin invariant" section (a go.mod bump MUST update the flake input rev; checks.pin-sync enforces it) | ~~20 min~~ |
 | 50 | Write ADR for GOEXPERIMENT=jsonv2 decision                            | 30 min |
 
 ---

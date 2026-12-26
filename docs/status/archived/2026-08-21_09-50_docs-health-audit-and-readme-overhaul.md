@@ -101,7 +101,7 @@ _Items 1–12 are new from this session's observations. Items 13–40 are carry-
 33. ~~Generic `Page[T]` pagination abstraction (third paginated endpoint trigger). Impact: Low. Effort: M. Refactor.~~ superseded — routed to ROADMAP, the "Pagination generalization" row (the third-paginated-endpoint trigger is still unmet).
 34. ~~Property-based tests for Money/Quote/Transfer mapping. Impact: Medium. Effort: M. Quality.~~ done — landed as Go fuzz targets rather than gopter: `FuzzToMoney`/`FuzzNewCurrency` (Money boundary), `FuzzParseWiseTimestamp`/`FuzzParseWiseDate`, `FuzzDecodeExchangeRates`, with corpora checked in under `testdata/fuzz/` (CHANGELOG [0.14.0]).
 35. ~~Service-client sub-structure decision + migration plan (threshold reached; sequence after core-flow completion). Impact: High. Effort: L. Refactor.~~ decided — ROADMAP Axis 4 records it: v1.0 on the flat surface first, then the service-client sub-structure in one release cycle (routed to ROADMAP, the "service-client sub-structure" row).
-36. Sandbox simulation helpers. Impact: Low. Feature. ← still open (ROADMAP long-tail).
+36. ~~Sandbox simulation helpers. Impact: Low. Feature.~~ won't implement — the Wise Simulation surface is OUT_OF_SCOPE in the FEATURES endpoint-coverage matrix (122-op out-of-scope tier incl. simulation); live behavior is covered by the key-gated sandbox_live lane instead.
 37. `GetAccountRequirements` (recipient-first flow). Impact: Medium. Effort: M. Feature. ← still open (plan tier 3+).
 38. `CheckAccountQuoteCompatibility`. Impact: Low. Effort: S. Feature. ← still open (plan tier 3+).
 39. Batch groups / direct debit / bulk settlement APIs. Impact: Low. Effort: L. Feature. ← still open (plan tier 3/4, demand-gated).

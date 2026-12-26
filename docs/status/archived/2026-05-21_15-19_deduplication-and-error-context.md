@@ -103,11 +103,11 @@ Nothing broken. All tests pass, no vet issues, no compile errors. Clean state.
 | ------ | --------------------------------------------------------------------------------------------------------------------------- | --------------- | --------- |
 | ~~1~~  | ~~Add CI pipeline (GitHub Actions: test, vet, lint)~~ done — ci.yml shipped (workflow disabled on GitHub — see FEATURES.md) | ~~🔴 Critical~~ | ~~1h~~    |
 | ~~2~~  | ~~Add `flake.nix` for build/task automation~~ done — flake.nix shipped 2026-07-18, canonical                                | ~~🔴 Critical~~ | ~~2h~~    |
-| 3      | Establish test coverage baseline (`go test -cover`)                                                                         | 🟠 High         | 30min     |
+| ~~3~~  | ~~Establish test coverage baseline (`go test -cover`)~~ done — coverage is CI-gated: ci.yml 92% fail-below gate + flake checks.test floor | ~~🟠 High~~ | ~~30min~~ |
 | 4      | Add consistent error context to `balances.go` and `profiles.go`                                                             | 🟠 High         | 30min     |
 | 5      | Add GoDoc to all exported types and functions                                                                               | 🟠 High         | 1h        |
 | 6      | Update CHANGELOG.md with de-duplication + error context work                                                                | 🟡 Medium       | 15min     |
-| 7      | Update AGENTS.md with test helper conventions                                                                               | 🟡 Medium       | 10min     |
+| ~~7~~  | ~~Update AGENTS.md with test helper conventions~~ done — AGENTS Conventions pin the test contracts (TestErrorContexts, TestIsRetryableContract) and the requireID/toTransfer helper conventions | ~~🟡 Medium~~ | ~~10min~~ |
 | 8      | Table-driven test for transaction type classifications                                                                      | 🟡 Medium       | 30min     |
 | 9      | Add `Example*` test functions for GoDoc                                                                                     | 🟡 Medium       | 1h        |
 | 10     | Add edge case tests for amount parsing (0, negative, very large)                                                            | 🟡 Medium       | 30min     |
@@ -116,15 +116,15 @@ Nothing broken. All tests pass, no vet issues, no compile errors. Clean state.
 | 13     | Extract error context into structured fields (not just strings)                                                             | 🟡 Medium       | 2h        |
 | 14     | Add configurable retry/backoff strategy                                                                                     | 🟢 Low          | 1h        |
 | 15     | Add request/response logging option                                                                                         | 🟢 Low          | 1h        |
-| 16     | Add context timeout enforcement per-request                                                                                 | 🟢 Low          | 30min     |
-| 17     | Add `go mod tidy` + dependabot config                                                                                       | 🟢 Low          | 15min     |
+| ~~16~~ | ~~Add context timeout enforcement per-request~~ done — context-aware retry shipped (go-retry v0.6, ADR 003; ROADMAP Axis 3) | ~~🟢 Low~~ | ~~30min~~ |
+| ~~17~~ | ~~Add `go mod tidy` + dependabot config~~ done — .github/dependabot.yml (gomod, weekly) | ~~🟢 Low~~ | ~~15min~~ |
 | 18     | Add `.golangci.yml` lint config                                                                                             | 🟢 Low          | 30min     |
 | ~~19~~ | ~~Remove dead `now` parameter in `mapTransaction` (AGENTS.md notes it)~~ done — dead now chain removed (07-05 session)      | ~~🟢 Low~~      | ~~15min~~ |
-| 20     | Add integration test skeleton (with `--live` flag)                                                                          | 🟢 Low          | 1h        |
+| ~~20~~ | ~~Add integration test skeleton (with `--live` flag)~~ done — sandbox_live_test.go (env-key-gated) + .github/workflows/sandbox-live.yml (ecdc738); first credentialed run 2026-10-17 (CHANGELOG [0.16.0]) | ~~🟢 Low~~ | ~~1h~~ |
 | 21     | Add `//go:build` tags for separating unit/integration tests                                                                 | 🟢 Low          | 15min     |
 | 22     | Add README section on testing conventions                                                                                   | 🟢 Low          | 15min     |
-| 23     | Audit `BalanceAmount.Cents()` for floating-point precision edge cases                                                       | 🟢 Low          | 30min     |
-| 24     | Add version constant/flag to the package                                                                                    | 🟢 Low          | 10min     |
+| ~~23~~ | ~~Audit `BalanceAmount.Cents()` for floating-point precision edge cases~~ superseded — public money moved to int64-cents Money (ADR 001); the raw.BalanceAmount.Cents() wire bridge is pinned by TestBalanceAmountCents | ~~🟢 Low~~ | ~~30min~~ |
+| ~~24~~ | ~~Add version constant/flag to the package~~ done — types.go carries `const Version` | ~~🟢 Low~~ | ~~10min~~ |
 | ~~25~~ | ~~Add contributing guidelines (CONTRIBUTING.md)~~ done — CONTRIBUTING.md exists and is current                              | ~~🟢 Low~~      | ~~30min~~ |
 
 ---

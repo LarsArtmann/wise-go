@@ -126,11 +126,11 @@ transactions.go:68:2: [gopls unusedparams][unusedparams] unused parameter: now
 | ~~4~~  | ~~Resolve go-structure-linter blocking — decide on `pkg/` vs root layout~~ **Won't implement — declined — flat root package is deliberate (ADR 002).** | ~~🔴 Critical~~ | ~~30min~~ | ~~Architecture~~ |
 | ~~5~~  | ~~Implement or remove dead `now` parameter in mapTransaction~~ done — dead now chain removed (07-05 session)                                           | ~~🟠 High~~     | ~~15min~~ | ~~Code~~         |
 | 6      | Add consistent error context to `balances.go` and `profiles.go`                                                                                        | 🟠 High         | 30min     | Code             |
-| 7      | Curate `.golangci.yml` — reduce from ~130 to ~30 lines                                                                                                 | 🟠 High         | 30min     | Quality          |
+| ~~7~~  | ~~Curate `.golangci.yml` — reduce from ~130 to ~30 lines~~ done — the curated config was restored and guard-documented (07-23 session; the buildflow clobber class is an AGENTS gotcha) | ~~🟠 High~~ | ~~30min~~ | ~~Quality~~ |
 | 8      | Add GoDoc to all exported types and functions                                                                                                          | 🟠 High         | 1h        | Docs             |
-| 9      | Update `CHANGELOG.md` with deduplication work                                                                                                          | 🟡 Medium       | 15min     | Docs             |
+| ~~9~~  | ~~Update `CHANGELOG.md` with deduplication work~~ done — CHANGELOG.md carries per-version history incl. the dedup rounds (requireID/toTransfer consolidation in [0.9.0]) | ~~🟡 Medium~~ | ~~15min~~ | ~~Docs~~ |
 | 10     | Update `AGENTS.md` with test helper conventions                                                                                                        | 🟡 Medium       | 10min     | Docs             |
-| 11     | Add coverage threshold enforcement in CI                                                                                                               | 🟡 Medium       | 15min     | CI/CD            |
+| ~~11~~ | ~~Add coverage threshold enforcement in CI~~ done — ci.yml coverage gate (92.0, fail-below) | ~~🟡 Medium~~ | ~~15min~~ | ~~CI/CD~~ |
 | 12     | Table-driven test for transaction type classifications                                                                                                 | 🟡 Medium       | 30min     | Tests            |
 | 13     | Add `Example*` test functions for GoDoc                                                                                                                | 🟡 Medium       | 1h        | Tests            |
 | 14     | Add edge case tests for amount parsing (0, negative, very large)                                                                                       | 🟡 Medium       | 30min     | Tests            |
@@ -139,11 +139,11 @@ transactions.go:68:2: [gopls unusedparams][unusedparams] unused parameter: now
 | 17     | Split `wise_test.go` into per-domain test files                                                                                                        | 🟡 Medium       | 30min     | Code             |
 | 18     | Add configurable retry/backoff strategy                                                                                                                | 🟢 Low          | 1h        | Feature          |
 | 19     | Add request/response logging option                                                                                                                    | 🟢 Low          | 1h        | Feature          |
-| 20     | Add context timeout enforcement per-request                                                                                                            | 🟢 Low          | 30min     | Feature          |
-| 21     | Add dependabot config for Go dependencies                                                                                                              | 🟢 Low          | 15min     | CI/CD            |
-| 22     | Add integration test skeleton (with `--live` flag)                                                                                                     | 🟢 Low          | 1h        | Tests            |
-| 23     | Add version constant/flag to the package                                                                                                               | 🟢 Low          | 10min     | Code             |
-| 24     | Audit `BalanceAmount.Cents()` for floating-point precision                                                                                             | 🟢 Low          | 30min     | Code             |
+| ~~20~~ | ~~Add context timeout enforcement per-request~~ done — context-aware retry shipped (go-retry v0.6, ADR 003; ROADMAP Axis 3) | ~~🟢 Low~~ | ~~30min~~ | ~~Feature~~ |
+| ~~21~~ | ~~Add dependabot config for Go dependencies~~ done — .github/dependabot.yml (gomod, weekly) | ~~🟢 Low~~ | ~~15min~~ | ~~CI/CD~~ |
+| ~~22~~ | ~~Add integration test skeleton (with `--live` flag)~~ done — sandbox_live_test.go + sandbox-live.yml (ecdc738); first credentialed run 2026-10-17 (CHANGELOG [0.16.0]) | ~~🟢 Low~~ | ~~1h~~ | ~~Tests~~ |
+| ~~23~~ | ~~Add version constant/flag to the package~~ done — types.go carries `const Version` | ~~🟢 Low~~ | ~~10min~~ | ~~Code~~ |
+| ~~24~~ | ~~Audit `BalanceAmount.Cents()` for floating-point precision~~ superseded — public money moved to int64-cents Money (ADR 001); the raw wire bridge is pinned by TestBalanceAmountCents | ~~🟢 Low~~ | ~~30min~~ | ~~Code~~ |
 | ~~25~~ | ~~Add contributing guidelines (`CONTRIBUTING.md`)~~ done — CONTRIBUTING.md exists and is current                                                       | ~~🟢 Low~~      | ~~30min~~ | ~~Docs~~         |
 
 ---

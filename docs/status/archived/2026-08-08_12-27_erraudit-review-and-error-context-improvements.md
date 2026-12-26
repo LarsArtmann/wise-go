@@ -182,8 +182,8 @@ The tool generates significant noise for idiomatic Go codebases. I should have b
 
 8. Research whether samber/oops and go-error-family can coexist
 9. Prototype samber/oops integration in one function, evaluate DX
-10. If adopting oops: migrate getWithQuery first, then map* functions, then public methods
-11. If not adopting: document the decision in an ADR or AGENTS.md
+10. ~~If adopting oops: migrate getWithQuery first, then map* functions, then public methods~~ superseded — oops was adopted (ADR 004, v0.19.0): call-site wrapping is `oops.Wrapf` with the inner error carrying name + classification (AGENTS Conventions)
+11. ~~If not adopting: document the decision in an ADR or AGENTS.md~~ moot — the adopt branch executed (ADR 004), so the not-adopting branch never applied; the decision is documented in docs/adr/004-samber-oops-error-construction.md and AGENTS Conventions
 12. Create curated erraudit suppressions for known-good patterns (bare error returns in cleanup, fmt.Errorf in a go-error-family project)
 13. Add erraudit (with curated flags) to `.buildflow.yml` quality gates
 14. Evaluate `--type-aware` flag accuracy — does it produce useful type information?
@@ -222,7 +222,7 @@ The tool generates significant noise for idiomatic Go codebases. I should have b
 
 36. Evaluate whether `parseEnum` should return a typed error instead of generic fmt.Errorf
 37. Consider adding `ErrorContext()` to all error types (some only have `ErrorCode()`)
-38. Add `IsRetryable()` to `APIError` base (currently only on RateLimit/Server)
+38. ~~Add `IsRetryable()` to `APIError` base (currently only on RateLimit/Server)~~ won't implement — the contract is pinned the other way: ONLY RateLimitError/ServerError implement IsRetryable, pinned by TestIsRetryableContract (AGENTS Conventions)
 39. Review whether `AuthError` should implement `ErrorContext()` (it doesn't)
 40. Review whether `NotFoundError` should implement `ErrorContext()` (it doesn't)
 41. Add structured logging for retry attempts in isRetryable
@@ -231,13 +231,13 @@ The tool generates significant noise for idiomatic Go codebases. I should have b
 ### Lower Priority (Tooling & Process)
 
 43. Pin erraudit version in flake.nix for reproducible audits
-44. Create `make audit` or flake app for running erraudit with project-appropriate flags
+44. ~~Create `make audit` or flake app for running erraudit with project-appropriate flags~~ superseded — erraudit runs as a CI job (ci.yml, pinned erraudit install) and as the embedded buildflow step (skip removed 2026-10-07 after BuildFlow #34); the invocation flags are recorded in TODO_LIST P3 — no make/flake wrapper was needed
 45. Add pre-commit hook for erraudit (with curated suppressions)
-46. Evaluate other Go error audit tools for comparison
+46. ~~Evaluate other Go error audit tools for comparison~~ superseded — erraudit became the standing audit tool (CI job + buildflow embedded step; zero findings 2026-12-01 per TODO_LIST P3); no competing-tool evaluation since
 47. Review go-error-family v0.10.0 changelog for new features to leverage
 48. Consider adding error wrapping depth metrics to monitoring
 49. Review whether `errors.Join` is appropriate anywhere in the codebase
-50. Evaluate moving from `//nolint` comments to a centralized nolint config
+50. ~~Evaluate moving from `//nolint` comments to a centralized nolint config~~ decided — inline //nolint stays, policed by nolintlint via the .golangci.yml exclusions source-rule, with per-directive rationales in AGENTS gotchas (e.g. the branching-flow panic suppressions in webhooks.go)
 
 ---
 

@@ -137,7 +137,7 @@ When I first ran `buildflow -s go-fix` (without `--fix`), I got "no executable n
 | #     | Task                                                                                      | Effort    |
 | ----- | ----------------------------------------------------------------------------------------- | --------- |
 | ~~1~~ | ~~Commit `.buildflow.yml` env key + AGENTS.md updates~~ done — landed in the same session | ~~2 min~~ |
-| 2     | Decide on `.gitattributes` (`* text=auto eol=lf`) — commit or revert                      | 1 min     |
+| ~~2~~ | ~~Decide on `.gitattributes` (`* text=auto eol=lf`) — commit or revert~~ done — committed: .gitattributes carries `* text=auto eol=lf` plus the linguist rules | ~~1 min~~ |
 | 3     | Decide on `flake.lock` nixpkgs bump — commit or revert                                    | 1 min     |
 | 4     | Run `direnv allow` to fix interactive shell GOEXPERIMENT                                  | 1 min     |
 
@@ -147,7 +147,7 @@ When I first ran `buildflow -s go-fix` (without `--fix`), I got "no executable n
 | - | ----------------------------------------------------------------------- | ------ |
 | 5 | Add `GOEXPERIMENT=jsonv2` to Nix home-manager go env config             | 10 min |
 | 6 | Verify `go env GOEXPERIMENT` returns `jsonv2` after home-manager switch | 2 min  |
-| 7 | Remove the stale `~/.config/go/env.local` file (Go doesn't read it)     | 1 min  |
+| ~~7~~ | ~~Remove the stale `~/.config/go/env.local` file (Go doesn't read it)~~ moot — the global GOEXPERIMENT-pin problem dissolved: buildflow auto-detects jsonv2 from the deps' direct imports (.buildflow.yml header, 2026-10-07), flake devShell + ci.yml set it explicitly, and .envrc carries `use flake` | ~~1 min~~ |
 
 ### P2 — Pre-existing buildflow findings (structural)
 
@@ -155,7 +155,7 @@ When I first ran `buildflow -s go-fix` (without `--fix`), I got "no executable n
 | ----- | ------------------------------------------------------------------------------------------------------------------------------ | ---------- |
 | 8     | Suppress `root-package-files` finding for this library (Go files in root is intentional)                                       | 5 min      |
 | ~~9~~ | ~~Pin GitHub Actions to SHA hashes (actions/checkout@v4 → @<sha>)~~ done — all GitHub Actions SHA-pinned (verified 2026-09-13) | ~~15 min~~ |
-| 10    | Address `assets-directory` and `internal-directory` warnings (or suppress)                                                     | 5 min      |
+| ~~10~~ | ~~Address `assets-directory` and `internal-directory` warnings (or suppress)~~ done — the buildflow findings battery reports zero findings today (TODO_LIST P1: the gate "fails on cadence alone", 2026-12-23); the directory warnings no longer fire | ~~5 min~~ |
 
 ### P3 — Documentation accuracy
 
@@ -170,24 +170,24 @@ When I first ran `buildflow -s go-fix` (without `--fix`), I got "no executable n
 | #  | Task                                                            | Effort |
 | -- | --------------------------------------------------------------- | ------ |
 | 14 | Wire `Retry-After` header into failsafe-go backoff policy       | 60 min |
-| 15 | Register error types with `errorfamily.RegisterClassification`  | 30 min |
-| 16 | Extract `wiseDateFormat` constant                               | 5 min  |
-| 17 | Document `GetBalance` O(n) linear-scan cost in doc comment      | 5 min  |
+| ~~15~~ | ~~Register error types with `errorfamily.RegisterClassification`~~ won't implement — declined 2026-09-13: owned errors implement the Classified interface directly; overtaken by the samber/oops error system (ADR 004, v0.19.0) | ~~30 min~~ |
+| ~~16~~ | ~~Extract `wiseDateFormat` constant~~ done — `wiseDateFormat` is a named const (users.go) | ~~5 min~~ |
+| ~~17~~ | ~~Document `GetBalance` O(n) linear-scan cost in doc comment~~ moot — v0.9.0 switched GetBalance to the direct per-balance endpoint; the linear scan no longer exists (CHANGELOG [0.9.0]) | ~~5 min~~ |
 | 18 | Add `WithUserAgent` option                                      | 20 min |
-| 19 | Add `WithLogger` option                                         | 45 min |
+| ~~19~~ | ~~Add `WithLogger` option~~ done — v0.9.0 WithLogger + per-attempt RequestLog (CHANGELOG [0.9.0] observability bullet) | ~~45 min~~ |
 | 20 | Add benchmarks for hot paths (parseWiseDate, amount conversion) | 45 min |
 | 21 | Add `Example_*` test functions for godoc                        | 30 min |
-| 22 | Add `fmt.Stringer` for enum types                               | 30 min |
+| ~~22~~ | ~~Add `fmt.Stringer` for enum types~~ won't implement — declined 2026-09-13: plain string enums; String() would print exactly what fmt already prints (07-05 report row 9) | ~~30 min~~ |
 
 ### P5 — v0.3.0 breaking changes (from ROADMAP)
 
 | #  | Task                                                           | Effort |
 | -- | -------------------------------------------------------------- | ------ |
-| 23 | Introduce `Money` value object                                 | 4 hr   |
-| 24 | Introduce `Currency` branded type                              | 2 hr   |
+| ~~23~~ | ~~Introduce `Money` value object~~ done — v0.4.0 Money value object (4902dc3; ADR 001) | ~~4 hr~~ |
+| ~~24~~ | ~~Introduce `Currency` branded type~~ done — v0.4.0 Currency with NewCurrency ISO-4217 validation (ROADMAP Axis 2) | ~~2 hr~~ |
 | 25 | Migrate Transaction/TransactionExchange/BalanceResult to Money | 3 hr   |
 | 26 | Normalize enum casing                                          | 1 hr   |
-| 27 | Reconcile `TransactionTypeUnknown`                             | 15 min |
+| ~~27~~ | ~~Reconcile `TransactionTypeUnknown`~~ done — the unreachable constant was removed in v0.4.0 (4902dc3) | ~~15 min~~ |
 | 28 | Drop `Result` suffix or move raw types to `internal/raw`       | 2 hr   |
 
 ### P6 — CI and tooling
@@ -195,9 +195,9 @@ When I first ran `buildflow -s go-fix` (without `--fix`), I got "no executable n
 | #  | Task                                                                  | Effort |
 | -- | --------------------------------------------------------------------- | ------ |
 | 29 | Add `nix` job to ci.yml (cachix/install-nix-action + nix flake check) | 30 min |
-| 30 | Run `govulncheck` locally                                             | 5 min  |
-| 31 | Consider `go:generate` for enum maps                                  | 60 min |
-| 32 | Add nix CI caching (cachix)                                           | 30 min |
+| ~~30~~ | ~~Run `govulncheck` locally~~ done — govulncheck runs as a CI job (ci.yml, GOVULNCHECK_VERSION v1.8.0) and reports 0 vulnerabilities under the go 1.27 floor (v0.19.0-era) | ~~5 min~~ |
+| ~~31~~ | ~~Consider `go:generate` for enum maps~~ superseded — the duplicated switch-parsers were replaced by the generic `parseEnum[T]` helper (4f0604c, 2026-07-18); generation is moot | ~~60 min~~ |
+| ~~32~~ | ~~Add nix CI caching (cachix)~~ done — Cachix CI steps landed (install-nix-action + Push to Cachix in ci.yml); token stays user-gated (TODO_LIST P2 row) | ~~30 min~~ |
 
 ### P7 — Ecosystem investigation
 
@@ -211,10 +211,10 @@ When I first ran `buildflow -s go-fix` (without `--fix`), I got "no executable n
 
 | #  | Task                                             | Effort |
 | -- | ------------------------------------------------ | ------ |
-| 36 | Add integration test skeleton (live build tag)   | 60 min |
+| ~~36~~ | ~~Add integration test skeleton (live build tag)~~ done — sandbox_live_test.go (env-key-gated) + .github/workflows/sandbox-live.yml (ecdc738) | ~~60 min~~ |
 | 37 | Investigate the 5.2% coverage gap (94.8% → 100%) | 30 min |
-| 38 | Add BDD tests for critical user journeys         | 60 min |
-| 39 | Add error path tests for all API error types     | 45 min |
+| ~~38~~ | ~~Add BDD tests for critical user journeys~~ done — the suite is Ginkgo/Gomega BDD throughout; error-path BDD per endpoint shipped [0.10.0], Health/VerifyCredentials deadline BDD 2026-10-31 | ~~60 min~~ |
+| ~~39~~ | ~~Add error path tests for all API error types~~ done — error-path BDD coverage for every write endpoint plus GetTransfer (CHANGELOG [0.10.0]); TestErrorContexts + TestIsRetryableContract pin the type contracts | ~~45 min~~ |
 
 ### P9 — README and public docs
 
@@ -223,7 +223,7 @@ When I first ran `buildflow -s go-fix` (without `--fix`), I got "no executable n
 | 40 | Add README "Mocking the client" section (Doer interface)         | 10 min |
 | 41 | Add README "Request middleware via WithHTTPClient" section       | 10 min |
 | 42 | Document GOEXPERIMENT=jsonv2 requirement in README for consumers | 10 min |
-| 43 | Review CONTRIBUTING.md for drift                                 | 15 min |
+| ~~43~~ | ~~Review CONTRIBUTING.md for drift~~ done — CONTRIBUTING.md was overhauled since (Go 1.27 floor, jsonv2 requirement section, dev-shell + .envrc workflow, Flake-pin invariant, quarterly rollover ritual) | ~~15 min~~ |
 
 ### P10 — Architecture and design
 
@@ -232,10 +232,10 @@ When I first ran `buildflow -s go-fix` (without `--fix`), I got "no executable n
 | 44 | Expose `EndOfStatementBalance` on `ListTransactionsResponse` | 30 min |
 | 45 | Consider removing `HasMore` (always false, misleading)       | 30 min |
 | 46 | Write ADR for GOEXPERIMENT=jsonv2 decision                   | 30 min |
-| 47 | Run `brutal-self-review` skill on the codebase               | 45 min |
-| 48 | Run `data-model-review` skill on types.go                    | 60 min |
-| 49 | Run `library-deep-dive` on failsafe-go                       | 45 min |
-| 50 | Run `library-deep-dive` on go-branded-id                     | 30 min |
+| ~~47~~ | ~~Run `brutal-self-review` skill on the codebase~~ done — ran 2026-10-17 (docs/status/2026-10-17_09-27_post-v0160-brutal-self-review-and-full-status.md) | ~~45 min~~ |
+| ~~48~~ | ~~Run `data-model-review` skill on types.go~~ done — ran 2026-07-18 (docs/brainstorming/2026-07-18_data-model-review.html); its centerpiece Money/Currency shipped v0.4.0 | ~~60 min~~ |
+| ~~49~~ | ~~Run `library-deep-dive` on failsafe-go~~ superseded — failsafe-go was replaced by go-retry v0.6 (ADR 003, 2026-09); the deep-dive target left the dependency graph | ~~45 min~~ |
+| ~~50~~ | ~~Run `library-deep-dive` on go-branded-id~~ done — branded IDs are the standing design: go.mod pins go-branded-id and every ID is branded (CHANGELOG v0.11.0/v0.12.0 breaking branded-ID entries) | ~~30 min~~ |
 
 ---
 

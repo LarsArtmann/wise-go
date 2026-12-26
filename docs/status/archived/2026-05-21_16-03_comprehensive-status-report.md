@@ -175,9 +175,9 @@ Every commit attempt triggers `golangci-lint-auto-configure` which overwrites th
 | ~~2~~  | ~~Add CI pipeline (GitHub Actions: test, vet, lint)~~ done — ci.yml exists (workflow disabled on GitHub)                                               | ~~🔴 Critical~~ | ~~1h~~    | ~~CI/CD~~        |
 | ~~3~~  | ~~Resolve go-structure-linter blocking — decide on `pkg/` vs root layout~~ **Won't implement — declined — flat root package is deliberate (ADR 002).** | ~~🔴 Critical~~ | ~~30min~~ | ~~Architecture~~ |
 | ~~4~~  | ~~Curate `.golangci.yml` — reduce from 60+ to ~20 intentional linters~~ done — curated .golangci.yml restored and guarded (07-23 session)              | ~~🟠 High~~     | ~~30min~~ | ~~Quality~~      |
-| 5      | Add coverage threshold enforcement in CI                                                                                                               | 🟠 High         | 15min     | CI/CD            |
+| ~~5~~  | ~~Add coverage threshold enforcement in CI~~ done — ci.yml coverage gate (92.0, fail-below) + coverage-badge job | ~~🟠 High~~ | ~~15min~~ | ~~CI/CD~~ |
 | 6      | Add consistent error context to `balances.go` and `profiles.go`                                                                                        | 🟠 High         | 30min     | Code             |
-| 7      | Update `CHANGELOG.md` with this session's work                                                                                                         | 🟡 Medium       | 15min     | Docs             |
+| ~~7~~  | ~~Update `CHANGELOG.md` with this session's work~~ done — CHANGELOG.md carries per-version history from [0.1.0] through v0.19.0 | ~~🟡 Medium~~ | ~~15min~~ | ~~Docs~~ |
 | 8      | Update `AGENTS.md` with test helper conventions                                                                                                        | 🟡 Medium       | 10min     | Docs             |
 | 9      | Add GoDoc to all exported types and functions                                                                                                          | 🟡 Medium       | 1h        | Docs             |
 | 10     | Table-driven test for transaction type classifications                                                                                                 | 🟡 Medium       | 30min     | Tests            |
@@ -189,12 +189,12 @@ Every commit attempt triggers `golangci-lint-auto-configure` which overwrites th
 | 16     | Split `wise_test.go` into per-domain test files                                                                                                        | 🟡 Medium       | 30min     | Code             |
 | 17     | Add configurable retry/backoff strategy                                                                                                                | 🟢 Low          | 1h        | Feature          |
 | 18     | Add request/response logging option                                                                                                                    | 🟢 Low          | 1h        | Feature          |
-| 19     | Add context timeout enforcement per-request                                                                                                            | 🟢 Low          | 30min     | Feature          |
-| 20     | Add dependabot config for Go dependencies                                                                                                              | 🟢 Low          | 15min     | CI/CD            |
+| ~~19~~ | ~~Add context timeout enforcement per-request~~ done — context-aware retry shipped (go-retry v0.6, ADR 003; ROADMAP Axis 3) | ~~🟢 Low~~ | ~~30min~~ | ~~Feature~~ |
+| ~~20~~ | ~~Add dependabot config for Go dependencies~~ done — .github/dependabot.yml (gomod, weekly) | ~~🟢 Low~~ | ~~15min~~ | ~~CI/CD~~ |
 | ~~21~~ | ~~Remove or implement dead `now` parameter in `mapTransaction`~~ done — dead now chain removed (07-05 session)                                         | ~~🟢 Low~~      | ~~15min~~ | ~~Code~~         |
-| 22     | Add integration test skeleton (with `--live` flag)                                                                                                     | 🟢 Low          | 1h        | Tests            |
-| 23     | Add version constant/flag to the package                                                                                                               | 🟢 Low          | 10min     | Code             |
-| 24     | Audit `BalanceAmount.Cents()` for floating-point precision                                                                                             | 🟢 Low          | 30min     | Code             |
+| ~~22~~ | ~~Add integration test skeleton (with `--live` flag)~~ done — sandbox_live_test.go + sandbox-live.yml (ecdc738); first credentialed run 2026-10-17 (CHANGELOG [0.16.0]) | ~~🟢 Low~~ | ~~1h~~ | ~~Tests~~ |
+| ~~23~~ | ~~Add version constant/flag to the package~~ done — types.go carries `const Version` | ~~🟢 Low~~ | ~~10min~~ | ~~Code~~ |
+| ~~24~~ | ~~Audit `BalanceAmount.Cents()` for floating-point precision~~ superseded — public money moved to int64-cents Money (ADR 001); the raw wire bridge is pinned by TestBalanceAmountCents | ~~🟢 Low~~ | ~~30min~~ | ~~Code~~ |
 | ~~25~~ | ~~Add contributing guidelines (`CONTRIBUTING.md`)~~ done — CONTRIBUTING.md exists and is current                                                       | ~~🟢 Low~~      | ~~30min~~ | ~~Docs~~         |
 
 ---

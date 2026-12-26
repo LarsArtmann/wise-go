@@ -202,25 +202,25 @@ The most recent work replaced `cockroachdb/errors` with `go-error-family`, addin
 | ~~4~~ | ~~P1~~ done — TestErrorContexts + errors_test.go pin the classification matrix | ~~Add error classification tests (go-error-family integration)~~ | ~~High~~   | ~~30min~~ |
 | ~~5~~ | ~~P1~~ done — parseRetryAfter handles delta-seconds and HTTP-date (07-05)      | ~~Parse `Retry-After` header from 429 responses~~                | ~~Medium~~ | ~~15min~~ |
 | 6     | P1                                                                             | Add `BadRequestError` for 400 responses                          | Medium     | 20min     |
-| 7     | P1                                                                             | Add CI/CD (GitHub Actions)                                       | High       | 30min     |
+| ~~7~~ | ~~P1~~ done 2026-05-26 (12a5964 — ci.yml: build/test/lint/govulncheck; re-enabled on GitHub 2026-10-31, TODO_LIST P2 row) | ~~Add CI/CD (GitHub Actions)~~ | ~~High~~ | ~~30min~~ |
 | 8     | P1                                                                             | Consistent error wrapping strategy (errorfamily everywhere?)     | Medium     | 30min     |
-| 9     | P2                                                                             | Add GoReleaser config                                            | Medium     | 20min     |
+| 9     | P2 | Add GoReleaser config **→ routed to ROADMAP, the "GoReleaser-style release automation" row** | Medium | 20min |
 | 10    | P2                                                                             | Wire up failsafe-go circuit breaker                              | Medium     | 30min     |
 | 11    | P2                                                                             | Add request/response logging hook (Option)                       | Medium     | 45min     |
-| 12    | P2                                                                             | Examples directory with runnable programs                        | Medium     | 1hr       |
-| 13    | P2                                                                             | Add `GetProfile(ctx, id)` endpoint                               | Low        | 20min     |
-| 14    | P2                                                                             | Add `ListTransfers` endpoint                                     | High       | 2hr       |
-| 15    | P2                                                                             | Add `GetTransfer` endpoint                                       | Medium     | 30min     |
-| 16    | P2                                                                             | Add `CreateQuote` endpoint                                       | High       | 2hr       |
-| 17    | P2                                                                             | Add `CreateRecipient` endpoint                                   | High       | 2hr       |
-| 18    | P3                                                                             | Add `CreateTransfer` endpoint                                    | High       | 3hr       |
-| 19    | P3                                                                             | Add webhook validation and parsing                               | High       | 3hr       |
+| ~~12~~ | ~~P2~~ superseded — shipped as godoc examples in example_test.go instead of a runnable-programs directory (ROADMAP "Godoc examples") | ~~Examples directory with runnable programs~~ | ~~Medium~~ | ~~1hr~~ |
+| ~~13~~ | ~~P2~~ done — v0.8.0 (CHANGELOG [0.8.0]: GetProfile, GET /v2/profiles/{id}) | ~~Add `GetProfile(ctx, id)` endpoint~~ | ~~Low~~ | ~~20min~~ |
+| ~~14~~ | ~~P2~~ done — v0.7.0 (CHANGELOG [0.7.0]: ListTransfers with auto-pagination) | ~~Add `ListTransfers` endpoint~~ | ~~High~~ | ~~2hr~~ |
+| ~~15~~ | ~~P2~~ done — v0.8.0 (CHANGELOG [0.8.0]: GetTransfer, GET /v1/transfers/{id}) | ~~Add `GetTransfer` endpoint~~ | ~~Medium~~ | ~~30min~~ |
+| ~~16~~ | ~~P2~~ done — v0.8.0 (CHANGELOG [0.8.0]: quotes API — CreateQuote/GetQuote/CreateUnauthenticatedQuote) | ~~Add `CreateQuote` endpoint~~ | ~~High~~ | ~~2hr~~ |
+| ~~17~~ | ~~P2~~ done — v0.8.0 (CHANGELOG [0.8.0]: recipients API — CreateRecipient) | ~~Add `CreateRecipient` endpoint~~ | ~~High~~ | ~~2hr~~ |
+| ~~18~~ | ~~P3~~ done — v0.8.0 (CHANGELOG [0.8.0]: CreateTransfer, POST /v1/transfers) | ~~Add `CreateTransfer` endpoint~~ | ~~High~~ | ~~3hr~~ |
+| ~~19~~ | ~~P3~~ done — v0.9.0 VerifyWebhookSignature (e508572) + typed event decoding v0.11.0 (CHANGELOG) | ~~Add webhook validation and parsing~~ | ~~High~~ | ~~3hr~~ |
 | 20    | P3                                                                             | Integration tests against Wise sandbox                           | High       | 2hr       |
 | 21    | P3                                                                             | Race condition tests (`go test -race`)                           | Medium     | 30min     |
-| 22    | P3                                                                             | Benchmarks for SDK overhead                                      | Low        | 1hr       |
-| 23    | P3                                                                             | Context timeout propagation to failsafe-go                       | Medium     | 30min     |
-| 24    | P4                                                                             | golangci.yml project-specific config                             | Low        | 20min     |
-| 25    | P4                                                                             | Go doc examples for go.dev                                       | Low        | 1hr       |
+| ~~22~~ | ~~P3~~ done 2026-09-13 (dbab2e4 — bench_test.go) | ~~Benchmarks for SDK overhead~~ | ~~Low~~ | ~~1hr~~ |
+| ~~23~~ | ~~P3~~ done — context-aware retry shipped (go-retry v0.6 migration, ADR 003; ROADMAP Axis 3 "Context-aware retry") | ~~Context timeout propagation to failsafe-go~~ | ~~Medium~~ | ~~30min~~ |
+| ~~24~~ | ~~P4~~ done — curated .golangci.yml in place (restored + guard-documented 2026-07-23) | ~~golangci.yml project-specific config~~ | ~~Low~~ | ~~20min~~ |
+| ~~25~~ | ~~P4~~ done — example_test.go godoc examples (ROADMAP "Godoc examples") | ~~Go doc examples for go.dev~~ | ~~Low~~ | ~~1hr~~ |
 
 ---
 

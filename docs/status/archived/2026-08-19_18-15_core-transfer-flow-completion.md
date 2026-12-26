@@ -174,8 +174,8 @@ Nothing is broken or shipped dangerously. Honest missteps this session:
 
 ### Medium-term (completeness)
 
-37. `GetAccountRequirements` (recipient-first flow).
-38. `CreateRecipient` with refund + email-recipient support.
+37. ~~`GetAccountRequirements` (recipient-first flow).~~ done — shipped as the quote-side requirements flow: `GetQuoteAccountRequirements`/`RefreshQuoteAccountRequirements` + `ValidateTransferRequirements` (CHANGELOG [0.12.0]; ROADMAP Axis 1 "bridges quotes → recipients" / "completes the recipient-side two-pass" bullets).
+38. ~~`CreateRecipient` with refund + email-recipient support.~~ done — CreateRecipient shipped v0.8.0 (CHANGELOG [0.8.0]); refund-account and email-recipient route shapes ride the free-form `Details` map, deliberately kept per the 2026-10-31 typed-details decision (docs/planning/2026-10-31_12-28_typed-details-spike.md).
 39. `CheckAccountQuoteCompatibility`.
 40. Batch groups API.
 41. Direct debit accounts API.

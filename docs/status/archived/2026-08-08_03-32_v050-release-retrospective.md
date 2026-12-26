@@ -158,7 +158,7 @@ I reduced TODO_LIST from ~10 items across P1-P5 to just 2 items (P1: v1.0 lock, 
 
 8. **Formal exported-symbol audit** — enumerate every exported type, function, constant, method
 9. **Godoc review pass** — every exported symbol has a doc comment starting with its name
-10. **Lock the API** — tag `v1.0.0`
+10. **Lock the API** — tag `v1.0.0` **→ routed to TODO_LIST, the "Lock the public API at v1.0" row**
 11. **Add `wise.Version` constant** — embed the version string at build time
 12. ~~**Add breaking-change detection in CI** — `gorelease` or similar~~ done (gorelease runs locally via nix run .#apidiff (CI job gated on CI re-enable))
 
@@ -192,12 +192,12 @@ I reduced TODO_LIST from ~10 items across P1-P5 to just 2 items (P1: v1.0 lock, 
 ### CI/Tooling
 
 31. ~~**Pin all GitHub Actions to SHA** — security hardening (9 actions currently use tag pins)~~ done (all GitHub Actions SHA-pinned (07-23 session))
-32. **Add `gorelease` CI check** — detect breaking changes before merge
-33. **Fix go.mod direct/indirect require mixing** — buildflow warning
+32. ~~**Add `gorelease` CI check** — detect breaking changes before merge~~ superseded — gorelease landed as the pinned `nix run .#apidiff` flake app (release-time gate, flake.nix apps.apidiff) rather than a per-merge CI job
+33. ~~**Fix go.mod direct/indirect require mixing** — buildflow warning~~ done — go.mod carries clean direct and `// indirect` require blocks; the buildflow gomod-check step stays green
 34. ~~**Add coverage threshold gate** — fail CI if coverage drops below 90%~~ done (ci.yml 90% coverage gate (2026-09-13))
 35. ~~**Add `govulncheck` to nix flake check** — currently only in GitHub Actions~~ done (govulncheck job in ci.yml)
 36. **Extract `vendorHash` to separate file** — cleaner diffs (buildflow recommendation)
-37. **Add `codespell` to devShell** — currently missing, buildflow can't run it
+37. ~~**Add `codespell` to devShell** — currently missing, buildflow can't run it~~ done — pkgs.codespell is in the flake devShell
 
 ### Documentation
 
@@ -219,7 +219,7 @@ I reduced TODO_LIST from ~10 items across P1-P5 to just 2 items (P1: v1.0 lock, 
 
 48. **Add `errors.Is`/`errors.As` code samples to README** — the current error handling section shows `errors.As` but not `errors.Is`
 49. **Add retry policy documentation** — how many retries, what backoff curve, what's retried
-50. **Add LICENSE header to source files** — if required by the proprietary license
+50. ~~**Add LICENSE header to source files** — if required by the proprietary license~~ won't implement — the premise was wrong: LICENSE is Apache 2.0 (not proprietary), which requires no per-file headers; all release trains v0.1.0–v0.19.0 shipped without source headers
 
 ---
 
