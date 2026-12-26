@@ -159,14 +159,14 @@ Everything user-gated, correctly untouched:
 
 **Unblocks (user input, from the TODO list):**
 
-1. Provide `WISE_SANDBOX_API_KEY` (env or GH secret) — unblocks items 2–4.
+1. ~~Provide `WISE_SANDBOX_API_KEY` (env or GH secret) — unblocks items 2–4.~~ done 2026-10-17 (key provisioned — `~/.secrets/wise-sandbox.key` per AGENTS sandbox-lane facts; credentialed lane live: `sandbox_live_test.go` + `sandbox-live.yml`, ROADMAP "Sandbox verification — SHIPPED (2026-10-17)")
 2. Run the sandbox live-verification pass (5 assumptions: statement
    COMPACT/FLAT, `X-idempotence-uuid`, `details.type` enum, `/v1/rates`
    array shape, text/plain funding errors).
 3. Probe `GET /2026Q4/one-time-token/status`; flip `ottAPIVersion` if
    non-404; `go test ./...`; commit.
 4. First recorded sandbox-live workflow run + CHANGELOG entry.
-5. Approve + tag `v1.0.0`.
+5. Approve + tag `v1.0.0`. **→ routed to TODO_LIST, the "Lock the public API at v1.0" row**
 6. Decide `RequestLog.RetryAfterDelay` freeze (freeze shape vs observer
    interface) — apidiff says it is the only compatible delta vs v0.12.0.
 7. Decide typed recipient `Details` (v1.0 freezes the map; typed accessors

@@ -91,16 +91,16 @@ Ranked by impact. `NEW` = from this session; `CARRY #n` = item #n of `2026-10-05
 | 14 | README: if it tabulates the branded-ID set, add `CustomerTransactionID` (verify table exists first)                                           | Low    | S      | Documentation | CARRY #21           |
 | 15 | Add CHANGELOG migration snippet: before/after for the three retyped fields                                                                    | Low    | S      | Documentation | CARRY #22           |
 | 16 | `CreateBalanceRequest.IdempotencyKey` (plain string) → same brand treatment as `CustomerTransactionID`                                        | Medium | S      | Feature       | CARRY #23           |
-| 17 | Revisit `WebhookResource.AccountID` naming vs spec ("recipient account ID" / "balance account ID" per event)                                  | Medium | S      | Quality       | CARRY #24           |
+| ~~17~~ | ~~Revisit `WebhookResource.AccountID` naming vs spec ("recipient account ID" / "balance account ID" per event)~~ resolved 2026-12-26 — re-document path taken: `types.go` `WebhookResource.AccountID` now carries the per-event ID-space comment ("recipient account ID on transfer events, a balance ID on swift-in credit events") | Medium | S      | Quality       | CARRY #24           |
 | 18 | Typed per-event webhook payload accessors (e.g. `TransferStateChangeData.TransferID`) replacing comment-only polymorphism                     | Medium | M      | Feature       | CARRY #25           |
 | 19 | WebhookCreator/WebhookScope typed variants (user vs application) as discriminated accessors                                                   | Low    | M      | Feature       | CARRY #26           |
 | 20 | Run `buildflow format` once to normalize markdown edits (dprint)                                                                              | Low    | S      | Cleanup       | CARRY #27           |
-| 21 | Verify `.buildflow.yml` skip_steps survived the strong-id session (zero config drift)                                                         | Low    | S      | Cleanup       | CARRY #28           |
+| ~~21~~ | ~~Verify `.buildflow.yml` skip_steps survived the strong-id session (zero config drift)~~ verified 2026-12-26 — `.buildflow.yml:41` still carries the `skip_steps:` block | Low    | S      | Cleanup       | CARRY #28           |
 | 22 | Check `coverage/` and `.crush/` dirs are gitignored, not daemon-bait                                                                          | Low    | S      | Cleanup       | CARRY #29           |
 | 23 | Review git log for daemon commits sweeping unintended files (this session's sweep was clean — keep cadence)                                   | Low    | S      | Cleanup       | CARRY #30           |
 | 24 | CONTRIBUTING.md: document the `GOEXPERIMENT=jsonv2` requirement for non-Nix contributors                                                      | Medium | S      | Documentation | CARRY #31           |
 | 25 | Backfill GitHub Release objects for v0.10.0/v0.11.0 (v0.9.0 still shows as Latest)                                                            | Medium | S      | Release       | CARRY #32           |
-| 26 | After release cut: verify proxy.golang.org index + clean `go get module@version`                                                              | Medium | S      | Release       | CARRY #33           |
+| ~~26~~ | ~~After release cut: verify proxy.golang.org index + clean `go get module@version`~~ moot 2026-12-26 — eight release trains since ([0.13.0]…[0.19.0] in CHANGELOG.md) and consumer bank-sync's v0.16.0 pin resolve the module via the proxy | Medium | S      | Release       | CARRY #33           |
 | 27 | Check go-branded-id for a version > v0.5.1 (next dependency sweep; needs network)                                                             | Low    | S      | Cleanup       | CARRY #34           |
 | 28 | When CI re-enables: pin gofumpt/govulncheck versions in ci.yml instead of `@latest`                                                           | Medium | S      | Quality       | CARRY #35           |
 | 29 | Add SECURITY.md                                                                                                                               | Low    | S      | Documentation | CARRY #36           |
@@ -118,13 +118,13 @@ Ranked by impact. `NEW` = from this session; `CARRY #n` = item #n of `2026-10-05
 | 41 | Consider exposing `Transfer.CustomerTransactionID.Get()` in README transfer-tracking snippet                                                  | Low    | S      | Documentation | CARRY #48           |
 | 42 | Post-CI-enable: re-run the full gate set as CI would (proves the disabled-workflow era ends clean)                                            | Medium | M      | Quality       | CARRY #49           |
 | 43 | Archive resolved status-report items via docs-health ANNOTATE (keep annotate-inline policy)                                                   | Low    | S      | Documentation | CARRY #50           |
-| 44 | HARVEST this report's (f) into TODO_LIST.md / ROADMAP.md (docs-health HARVEST mode) — awaiting user go-ahead                                  | High   | M      | Cleanup       | NEW                 |
+| ~~44~~ | ~~HARVEST this report's (f) into TODO_LIST.md / ROADMAP.md (docs-health HARVEST mode) — awaiting user go-ahead~~ done 2026-10-07 — ROADMAP.md §"Raw ideas (harvested from status reports, 2026-10-07)" is that harvest | High   | M      | Cleanup       | NEW                 |
 | 45 | Wire the baseline gate into `.buildflow.yml` (or skip-list it deliberately) once task #2 lands                                                | Medium | S      | Quality       | NEW                 |
 | 46 | Re-check `grep '^go ' go.mod` after any future `go get`/buildflow run (standing 1.27-bump trap)                                               | Medium | S      | Cleanup       | NEW (standing trap) |
 | 47 | When UUID validation lands (task 33/34): regenerate baseline + re-triage strong-id list in the same session                                   | Low    | S      | Quality       | NEW                 |
 | 48 | Add the two panic nolint rationales as test names/comments in webhooks_test.go if not already pinned by decode tests                          | Low    | S      | Quality       | NEW                 |
 | 49 | Decide release vehicle for the breaking brand retypes (see g1; unblocks tasks 25/26 and CHANGELOG work)                                       | High   | S      | Release       | NEW (decision)      |
-| 50 | Pick the suppression endgame (see g2; unblocks tasks 2/5/37/45)                                                                               | High   | S      | Cleanup       | NEW (decision)      |
+| ~~50~~ | ~~Pick the suppression endgame (see g2; unblocks tasks 2/5/37/45)~~ decided 2026-10-07 — in-source `//nolint:branching-flow:panic` directives + the `.golangci.yml:300` nolintlint exclusion are the mechanism (AGENTS.md gotcha pins both false positives) | High   | S      | Cleanup       | NEW (decision)      |
 
 ---
 

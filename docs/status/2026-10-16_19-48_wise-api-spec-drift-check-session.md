@@ -172,8 +172,8 @@ implicit in my closing summary, not stated loudly. It is stated here.
 7. Rewrite the extractor on stdlib `go/parser` (small `go run`-able tool
 emitting JSON; python keeps fetch/match) — kills the whole regex-bug class.
 8. Verify ClearSCAChallenge's call sites (unverified collapse assumption).
-9. Document the 41-methods → 38-pairs collapse math (script docstring or
-AGENTS.md), next to the indirection list.
+9. ~~Document the 41-methods → 38-pairs collapse math (script docstring or~~
+~~AGENTS.md), next to the indirection list.~~ superseded 2026-10-17 — the regex extractor was rewritten on go/parser (commit `92b8f2f`); endpoint accounting is now pinned by the `EXTRACTION_FLOOR` constant + `--min-endpoints` override (scripts/spec_drift.py) and the parity gate `scripts/spec_drift_parity.py` (EQUAL at 43 endpoints), making the regex-era 41→38 collapse explanation obsolete
 10. Query-parameter conformance: at least required-params presence per matched
 path (the `?types=` NotNull class).
 11. Single-source the statement-format exemption (or enforce a cross-check)
@@ -183,8 +183,8 @@ typed webhook payloads — decide in/out of the check's scope.
 13. On-demand `buildflow -s gitleaks -s codespell` over scripts/spec_drift.py.
 14. Fetch robustness: retry on 429/5xx + configurable timeout for the spec
 download.
-15. `PYTHONDONTWRITEBYTECODE=1` (or `-B`) in the flake app to stop
-`__pycache__` litter.
+15. ~~`PYTHONDONTWRITEBYTECODE=1` (or `-B`) in the flake app to stop~~
+~~`__pycache__` litter.~~ done 2026-10-16 (commit `a576236`: the spec-drift flake app exports `PYTHONDONTWRITEBYTECODE=1`, flake.nix:850; the script-fixtures check gained it too, flake.nix:469)
 16. Surface the schema-granularity limitation in the script's own output header
 (one line: "checks paths+methods only"), not just the docstring.
 17. Cross-check `servers` URLs in the live spec vs the SDK's `SandboxURL`/
@@ -216,8 +216,8 @@ weekly automation IF 23 lands; otherwise cron on Lars's machine (needs g3).
 exemption path fires).
 32. METHOD GONE message polish (union-of-methods across multiple structural
 matches can mislead).
-33. Consider `--min-endpoints` CLI override for the floor guard (#4) so
-intentional surface changes need one explicit flag, not an edit.
+33. ~~Consider `--min-endpoints` CLI override for the floor guard (#4) so~~
+~~intentional surface changes need one explicit flag, not an edit.~~ done 2026-10-16 (commit `c7450e8`: `--min-endpoints` argparse flag in scripts/spec_drift.py — `floor = args.min_endpoints if … else EXTRACTION_FLOOR`)
 34. Note in FEATURES.md that per-endpoint coverage matrix is 2026Q3-based until
 #3 lands (honesty marker for readers).
 35. pin_sync.py: same test-coverage gap (no automated tests) — same pattern as
@@ -232,10 +232,10 @@ disabled alongside CI (one file, zero risk, instant value when CI returns).
 starts with a green spec-drift").
 40. Post-#1: annotate this report + the AGENTS.md gotcha inline (docs-health
 ANNOTATE) so the MISSING example doesn't outlive its cause.
-41. Sweep `/tmp` scenario fixtures into `testdata/` IF #6 is done (fixtures
-become first-class).
-42. Confirm codespell's `docs/reviews/*` skip still covers a future
-`2027Q1-spec-roll.md` (#29) — skip patterns are path-based.
+41. ~~Sweep `/tmp` scenario fixtures into `testdata/` IF #6 is done (fixtures~~
+~~become first-class).~~ done 2026-10-16 (commit `a576236`: `scripts/testdata/spec_drift/{broken,minimal_live,plus_one}.json` committed; consumed by `scripts/negative_fixtures.py`, wired as `checks.script-fixtures` in flake.nix)
+42. ~~Confirm codespell's `docs/reviews/*` skip still covers a future~~
+~~`2027Q1-spec-roll.md` (#29) — skip patterns are path-based.~~ verified 2026-12-26 (`.codespellrc` skip = `*docs/reviews/*,…` — path-based glob matches any future file under docs/reviews/ regardless of name)
 43. Explore `x-tagGroups`/`tags` from the live spec to auto-derive FEATURE
 categories instead of hand-maintaining the matrix mapping (#5 at scale).
 44. Latency: script downloads ~2.1 MB per run; add `--cache-ttl` or reuse a
