@@ -45,6 +45,10 @@ Completed work lives in [CHANGELOG.md](CHANGELOG.md), never here.
 - **Daemon doc-milestone commit authorization (owner)** — the daemon still writes "heuristic" history for semantic doc changes; decide the authorization shape. (routed 2026-12-26 from docs/status/archived/2026-09-16_17-56_vocabulary-expansion-status.md)
 - **Sweep struck-done TODO_LIST rows at the next docs-health pass** — struck rows accumulate as inline history; prune rows older than a release into CHANGELOG references per the file's convention. (routed 2026-12-26 from docs/status/2026-10-17_05-45_v0150-train-full-session-status.md)
 - **Fix the anchor-check "now at" dual-line reporting** — locate_symbol in scripts/anchor_check.py still reports the doc-comment first-mention when it precedes the declaration. (routed 2026-12-26 from docs/status/2026-11-27_09-41_samber-oops-error-migration-session-status.md and 2026-10-24_11-35)
+- **Pin MissingTransferDetails ignores CustomerTransactionID** — explicit contract test (the TestMissingTransferDetails cases never set it). (routed 2026-12-26 from docs/status/archived/2026-10-05_14-53_strong-id-analysis-execution-status.md)
+- **Bisect the wrapcheck first-red** — the wrapcheck false-positive family's first red commit was never bisected; do it once for the ignore-sigs record. (routed 2026-12-26 from docs/status/2026-10-24_11-35_dedup-zero-actionable-and-wrapcheck-fp-disposition.md)
+- **Quarterly FEATURES external-claims re-sweep** — the 215-operation live-preview census dates 2026-09-16 and is past its seasonal cadence; re-verify FEATURES claims against the external docs and record the census. (routed 2026-12-26 from docs/status/2026-10-23_16-07_pareto-unblocked-set-execution-title-gate-prune-battery.md and 2026-10-17_05-45)
+- **docs-integrity warning disambiguation** — make the buildflow docs-integrity "deleted intentionally, sweep pending" state visible in the warning message or workflow (buildflow-side). (routed 2026-12-26 from docs/status/2026-10-23_11-27_docs-health-2026-0x-sweep2-annotate-archive-living-doc-truth.md)
 
 ## P2 — User-gated
 
