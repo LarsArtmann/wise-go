@@ -415,4 +415,5 @@ Unwrap + package matchers shipped in `match.go`):
       AND re-triggers on `samber/do` lifecycle releases (>v2.1.0). Wired in the
       AGENTS "Seasonal conventions" bullet + the series index
       (`docs/architecture-understanding/README.md`). Source: 2026-10-31 recheck
+- [ ] **Rename the non-canon \'## f.' headings in the archived reports to the "## f)" canon shape** (Docs hygiene; XS; source: the 2026-12-26 corpus drain — audit-all WARNs that ~5 reports carry "## f. Next things..."-style headings whose items are INVISIBLE to freshness/audit-all/routing, so their follow-ups were harvested by luck, not by the gate): the canon shape is "## f)" (SectionFRe); rename in place (archived files keep the repair since annotate replays them) and re-run docs-gates — expect the WARNs to clear and zero new findings.
       report §g2; status report §g2.
