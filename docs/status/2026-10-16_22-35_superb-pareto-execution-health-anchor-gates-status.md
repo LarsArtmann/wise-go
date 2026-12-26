@@ -168,14 +168,14 @@ release close owned by the 21:45 plan, and one blocked gate (apidiff).
 3. Re-enable CI: push, `gh workflow enable ci`, watch first run incl. the new pin-sync job.
 4. Execute the Health code-half once the user picks (fail-fast / `VerifyCredentials` /
    `HealthCheck` alias / keep).
-5. Triage the 16 added 2027Q1 paths into the FEATURES matrix (spec-drift remainder).
+5. ~~Triage the 16 added 2027Q1 paths into the FEATURES matrix (spec-drift remainder).~~ done 2026-10-23 (verified 2026-12-26: the 2027Q1 additions sit in the FEATURES matrix as OUT_OF_SCOPE/DEMAND_GATED rows — "Claims, cases, KYC, SCA factors, cards, disputes, spend, JOSE, simulation, settlement, incoming, payins | 122 | OUT_OF_SCOPE", GPI tracking DEMAND_GATED, settlement allocations, the hold-limit-breach trio DEMAND_GATED; kept current by the seasonal external-claims re-sweep, AGENTS.md "Seasonal conventions")
 6. Rewrite the spec_drift extractor on `go/parser` (kills the call-shape-bug class).
 7. Wire negative-scenario fixtures for `pin_sync.py` + `spec_drift.py` into flake checks
    (mirror anchor-check's `--self-test` pattern).
 8. Maximalist annotate passes on the kept 2026-10-07 reports (f1–f6 of the 21:43 audit) —
    coordinate with the session apparently already moving them.
-9. Verify the new `checks.linter-allowlist` survives the next full buildflow run (it exists
-   precisely for buildflow's auto-configure).
+9. ~~Verify the new `checks.linter-allowlist` survives the next full buildflow run (it exists
+   precisely for buildflow's auto-configure).~~ resolved 2026-12-26 (verified: the gate is still defined — flake.nix `checks.linter-allowlist` — and `.golangci.yml` carries zero `lll` hits, so buildflow's re-add never recurred; the threat itself is also gone: buildflow's golangci-lint-auto-configure moved to skip_steps per AGENTS.md "buildflow warning-class findings — dispositioned to ZERO")
 10. Fresh anchor sweep at v0.14.0 tag time — the release-prep session's godoc sweep WILL
     re-drift anchors again; the gate will catch it, someone must run it at landing.
 11. Verify the other session's benchstat baseline content (`7b211fc`) against the bench README
@@ -184,11 +184,11 @@ release close owned by the 21:45 plan, and one blocked gate (apidiff).
     OTT 2026Q4 probe/flip.
 13. Set `CACHIX_AUTH_TOKEN` + `ERRAUDIT_TOKEN` secrets; delete the two `continue-on-error`
     lines in the erraudit job when the PAT lands.
-14. Upstream-file the two BuildFlow display defects (verify-before-filing pass first).
+14. ~~Upstream-file the two BuildFlow display defects (verify-before-filing pass first).~~ done — the verify-before-filing pass ran first (2026-10-23 count reconciliation, then v0.15.0-train M14 mechanical measurements) and both defects are dispositioned upstream: the findings-counter rendered-line counting evidenced on BuildFlow #64 (bandit: 3 real issues render 47 lines; pytest: zero-collected run = 5 phantom findings); the "9 tools unavailable" header filed as BuildFlow #65 with the missing set proven non-applicable ecosystem tooling under the fresh binary `74a9212` (AGENTS.md "BuildFlow upstream defects (evidenced + FILED)" bullet; TODO reconciliation row closed 2026-10-31)
 15. Consume the committed benchstat baseline in the next perf-touching PR.
 16. AGENTS.md size-reduction session (48.6 KB and growing every incident).
-17. DOMAIN_LANGUAGE terms re-verify against the 46-method surface.
-18. api-docs-study 215/51 counts re-audit post-2027Q1.
+17. ~~DOMAIN_LANGUAGE terms re-verify against the 46-method surface.~~ resolved — the re-sync happened in the v0.15.0 train's M11 doc-truth pass (2026-10-17): docs/DOMAIN_LANGUAGE.md gained WiseErrorCode/WiseErrorDetail/code-sentinel/status-driven-typed-error/catalog-entry/oops-context-wrap terms plus the 2026Q4 OTT and 2027Q1 account-details surface rows, all version-stamped; spot-checked 2026-12-26 against errors.go/match.go and the AGENTS count convention (48 methods / 47 operations) — consistent
+18. ~~api-docs-study 215/51 counts re-audit post-2027Q1.~~ decided — the v0.15.0 train's M22 (2026-10-17) re-affirmed the study at banner grade instead of a count re-audit: docs/reviews/archived/2026-08-08_api-docs-study.md carries a "Surface update (2026-10-17)" banner (46 methods / 17 resources at v0.15.0) with the recorded rationale that per-row strikes would duplicate FEATURES/TODO maintenance — FEATURES matrix + doc-verify own the live counts; AGENTS.md's "API docs study" bullet still cites ~215 ops / 51 categories as the study's own figures with the matrix counts updated separately (47 shipped / 48 demand-gated / 123 out-of-scope)
 19. Cross-repo: pipe-masking + ps-before-gates lessons into crush-config `references/lessons.md`.
 20. Consider full single-sourcing of the coverage floor (CI reads the same checked-in value the
     flake reads — current state is already one source, ci.yml; this removes the grep coupling).

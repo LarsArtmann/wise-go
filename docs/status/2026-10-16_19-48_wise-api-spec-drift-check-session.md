@@ -186,7 +186,7 @@ download.
 15. ~~`PYTHONDONTWRITEBYTECODE=1` (or `-B`) in the flake app to stop~~
 ~~`__pycache__` litter.~~ done 2026-10-16 (commit `a576236`: the spec-drift flake app exports `PYTHONDONTWRITEBYTECODE=1`, flake.nix:850; the script-fixtures check gained it too, flake.nix:469)
 16. Surface the schema-granularity limitation in the script's own output header
-(one line: "checks paths+methods only"), not just the docstring.
+(one line: "checks paths+methods only"), not just the docstring. **→ routed to ROADMAP, the "Spec-drift growth" row** (still open 2026-12-26: the run output prints no paths+methods-only notice — spec_drift.py's header stops at the spec label + drift summary; scope-honesty work belongs in that row alongside its query-parameter/webhook scope extensions)
 17. Cross-check `servers` URLs in the live spec vs the SDK's `SandboxURL`/
 production base URL constants (cheap addition to the script).
 18. `servers`/`info.version` change detection with an explicit
