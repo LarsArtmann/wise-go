@@ -94,7 +94,7 @@
 24. ~~**`wiseDateFormat` constant** (`users.go:139`) (TODO P4).~~ done (done 2026-09-13 (8b54f7c))
 25. ~~**`WithUserAgent` option** (TODO P4).~~ done (done 2026-09-13 (0fab6f5))
 26. **`fmt.Stringer` for public enums** (TODO P4).
-27. **`errorfamily.RegisterClassification` call** (TODO P4).
+27. ~~**`errorfamily.RegisterClassification` call** (TODO P4).~~ not-do 2026-12-26 (moot: wise-go classification is interface-based — every domain error implements `ErrorFamily()`/`ErrorCode()`/`ErrorContext()` directly (errors.go:655-748; AGENTS.md:70 "domain error types implement go-error-family interfaces"), and upstream `RegisterClassification` maps third-party sentinel errors to families (go-error-family v0.12.0 classify.go:101-113) — no third-party sentinel to register here; zero references in tree)
 28. ~~**Surface `Profile.UserID`/`PublicID`** (TODO P4).~~ done (done 2026-09-13 (8b54f7c))
 29. **Pin the gofumpt action version** (`ci.yml` uses `@latest`) (TODO P4).
 30. ~~**Benchmarks** for hot paths (TODO P4).~~ done (done 2026-09-13 (dbab2e4))

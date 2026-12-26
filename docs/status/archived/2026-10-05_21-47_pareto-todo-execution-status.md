@@ -82,7 +82,7 @@
 3. ~~Write CHANGELOG `[Unreleased]` entries for this session.~~ done 2026-10-07 — CHANGELOG `[0.12.0]` carries them: `wise.Version` constant, `.github/SECURITY.md`, CI tool pins, flake-enforced 90% floor, apidiff gorelease pin, nolintlint exemption
 4. Run `nix run .#apidiff` — verify the gorelease pin works and `Version` is additive.
 5. Coverage sweep: find and test the biggest uncovered blocks (0.1pt headroom!).
-6. Resolve the stale LSP golines warning (or confirm it as noise).
+6. ~~Resolve the stale LSP golines warning (or confirm it as noise).~~ done 2026-10-07 (confirmed as phantom noise and root-caused: the project-local `.crushrc` header names the exact webhooks.go:142 "File is not properly formatted" phantom, root cause verified by A/B run 2026-10-07, fixed via LSP `--env GOEXPERIMENT jsonv2`; AGENTS.md:53 "LSP phantoms: two classes, both solved")
 7. Add CAMT (`statement.xml`) GetStatement test — the only format still without coverage.
 8. Document the nolint-directive width/placement policy in CONTRIBUTING.
 9. Add SECURITY.md row to FEATURES.md inventory.
