@@ -243,7 +243,7 @@ plan's own remainder; 18–50 are session fallout._
 | 37 | Fleet pin-drift sweep (ROADMAP raw idea) — tonight proved the class again via the flake fileset miss                                                                      | ROADMAP          |
 | 38 | Daemon-hygiene upstream ask (heuristic commits sweeping staged work mid-commit) already on ROADMAP — keep evidence accumulating                                           | ROADMAP          |
 | 39 | Multi-session claim convention proposal (see g3)                                                                                                                          | process          |
-| 40 | Coordinate with the 22:29 "error-system excellence" plan from the other session — dedupe before executing                                                                 | fleet            |
+| 40 | Coordinate with the 22:29 "error-system excellence" plan from the other session — dedupe before executing **→ routed to TODO_LIST, the "Error-system residue" row** | fleet            |
 | 41 | Verify no `.envrc`/direnv regression in fresh shells (GOEXPERIMENT injection)                                                                                             | standing         |
 | 42 | `release-notes-check` on any future release-notes edit before `gh release edit`                                                                                           | ritual           |
 | 43 | Consider a `docs/releases/` template with the count-claim slot pre-positioned                                                                                             | M19-adjacent     |

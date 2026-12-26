@@ -138,7 +138,7 @@ Nothing unrecoverable shipped. The honest fuck-up ledger, ranked:
 30. Consider an `Example` for the SCA challenge→OTT→retry flow in godoc (compile-only pattern exists).
 
 **Consumers:**
-31. bank-sync: after push, verify its daemon picks up v0.16.0 in its next sync log.
+31. bank-sync: after push, verify its daemon picks up v0.16.0 in its next sync log. **→ routed to TODO_LIST, the "Push bank-sync's v0.16.0 pin bump" row**
 32. bank-sync: point any future granular-code branching at `docs/error-codes.md` recipes (verdict recorded in its AGENTS/07).
 33. Re-run bank-sync e2e dashboard suite once `internal/server` refactor lands.
 34. Sweep other wise-go consumers (whoever pins <v0.14) — `whouses` census refresh.

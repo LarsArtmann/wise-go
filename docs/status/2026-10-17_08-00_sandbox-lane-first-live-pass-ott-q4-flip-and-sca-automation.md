@@ -82,7 +82,7 @@
 20. Grow `TestSandboxLiveGetTransfer` into the full quote→recipient→transfer→fund flow (P3 carried; now the only way to see domain funding errors).
 21. Consider `simulation/balance/topup` + `simulation/bank-transactions/import` to seed statement data BEFORE clearing SCA (richer assumption-3 census).
 22. Sweep: is the `/spend/profiles/{id}/3dsecure/challenge-result` surface relevant to the SCA story? (spec census only; low priority).
-23. Bank-sync pin bump to v0.15.0 (P1, other repo).
+23. Bank-sync pin bump to v0.15.0 (P1, other repo). **→ routed to TODO_LIST, the "Push bank-sync's v0.16.0 pin bump" row**
 24. AGENTS prune part 2 (P3 carried).
 25. Security window watch: go 1.26.9 in nixpkgs (P3 carried).
 

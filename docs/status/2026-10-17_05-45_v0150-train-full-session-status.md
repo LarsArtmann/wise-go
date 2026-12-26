@@ -109,7 +109,7 @@
 9. ~~**AGENTS second compression pass** — 47.4 → <30 KB; run the cross-doc contradiction sweep in the same pass.~~ resolved 2026-10-31 — prune part 3 (full-rewrite pass) landed 56,812 → 40,634 bytes with the <30 KB target retired as unreachable-without-loss (TODO_LIST struck prune row) and the placement/contradiction audit re-verified during the rewrite.
 10. **Wire `spec_drift_parity.py` into `checks.script-fixtures`** so extractor drift cannot land silently.
 11. **First CI-run follow-through** (after #1): badge verification, cachix/erraudit disposition once secrets exist, art-dupl blocking promotion per criteria.
-12. **Bank-sync pin bump to v0.15.0 + sentinel-idiom sweep** (their repo); host redeploy = ask #3.
+12. **Bank-sync pin bump to v0.15.0 + sentinel-idiom sweep** (their repo); host redeploy = ask #3. **→ routed to TODO_LIST, the "Push bank-sync's v0.16.0 pin bump" row**
 13. ~~**Name the two new art-dupl groups** — replace the inferred attribution with per-group evidence.~~ moot — the inferred "+2 catalog/matrix" attribution sentence no longer exists in living docs; AGENTS records dated directive-accepted counts (27 groups 2026-10-24, all accepted) and the TODO art-dupl item was narrowed 2026-12-01.
 14. **Full buildflow re-run** to re-satisfy the infra-touching rule after the D5 flake commit (flake check + `--all-systems` already green; expect nothing new).
 15. **Embed the breaking-migration table in future release bodies** (or decide the link-out is the standing format) — v0.15.0 links out.

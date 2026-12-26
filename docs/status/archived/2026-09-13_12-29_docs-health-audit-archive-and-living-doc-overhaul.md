@@ -70,7 +70,7 @@
 
 1. ~~⏳ **Tag `v0.10.0`** — code+docs shipped, tag missing (TODO P1).~~ done (tag exists (fe896a8); only the GitHub Release object remains (TODO_LIST P1))
 2. ~~**Re-run the v1.0 audit** over the 33-method surface; refresh the risk register (TODO P1).~~ done (done 2026-09-13 — re-audit section in the audit doc)
-3. ⏳ **Sandbox API key → first live run** + CHANGELOG entry (TODO P2).
+3. ⏳ **Sandbox API key → first live run** + CHANGELOG entry (TODO P2). **→ routed to TODO_LIST, the "Sandbox-live lane growth" row**
 4. ⏳ **Tag `v1.0.0`** after 1–3 (TODO P2).
 5. ⏳ **Typed recipient `Details` decision** (typed structs vs map + `DetailsKey*` constants) — five reports old (TODO P2).
 6. ⏳ **Set `CACHIX_AUTH_TOKEN`** + confirm the `larsartmann` cache (TODO P2).

@@ -156,7 +156,7 @@ implicit in my closing summary, not stated loudly. It is stated here.
 1. ~~Migrate `GetBankAccountDetails` to `GET /balances/account-details/{id}`~~ done — migrated to GET /balances/account-details/{id} with the AccountDetailsID brand (baba096, 2026-10-16)
    ~~(live-preview contract check → rework account_details.go: path, branded ID,~~
    ~~fixtures → `go test` → spec-drift green). Gate-blocking.~~
-2. Decide g1 (keep spec-drift in pre-release red, or temporarily demote). **→ routed — TODO_LIST spec-drift-gate-posture decision item**
+2. Decide g1 (keep spec-drift in pre-release red, or temporarily demote). **→ routed to TODO_LIST, the "Spec-drift gate posture" row**
 3. ~~Re-vendor `docs/reviews/wise-api-openapi.json` to 2027Q1 and re-baseline the~~ done — spec re-vendored 173 to 188 paths, floors re-baselined (baba096 + 163f41f)
    ~~conformance gate (floors, exemptions, recorded exchanges, statement variants).~~
 4. Add an extraction-floor guard to the script (fail if extracted endpoint **→ routed — TODO_LIST spec-drift hardening item (extraction-floor guard)**
