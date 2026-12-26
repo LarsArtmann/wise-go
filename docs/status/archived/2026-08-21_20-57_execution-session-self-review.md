@@ -83,10 +83,10 @@
 
 1. ~~Fix the "77 → 80" count in the plan doc's Execution Result note (1 line, d.2).~~ done at `3f26cde` (hardening 1.1).
 2. ~~Add a "Behavior changes" call-out block to CHANGELOG `[Unreleased]` (retry typing, GetBalance direct endpoint) and decide the next version number.~~ done — shipped as v0.9.0 (`e508572`).
-3. ⏳ ~~Sandbox integration tests (task 24) — also the only way to verify FundTransfer's empty-body semantics (d.5).~~ workflow + test shipped key-gated (`ecdc738`); live run still blocked on the sandbox key (TODO_LIST P2).
+3. ⏳ ~~Sandbox integration tests (task 24) — also the only way to verify FundTransfer's empty-body semantics (d.5).~~ done 2026-10-17 — workflow + key-gated live tests shipped (`ecdc738`); the first credentialed live run is green (CHANGELOG [0.16.0]; `sandbox_live_test.go` incl. `TestSandboxLiveFundTransferNotFound`).
 4. ⏳ Approve + tag v1.0.0 (task 25; audit is green). ← still user-gated; v0.9.0 + v0.10.0 shipped meanwhile; re-audit queued (TODO_LIST P1, 2026-09-13).
-5. ⏳ Typed-vs-map recipient `Details` decision (task 26). ← still user-gated (TODO_LIST P2; carried through five reports).
-6. ~~Set the `CACHIX_AUTH_TOKEN` secret and confirm the `larsartmann` cachix cache exists (question #2) — until then the badge/cachix jobs degrade silently.~~ still user-gated (TODO_LIST P2, 2026-09-13).
+5. ~~⏳ Typed-vs-map recipient `Details` decision (task 26). ← still user-gated (TODO_LIST P2; carried through five reports).~~ resolved 2026-10-31 — owner decision: keep the `map[string]string` map (spike memo `docs/planning/2026-10-31_12-28_typed-details-spike.md`; TODO_LIST row struck).
+6. ~~Set the `CACHIX_AUTH_TOKEN` secret and confirm the `larsartmann` cachix cache exists (question #2) — until then the badge/cachix jobs degrade silently.~~ superseded — routed to TODO_LIST, the "Set the `CACHIX_AUTH_TOKEN` secret" row (still open there, user-gated).
 7. ~~README API-Reference sections + TOC entries for Users, Statements, MCA/bank details, balances expansion, currencies (b.1).~~ done (hardening 3.1–3.5).
 8. ~~Client-side validation of the 469-day statement interval (spec-documented limit I didn't enforce).~~ done at `4f1973d` (hardening 9.1).
 9. ~~`parseWiseDate` direct unit tests (currently only covered via GetMe BDD).~~ done (hardening 7.4).
@@ -94,7 +94,7 @@
 11. ~~godoc examples for the 9 remaining new methods (GetStatement, webhook verify, CreateBalance, GetTotalFunds, GetMe, …).~~ done at `20810a7` (hardening 8.x).
 12. ~~Reduce the two `dupl` nolints by extracting the shared zero-ID-rejection + GET-by-ID template (or accept until the service-client refactor).~~ done at `55f1269` (hardening 12.x).
 13. ~~Clean the three stale untracked `coverage.out` copies (`coverage/`, `reports/`, `result/`).~~ done at `400c3bf` (hardening 1.4).
-14. ~~Re-run `govulncheck` after the toolchain moves to 1.26.6 and confirm zero findings (22.x follow-through).~~ still open — toolchain now 1.26.7 (`14523ae`); re-run queued (TODO_LIST P4, 2026-09-13).
+14. ~~Re-run `govulncheck` after the toolchain moves to 1.26.6 and confirm zero findings (22.x follow-through).~~ done 2026-09-13 — zero findings on go1.26.7 (2026-09-13_12-29 report f.8); retired for good by the go 1.27 floor (0 vulnerabilities — AGENTS buildflow-dispositions gotcha).
 15. ~~Badge-job race hardening: `concurrency` group per-run for the push step, or `git pull --rebase` before push.~~ done (hardening 5.1).
 16. ~~Decide + document the flattened-`FundingResponse` tradeoff (oneOf variants merged into one struct) in the type doc (d-adjacent to b.3).~~ done at `133b367` (hardening 11.3).
 17. ~~`docs/DOMAIN_LANGUAGE.md` — create or consciously decline (plan open question #2, now oldest open item).~~ moot — file existed since 2026-08-08 (stale gated item G4, struck in the hardening plan).
@@ -105,7 +105,7 @@
 22. ~~`MultiCurrencyAccount.ID` is a bare `int64` — the only result type without a branded ID; decide (brand `AccountID` or document why not).~~ done at `133b367` (hardening 11.1, `AccountID` brand).
 23. ~~Consider `ErrBadREADME`-style test that greps README code fences for referenced symbols (cheap drift guard).~~ done at `1b8f7c8` (hardening 14.2, readme_guard_test.go).
 24. ~~Coverage push: 86.9% → target ≥90% (the new gates: `getRaw`, `classifyExhaustedRetries` error arms, `executeWithLogging` transport-error arm).~~ done — 90.8% (hardening 7.6 + 22-31).
-25. ~~Pin `golangci-lint` config schema version if v2.12 drifts (CI uses `--timeout=5m` only).~~ still open (quality long-tail, TODO_LIST P4).
+25. ~~Pin `golangci-lint` config schema version if v2.12 drifts (CI uses `--timeout=5m` only).~~ done 2026-09-13 — the lint stack is pinned: golangci-lint v2.13 config pin + SHA-pinned `golangci-lint-action` (v10.0.0) in ci.yml (exhaustruct_v5 migration).
 26. ~~Roadmap "Release history" section — add a row for the unreleased batch once versioned.~~ done — release state rows updated through v0.10.0 (2026-09-13 docs pass).
 27. ~~Sweep FEATURES.md line refs (some cite stale line numbers after today's edits — e.g. `balances.go:35` filter line moved).~~ done at `1d6e4c4` (hardening 1.2, 18 refs re-derived).
 28. ~~Extract the endpoint-template duplication flagged by dupl behind a tiny helper NOW if it's <30 lines; else schedule with the service-client refactor.~~ done at `55f1269` (hardening 12.1/12.2).
@@ -118,7 +118,7 @@
 35. ~~Consider exposing `X-Delivery-Id` as a typed constant beside `HeaderWebhookSignature`.~~ done at `133b367` (hardening 11.2, `wise.HeaderDeliveryID`).
 36. ~~govulncheck job: add `-show verbose` summary upload as a CI artifact for triage history.~~ done (hardening 5.3, SHA-verified upload-artifact pin).
 37. ~~QIF/MT940 formats: only CSV/PDF are BDD-tested; add one binary-format test each (cheap table).~~ done at `4f1973d` (hardening 9.4).
-38. The `requirementField` test builder could serve as a public test-fixture helper if consumers ask — note, don't build. (conscious non-action)
+38. ~~The `requirementField` test builder could serve as a public test-fixture helper if consumers ask — note, don't build.~~ not-do (conscious non-action recorded in-line 2026-08-21 — build only on a consumer ask). (conscious non-action)
 39. ~~Sandbox workflow skeleton (workflow_dispatch-gated, no key committed) so task 24 is a key-drop away.~~ done at `ecdc738` (hardening 4.x).
 40. ~~CHANGELOG: fold the `[Unreleased]` batch into a versioned entry the moment the two user decisions land.~~ done — v0.9.0 shipped (`e508572`); v0.10.0 followed.
 41. ~~ROADMAP axis-2 (type-safety) — refresh "today" paragraphs to the 31-method state (two stale spots remain beyond what I fixed).~~ done (hardening 1.3 + 13.1; refreshed again to 33 methods 2026-09-13).
@@ -128,7 +128,7 @@
 45. ~~Add a `make doc-verify`-style flake app that runs lychee offline + godoc freshness checks for contributors without CI. ← still open (quality long-tail).~~ done (done 2026-09-13 — nix run .#doc-verify (lychee + godoc + count claims))
 46. ~~Delete or wire the `reports/jscpd-report.json` artifact path (ignored, but stale paths confuse). ← still open (micro).~~ done (done 2026-09-13 — stale reports/ artifacts trashed)
 47. If typed recipients are declined (Q3), add `DetailsKey*` constants for the top-10 corridors as the compromise layer. ← still gated on the typed-vs-map decision (TODO_LIST P2).
-48. Blog post / design-story update — the README links one; the session's retry-typed-error find is exactly that material. ← still open (authoring, low priority).
+48. Blog post / design-story update — the README links one; the session's retry-typed-error find is exactly that material. ← still open (authoring, low priority). <!-- fresh:skip: sibling-scoped — the design-story blog lives at larsartmann.com (README links it), outside this repo -->
 49. ~~Consider a `CHANGELOG` "Unreleased → 0.9.0 vs 1.0.0" split if the user wants the behavioral fixes out before the API lock.~~ done — v0.9.0 cut with the behavioral fixes; v1.0.0 tag remains separate.
 50. ~~Celebrate properly: the money-movement loop is closed. Then do 1–6 before anything else.~~ done — 1–6 executed as above.
 

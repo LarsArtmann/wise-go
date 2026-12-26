@@ -84,9 +84,9 @@
 11. ~~Type the webhook label surface (`decodeWebhookEvent` → `WebhookEventType`).~~ done — typed WebhookEventType decoder landed
 12. ~~Promote the coverage floor 90 → 92.~~ done — floor 92 since 2026-10-11
 13. ~~Close the 06-07 test gaps (`Retry-After: 0` regression, two-429 BDD, fuzz seeds, `FuzzParseWiseDate`, `docs/bench/README.md`).~~ done — all five landed (pinned regression, BDD, seeds, fuzz target, bench README)
-14. De-duplicate the LSP-resolution narrative (ROADMAP vs AGENTS). **→ dedup idea, open**
+14. ~~De-duplicate the LSP-resolution narrative (ROADMAP vs AGENTS).~~ done 2026-10-07 — the 07-09 report §a7 struck the ROADMAP gopls/LSP raw idea; ROADMAP carries no LSP text today, AGENTS.md gotcha is canonical
 15. Decide UUID validation depth for branded UUID IDs. **→ decision open**
-16. Decide the branching-flow suppression endgame (SARIF baseline vs in-source nolints vs prose). **→ decision open**
+16. ~~Decide the branching-flow suppression endgame (SARIF baseline vs in-source nolints vs prose).~~ decided 2026-10-07 — in-source `//nolint:branching-flow:panic` directives + the `.golangci.yml` nolintlint exclusion (AGENTS.md gotcha pins both suppressed sites)
 17. ~~Add the `pin-sync` invariant + `--shuffle` note to CONTRIBUTING.~~ done — CONTRIBUTING carries both
 
 **User-blocked (standing P1/P2)**
@@ -95,10 +95,10 @@
 19. OTT `2026Q3→2026Q4` flip after the live probe. **→ key-gated sandbox lane**
 20. Credentialed sandbox integration tests. **→ key-gated sandbox lane**
 21. v1.0.0 API-lock tag. **→ user-gated v1.0.0 decision**
-22. Typed recipient `Details` decision. **→ open decision, user-gated**
-23. `CACHIX_AUTH_TOKEN` / `ERRAUDIT_TOKEN` secrets. **→ consolidated user ask pending**
+22. ~~Typed recipient `Details` decision.~~ done 2026-10-31 — spike memo `docs/planning/2026-10-31_12-28_typed-details-spike.md`: keep the map; TODO_LIST row struck resolved
+23. `CACHIX_AUTH_TOKEN` / `ERRAUDIT_TOKEN` secrets. **→ routed to TODO_LIST, the "Set the `CACHIX_AUTH_TOKEN` secret" row; ERRAUDIT half → routed to TODO_LIST, the "Set the `ERRAUDIT_TOKEN` secret" row**
 24. CI re-enable on GitHub. **→ CI enable pending user step**
-25. x86_64-darwin `--all-systems` decision. **→ darwin matrix decision pending**
+25. ~~x86_64-darwin `--all-systems` decision.~~ resolved 2026-10-31 — x86_64-darwin dropped from the `flake.nix` systems list (reversible one-liner; TODO_LIST row struck resolved; AGENTS all-systems gotcha updated)
 
 **Cross-repo / tooling**
 

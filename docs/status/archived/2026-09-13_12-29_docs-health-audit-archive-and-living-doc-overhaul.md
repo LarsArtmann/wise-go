@@ -113,10 +113,10 @@
 43. **`GetStatement` PDF/XLSX content-type assertions** (TODO P4).
 44. **`VerifyWebhookSignature` test against Wise's documented example signature** (TODO P4).
 45. ~~**Decide `Authenticate()`'s future** now that `GetMe` exists (TODO P4).~~ done (done 2026-09-13 — same as f.41)
-46. ⏳ **direnv/home-manager GOEXPERIMENT pin** (user machine) (TODO P4).
+46. ~~⏳ **direnv/home-manager GOEXPERIMENT pin** (user machine) (TODO P4).~~ done 2026-10-07 — resolved repo-side: the tracked `.envrc` (direnv `use flake` + `use_go_env`) exports the devShell env including GOEXPERIMENT=jsonv2 for plain shells; `go env -w` cannot work under home-manager (read-only `~/.config/go/env` symlink — AGENTS "GOEXPERIMENT=jsonv2 required" gotcha).
 47. **`nix flake check --all-systems`** (aarch64/darwin never checked — warning visible this session).
 48. ~~**One-line archive-policy note for HTML/D2 artifacts** (this session's e.5).~~ done (done 2026-09-16 — archive-policy line added to AGENTS.md)
-49. **Design-story blog update** — the retry-typed-error find is the material (low priority).
+49. **Design-story blog update** — the retry-typed-error find is the material (low priority). <!-- fresh:skip: sibling-scoped — the design-story blog lives at larsartmann.com (README links it), outside this repo -->
 50. ~~**HARVEST this report's f-list into TODO_LIST** — mostly pre-routed; f.14 (plan-doc 8→9 correction) is the one new item to fold in.~~ done (done 2026-09-16 — this docs-health run harvested the list)
 
 ## g) Three questions I cannot answer myself

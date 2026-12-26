@@ -78,7 +78,7 @@
 1. Watch BuildFlow #34 → on fix: re-run embedded vs standalone byte-for-byte, lift the `skip_steps` (TODO_LIST WATCH). **→ #34 closed; the byte-compare-and-lift step rode the 2026-10-16 AGENTS rewrite**
 2. Watch BuildFlow #35 (reinstall) and #36 (file-size-check) → verify profile switch / non-zero scan on fix. **→ #35/#36 open**
 3. Watch md-go-validator #8 → switch wise-go's flake input to upstream flake; drop `go_1_27` override + vendorHash; re-lock (TODO_LIST WATCH). **→ md-go-validator #8 open**
-4. Next session start: `lsp_diagnostics` tripwire on `internal_test.go` + `webhooks.go` (AGENTS.md reopen condition). **→ standing tripwire**
+4. ~~Next session start: `lsp_diagnostics` tripwire on `internal_test.go` + `webhooks.go` (AGENTS.md reopen condition).~~ done 2026-10-07 — executed as the resume session's first action: zero diagnostics on both files (recorded in the 06-34 report §b1) **→ standing tripwire**
 5. ~~Next tag day: use `nix run .#pre-release -- --shuffle` (now the verified invocation).~~ done — the flag is the standard tag-day invocation since v0.13.0
 6. ~~Fresh coverage measurement at next code-touching session (§f 15; 93.1% is morning-stale, floor 90 held twice today).~~ done — 2026-10-16: 93.5 percent measured
 7. One-probe check: does `gh release create --notes-file -` share the silent-pipe failure class of `gh issue create --body-file -`? **→ probe idea, still open**
@@ -86,19 +86,19 @@
 **Blocked on user (execute immediately after answers)**
 8. x86_64-darwin: pin nixpkgs-26.05-darwin OR drop from `--all-systems` (§g Q1). **→ darwin decision memo pending**
 9. `RequestLog.RetryAfterDelay`: LOCK current shape for v1.0 OR dedicated observer interface (§g Q2) — evidence: only compatible delta since v0.12.0, gorelease suggests v0.13.0. **→ pre-freeze API decision pending**
-10. GOEXPERIMENT scope: project-local (`.crushrc` + tracked `.envrc`) vs home-manager fleet rollout (§g Q3). **→ fleet policy call, user-gated**
+10. ~~GOEXPERIMENT scope: project-local (`.crushrc` + tracked `.envrc`) vs home-manager fleet rollout (§g Q3).~~ resolved 2026-12-26 (verified — AGENTS.md:32 pins the project-local arrangement: tracked `.envrc` + devShell config; home-manager `go env -w` read-only-impossible, no fleet rollout) **→ fleet policy call, user-gated**
 11. Sandbox live-verification pass (`WISE_SANDBOX_API_KEY`). **→ key-gated sandbox lane**
 12. Flip `ottAPIVersion` 2026Q3 → 2026Q4 after the live probe. **→ key-gated sandbox lane**
 13. Credentialed sandbox integration tests. **→ key-gated sandbox lane**
 14. v1.0 API-lock audit re-run + growth lineage. **→ user-gated v1.0.0 decision**
 15. Typed recipient `Details` design decision (per-corridor structs vs `map[string]string`). **→ open design decision, user-gated**
-16. Set `CACHIX_AUTH_TOKEN` + `ERRAUDIT_TOKEN` secrets. **→ consolidated user ask pending**
+16. Set `CACHIX_AUTH_TOKEN` + `ERRAUDIT_TOKEN` secrets. **→ routed to TODO_LIST, the "Set the `CACHIX_AUTH_TOKEN` secret" row; ERRAUDIT half → routed to TODO_LIST, the "Set the `ERRAUDIT_TOKEN` secret" row**
 17. Re-enable CI on GitHub (push → enable → first green run). **→ CI resurrection; enable is the remaining user step**
 
 **Open P3 (unblocked, small)**
 18. ~~Wire `md-go-snippets` + `release-notes-check` into ci.yml when CI enables.~~ done — both wired in ci.yml 2026-10-16
 19. ~~Resolve `check-skill-fanout.sh` absence: restore the script or fix global AGENTS.md (crush-config commit).~~ done — global AGENTS now points at the crush-repo script path
-20. De-duplicate the LSP-resolution narrative (ROADMAP struck idea vs AGENTS.md gotcha) — one canonical home. **→ narrative dedup idea, still open**
+20. ~~De-duplicate the LSP-resolution narrative (ROADMAP struck idea vs AGENTS.md gotcha) — one canonical home.~~ done 2026-10-07 — §a7 of this report struck the ROADMAP gopls/LSP raw idea with its resolution; ROADMAP carries no LSP text today, leaving the AGENTS.md gotcha as the sole canonical home
 21. ~~Attach the apidiff v0.13.0 evidence line to TODO_LIST's §g Q2 item (2-min additive edit).~~ done — by this pass
 22. ~~Item-level strikethrough pass on the 06-34 §f list at next docs-health (banner summarizes today).~~ done — by this pass
 23. ~~Add `meta.description` to the 8 flake apps (silences every `nix flake check` warning seen today).~~ done — meta.description landed in the v0.13.0 cycle

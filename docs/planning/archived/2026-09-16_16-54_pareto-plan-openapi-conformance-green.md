@@ -9,7 +9,7 @@ _Format note: `.md` written because the user explicitly requested Markdown + mer
 
 ## Current State (baseline, verified)
 
-- Conformance gate exists and runs; ~~suite at **162/202 passing**, 40 failures, **every failure root-caused**~~ **202/202 green, shipped v0.12.0** (status report: `docs/status/archived/2026-09-16_16-45_openapi-spec-conformance-status.md`).
+- Conformance gate exists and runs; ~~suite at **162/202 passing**, 40 failures, **every failure root-caused**~~ done — **202/202 green, shipped v0.12.0** (status report: `docs/status/archived/2026-09-16_16-45_openapi-spec-conformance-status.md`).
 - 3 real client bugs already fixed in code (statement `type` filter → `StatementType`, `CreateBalance` `X-idempotence-uuid` header, statement `details.type` spec enum), plus text/plain funding-error fixtures.
 - Known-blocking: response-side validation `Options` never engaged (harness bug), `omitzero` missing on 3 raw pointer fields, 3 quote fixtures missing `rateType`, rates array-shape divergence (spec=array, SDK parses object), `tmp_probe/` debris, no gofmt/lint/nix/docs wiring yet.
 - Daemon committed all WIP (incl. one syntactically broken intermediate) — accepted, documented; no history rewrites.

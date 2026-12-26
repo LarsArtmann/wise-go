@@ -81,13 +81,13 @@
 
 **Verify the fixes landed (this week)**
 
-1. Next session: confirm `.crushrc` env fix kills both phantoms (gopls `bytes unused`, golangci webhooks.go:142); reopen if not.
+1. ~~Next session: confirm `.crushrc` env fix kills both phantoms (gopls `bytes unused`, golangci webhooks.go:142); reopen if not.~~ done 2026-10-07 — verified same day in §b1 of this report: zero diagnostics on `internal_test.go` and `webhooks.go`, both phantoms gone
 2. Run `nix run .#pre-release` end-to-end on the clean tree (first full-chain validation incl. apidiff).
 3. Update ROADMAP raw-idea entries for the three BuildFlow defects to point at #34–36.
 4. Watch BuildFlow #34–36 + md-go-validator #8; when #34 fixes, re-run the embedded step byte-for-byte vs standalone, then lift the `skip_steps`. **→ watch continues: #34 closed and absorbed 2026-10-07; #35/#36 open**
 5. When md-go-validator #8 fixes: switch wise-go's flake input from source-only to upstream flake; drop the `go_1_27` override + vendorHash dance; re-lock. **→ watching md-go-validator #8; source-only consumption remains correct**
 6. Review the three pre-session dirty docs (planning 2026-07-18, status 04-57, status 05-14) that the daemon committed unreviewed.
-7. Re-run `golangci-lint run` + `go test .` once after the doc-only commit burst (cheap green confirmation).
+7. ~~Re-run `golangci-lint run` + `go test .` once after the doc-only commit burst (cheap green confirmation).~~ done — §a7 of this report: full suite green, golangci-lint 0 issues, coverage 93.1% re-confirmed over the docs-only burst
 8. Record the gh-pipe silent-failure lesson in crush-config `references/lessons.md` (needs a commit there).
 9. Decide whether `.crushrc` GOEXPERIMENT fix should ALSO land in the home-manager wrapper for fleet-wide coverage (ties to §g Q3). **→ fleet-policy call, user-gated**
 10. Add the four filed issues to the docs-health watch list — they gate wise-go's own gates when fixed.
@@ -97,7 +97,7 @@
 12. `RequestLog.RetryAfterDelay`: lock the Logger-channel shape for v1.0 OR design a dedicated observer interface (§g Q2). **→ pre-freeze API decision pending**
 
 **Open P3 (from TODO_LIST)**
-13. Root-cause any phantom RECURRENCE after 2026-10-07 (reopen condition documented in AGENTS.md). **→ standing reopen condition, documented in AGENTS**
+13. ~~Root-cause any phantom RECURRENCE after 2026-10-07 (reopen condition documented in AGENTS.md).~~ not-do — conditional sentinel: nothing to root-cause until a recurrence; the reopen conditions live in the AGENTS.md LSP-phantom gotcha (env class: check `.crushrc` survived; stale-cache class: `lsp_restart`)
 14. ~~GOEXPERIMENT ergonomics: direnv/home-manager pin so `jsonv2` is set without `.buildflow.yml` env injection.~~ done — resolved: tracked .envrc injects GOEXPERIMENT on cd
 15. ~~Keep coverage ≥ 93% through the next feature PR (floor 90).~~ done (docs-health pass 2026-10-16: 93.5% measured, floor 92)
 16. Consume the benchstat baseline in the next perf-touching PR (`benchstat docs/bench/2026-10-07_v0120_baseline.txt new.txt`). **→ rides the next perf-touching PR**
@@ -134,14 +134,14 @@
 39. ~~Fold the LSP-phantom root cause into CONTRIBUTING's troubleshooting section (one paragraph, links to AGENTS.md).~~ done — banner: CONTRIBUTING note landed
 40. ~~Annotate `docs/status/2026-10-07_06-07_p3-quality-tooling-sweep-status.md` §g question ① as RESOLVED (art-dupl policy recorded).~~ done — 06-07 §g Q1 carries the inline RESOLVED strike
 41. When issues #34–36 close, annotate this report inline (docs-health ANNOTATE pattern). **→ #34 closed (AGENTS records the closure); #35/#36 still open**
-42. Refresh FEATURES.md if the v1.0 audit changes the 41-method count (unchanged this session). **→ v1.0-audit-gated; surface now 46 methods**
+42. ~~Refresh FEATURES.md if the v1.0 audit changes the 41-method count (unchanged this session).~~ done — FEATURES.md carries the grown surface (45 operation-carrying methods + 4 channel paths, gate-checked by doc-verify); the v1.0 audit lineage tracks 47 methods per TODO_LIST
 
 **Nice-to-have (raw ideas, not commitments)**
 43. Baseline alerting: a flake check that fails if coverage drops >1pt below 93.1% (hair-trigger insurance beyond the 90 floor). **→ raw idea**
 44. golangci-lint cache: consider project-local cache dir to avoid cross-repo analysis-cache poisoning (today: trashed by hand). **→ raw idea**
 45. `release-notes-check`: extend the odd-backtick detector to catch unbalanced fences globally (currently per-file). **→ raw idea**
 46. ~~pre-release app: add `-shuffle` test loop (×6) as an optional flag.~~ done — the --shuffle flag shipped and was verified same day (see the banner)
-47. pre-release app: add the art-dupl manual gate as a WARN step when CI enables. **→ raw idea, CI-gated**
+47. ~~pre-release app: add the art-dupl manual gate as a WARN step when CI enables.~~ done — ci.yml runs art-dupl as a WARN step (`continue-on-error: true`, accepted-baseline gate); warn→blocking criteria documented in the 2026-10-17 CI watch package
 48. Sketch the v1.0 CHANGELOG structure now (the API-lock audit will need it). **→ raw idea**
 49. Extract the "quarterly rollover probe" into a flake app so the probe is one command, not a CONTRIBUTING transcription. **→ raw idea**
 50. ~~PRUNE this list at the next docs-health pass — 50 items is a ceiling, not a quota.~~ done — this 2026-10-16 pass is the prune: every item resolved, routed, or explicitly open

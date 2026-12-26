@@ -271,7 +271,7 @@ live and verified. The honest ledger of what went wrong:
 
 1. ✅ Enable CI: `gh workflow enable ci -R LarsArtmann/wise-go` + watch first
    green + badge unfreeze (unblocks the entire off-machine gate story).
-2. ✅ bank-sync redeploy once the host config is identified (asks doc #3) +
+2. ✅ bank-sync redeploy once the host config is identified (asks doc #3) + <!-- fresh:skip: sibling-scoped — bank-sync deploy + its smoke verify (bank-sync ops scope; the wise-go-side consumer bump is the TODO_LIST "Push bank-sync's v0.16.0 pin bump" row) -->
    `nix run .#smoke` FX-footer verify.
 3. ✅ Push wise-go master (after lint-green at a clean tree) so origin
    carries the release commits.
@@ -287,9 +287,9 @@ live and verified. The honest ledger of what went wrong:
    (hashes 9e9f5176/b9e89dff) so history is auditable.
 8. Verify README transfers section mentions the three new paperwork/funding
    reads; add if absent (quick win from the prior handoff, still unowned).
-9. M6: annotate+archive the four 2026-10-07 reports (04-57, 06-07, 06-34,
-   07-09) — dry-run first, check-rows gate, git mv to archived/.
-10. M7: same for the second batch (03-45, 04-20, 05-14, 07-51).
+9. ~~M6: annotate+archive the four 2026-10-07 reports (04-57, 06-07, 06-34,~~
+   ~~07-09) — dry-run first, check-rows gate, git mv to archived/.~~ done 2026-10-17 — all four in `docs/status/archived/` (04-57, 06-07, 06-34, 07-09 present, ls-verified 2026-12-26)
+10. ~~M7: same for the second batch (03-45, 04-20, 05-14, 07-51).~~ done 2026-10-17 — all four in `docs/status/archived/` (03-45, 04-20, 05-14, 07-51 present, ls-verified 2026-12-26)
 11. Land scripts/anchor_check.py (parallel WIP): flake app `apps.anchor-check`,
     repo-wide sweep, fix drifted anchors, negative test, AGENTS Build & Dev line.
 12. M9: linter-allowlist check (pinned enabled-set vs .golangci.yml; negative
@@ -323,9 +323,9 @@ live and verified. The honest ledger of what went wrong:
     terms for drift.
 24. M16: re-derive api-docs-study operation/category counts from the 188-path
     spec; annotate the deltas in the study doc.
-25. M16: point-in-time note on the open-banking comparison header.
-26. M16: annotate the 19-59 architecture review (F-1 docs-half done, F-2 done
-    at 862dbbf, F-3 pending decision).
+25. ~~M16: point-in-time note on the open-banking comparison header.~~ done 2026-10-16 — the header carries it: "**Point-in-time note (2026-10-16):** this comparison is a snapshot…" (`docs/reviews/archived/2026-08-08_open-banking-comparison.md`)
+26. ~~M16: annotate the 19-59 architecture review (F-1 docs-half done, F-2 done~~
+    ~~at 862dbbf, F-3 pending decision).~~ done — the review is annotated inline (F-1 docs-half done 2026-10-16, F-3 done 2026-10-16, F-5 resolved `baba096`) and header-superseded by the 2026-10-31 recheck; F-1's code-half shipped 2026-10-31 (`VerifyCredentials`)
 27. M17: write the pipe-masking lesson into crush-config references/lessons.md
     (evidence: two live incidents in two days).
 28. M17: write the ps-before-gates lesson (buildflow process check) into
@@ -365,7 +365,7 @@ live and verified. The honest ledger of what went wrong:
     placement gotcha documents this exact resurface mode).
 44. nixpkgs bump window: `nix flake update nixpkgs` + vendorHash cascade fix
     - vulnix advisory cleanup (the scheduled lever from the deferral).
-45. v0.14.1/v0.15.0 planning depending on decision #5 (OTT strictness).
+45. ~~v0.14.1/v0.15.0 planning depending on decision #5 (OTT strictness).~~ moot — history answered it: v0.15.0 and v0.16.0 both shipped 2026-10-17 (CHANGELOG); the OTT-typing breaking change landed with migration notes in v0.16.0 ("wrap OTT strings in `wise.OneTimeToken(...)` at the five typed surfaces")
 46. M27: v1.0.0 readiness — apidiff at 46 methods, audit growth lineage
     refresh, tag on user word.
 47. KeyHolderAI/browser-history: check whether any other in-house project
