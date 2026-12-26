@@ -94,3 +94,4 @@ result-*
 !.envrc
 # BuildFlow filesystem-probe temp artifacts
 buildflow-fsprobe-*
+.tq/

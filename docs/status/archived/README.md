@@ -110,3 +110,54 @@ wording for provenance.
   ARCHIVE: the release prep landed (v0.12.0 tagged; Release objects published);
   superseded by the release session. Residual user-gated items routed to
   TODO_LIST.
+
+## 2026-12-26 docs-gates corpus drain + archive sweep
+
+The tq batch 000001a2b06fddc4794634252bea00000000 item-2 closeout: the 607-item
+audit debt and the 79 annotate findings were already drained by the 12-26 morning
+session (audit-all 0 unharvested, annotate 0 findings - its drain work rode the
+daemon carriers); this sweep landed axis (c), the cadence archive ritual: 1006
+remaining open section-f items struck inline with harvest-verified routed verdicts
+(or the row title their existing route arrow names), then all 38 live reports
+banner + git-mv here. The fleet thresholds (max 15 live reports, oldest max 21d)
+now hold UNPINNED: both .docs-gates.json pins reached 0 and the config was deleted
+(restore strict). Battery green with no override.
+
+- `archived/2026-10-11_18-34_p3-unblocked-sweep-typing-fuzz-coverage-floor-status.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-10-11_19-20_p3-sweep-benchstat-coverage-attribution-gitleaks-status.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-10-16_08-52_todo-execution-cross-repo-lessons-and-buildflow-incident.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-10-16_19-41_session-debug-bank-sync-gettransfer-snippet.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-10-16_19-48_wise-api-spec-drift-check-session.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-10-16_20-41_samber-do-premise-review-and-health-findings.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-10-16_21-09_cross-repo-wise-go-audit-sca-typing-session.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-10-16_21-43_docs-health-full-audit-harvest-annotate-archive-sweep.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-10-16_21-45_session-plan-execution-pareto-run.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-10-16_22-16_erraudit-enforcement-triage.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-10-16_22-33_v0140-release-train-and-consumer-migration.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-10-16_22-35_superb-pareto-execution-health-anchor-gates-status.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-10-16_22-44_v0140-release-train-execution-and-gate-hardening-status.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-10-16_23-30_error-system-execution-status.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-10-17_00-07_post-v0140-gate-hardening-and-buildflow-filing-status.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-10-17_01-43_buildflow-warning-surface-zero-and-gate-repair-status.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-10-17_01-55_buildflow-warning-zero-full-session-status.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-10-17_03-36_docs-health-2026-0x-sweep-annotate-archive-living-doc-truth.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-10-17_05-33_v0150-release-train-execution-status.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-10-17_05-45_v0150-train-full-session-status.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-10-17_08-00_sandbox-lane-first-live-pass-ott-q4-flip-and-sca-automation.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-10-17_09-15_v0160-release-assumption2-correction-and-banksync-bump.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-10-17_09-27_post-v0160-brutal-self-review-and-full-status.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-10-23_07-22_agents-md-split-brain-sweep.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-10-23_07-48_buildflow-recovery.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-10-23_08-25_continuation-backlog-execution.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-10-23_11-27_docs-health-2026-0x-sweep2-annotate-archive-living-doc-truth.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-10-23_16-07_pareto-unblocked-set-execution-title-gate-prune-battery.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-10-23_17-14_unblocked-followups-agents-gotchas-anchor-boundary-status.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-10-24_11-35_dedup-zero-actionable-and-wrapcheck-fp-disposition.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-10-31_11-38_samber-do-health-recheck-self-review-status.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-10-31_12-57_superb-plan-round2-execution-full-backlog-sweep.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-10-31_14-35_verification-audit-self-review.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-11-03_19-58_go-idempotency-adoption-and-go-retry-audit.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-11-27_09-41_samber-oops-error-migration-session-status.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-12-01_14-18_error-matcher-unwrap-and-package-matchers.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-12-01_16-23_sdk-failure-catalog-named-entries.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
+- `archived/2026-12-01_20-30_go-floor-1.27-and-v0.19.0-release.md` - all section-f items struck (harvest-verified routed verdicts); battery-verified before the move.
