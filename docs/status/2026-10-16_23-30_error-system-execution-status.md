@@ -79,7 +79,7 @@ Nothing catastrophic — no data loss, no broken consumer, no reverted work. The
 ## f) Up to 50 things to get done next (brainstorm — impact-sorted, most are ROADMAP fuel)
 
 1. Fix/await the concurrent session's `docs/drafts/buildflow-*.md` snippets so `nix flake check` is green on master again (blocker for any tag).
-2. ~~Run `nix run .#apidiff` — prove the error-surface change is additive-only vs v0.14.0.~~ done 2026-10-17 (the v0.15.0 cut ran the full pre-release chain with apidiff: it suggested the MINOR v0.15.0 — additive-only, no breaking deltas — docs/status/2026-10-17_05-33_v0150-release-train-execution-status.md M3/M26; the release notes state it outright: "Everything else is additive: `Details`, the sentinels, `HasCode`, the catalog constants, and the documentation"; tag `415cce4`, CHANGELOG [0.15.0] - 2026-10-17)
+2. ~~Run `nix run .#apidiff` — prove the error-surface change is additive-only vs v0.14.0.~~ done 2026-10-17 (the v0.15.0 cut ran the full pre-release chain with apidiff: it suggested the MINOR v0.15.0 — additive-only, no breaking deltas — docs/status/2026-10-17_05-33_v0150-release-train-execution-status.md M3/M26; the release notes state it outright: "Everything else is additive: `Details`, the sentinels, `HasCode`, the catalog constants, and the documentation"; commit `415cce4`, CHANGELOG [0.15.0] - 2026-10-17)
 3. Run `nix run .#spec-drift` and triage (known pre-existing `account-details` MISSING + any new drift).
 4. Add a CHANGELOG **Changed** entry: "HTTP 400 responses now surface `*BadRequestError` (was `*APIError`)" with a migration sentence.
 5. Cut v0.15.0: full pre-release chain → release notes (`docs/releases/`) → tag → push.

@@ -18,7 +18,7 @@ job. The first-run triage runbook is written:
 gh workflow enable ci -R LarsArtmann/wise-go
 ```
 
-Then push any non-docs commit (docs-only pushes are `paths-ignore`d) and
+Then push any non-docs commit (docs-only pushes are excluded by `paths-ignore`) and
 watch the first run; the coverage badge unfreezes on the next master push.
 
 ## 2. A Wise sandbox API key

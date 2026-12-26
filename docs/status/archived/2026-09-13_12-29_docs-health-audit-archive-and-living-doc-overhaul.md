@@ -89,7 +89,7 @@
 19. ~~**`ErrorContext`/`IsRetryable` on `AuthError`/`NotFoundError`** (TODO P4).~~ done (decided 2026-09-13 — promoted contexts pinned by TestErrorContexts; only RateLimit/Server implement IsRetryable)
 20. ~~**AGENTS.md error-context convention** entry (TODO P4).~~ done (done 2026-09-13 — AGENTS error-context convention)
 21. **Curated erraudit config + CI gate** (TODO P4).
-22. ⏳ **samber/oops adopt-or-decline** (user) (TODO P4).
+22. ~~⏳ **samber/oops adopt-or-decline** (user) (TODO P4).~~ decided 2026-11-27 — adopted: ADR 004, samber/oops shipped v0.19.0
 23. ~~**`classifyTransactionType` float64 → cents** (`transactions.go:178`) (TODO P4).~~ done (done 2026-09-13 (8b54f7c))
 24. ~~**`wiseDateFormat` constant** (`users.go:139`) (TODO P4).~~ done (done 2026-09-13 (8b54f7c))
 25. ~~**`WithUserAgent` option** (TODO P4).~~ done (done 2026-09-13 (0fab6f5))

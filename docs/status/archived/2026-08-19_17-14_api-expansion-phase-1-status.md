@@ -138,7 +138,7 @@ Nothing is broken or shipped in a dangerous state. Honest missteps:
 ### Medium-term (completeness)
 
 21. ~~`GetQuoteAccountRequirements`~~ done (done at e508572)
-22. `GetAccountRequirements` (recipient-first flow)
+22. ~~`GetAccountRequirements` (recipient-first flow)~~ done — shipped as the two-pass recipient flow GetQuoteAccountRequirements (quotes.go:94) and RefreshQuoteAccountRequirements (quotes.go:157)
 23. `CreateRecipient` with refund and email recipient support
 24. `CheckAccountQuoteCompatibility`
 25. Batch groups API

@@ -115,7 +115,7 @@
 30. ~~erraudit `nolint-audit` as a periodic CI job (staleness of directives).~~ done by 2026-10-07 — `.github/workflows/ci.yml` runs the erraudit job (curated directive-staleness gate; warn-not-fail until `ERRAUDIT_TOKEN` lands, per its in-file comment)
 
 **Quality backlog (noticed this session):**
-31. Check `.github/dependabot.yml` sweeps the pinned action SHAs in ci.yml.
+31. ~~Check `.github/dependabot.yml` sweeps the pinned action SHAs in ci.yml.~~ verified 2026-12-26 — .github/dependabot.yml carries the github-actions ecosystem group (weekly) over the SHA-pinned ci.yml actions
 32. ~~Confirm the coverage-badge job's 90/75/50 color bands match the new floor semantics.~~ verified 2026-12-26 — ci.yml `coverage-badge` bands are exactly ≥90 brightgreen / ≥75 yellowgreen / ≥50 yellow, matching the flake-enforced 90% floor
 33. Spec-conformance suite size check (split if grown unwieldy).
 34. ~~`StatementFormat` validation error could list valid formats (DX polish).~~ adopted 2026-12-26 (verified — `transactions.go:407` rejection reads `unknown statement format %q (want csv, pdf, xlsx, xml, mt940, or qif)`)

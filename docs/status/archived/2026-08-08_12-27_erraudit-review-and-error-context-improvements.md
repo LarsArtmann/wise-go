@@ -180,8 +180,8 @@ The tool generates significant noise for idiomatic Go codebases. I should have b
 
 ### Medium Priority (Error Architecture)
 
-8. Research whether samber/oops and go-error-family can coexist
-9. Prototype samber/oops integration in one function, evaluate DX
+8. ~~Research whether samber/oops and go-error-family can coexist~~ resolved 2026-11-27 — ADR 004 adopted samber/oops beside go-error-family; v0.19.0 ships oops wraps and the erraudit gate enforces --enforce-samber-oops (CHANGELOG [0.19.0])
+9. ~~Prototype samber/oops integration in one function, evaluate DX~~ resolved 2026-11-27 — the prototype step was subsumed by the ADR 004 adoption decision and the shipped v0.19.0 oops wraps
 10. ~~If adopting oops: migrate getWithQuery first, then map* functions, then public methods~~ superseded — oops was adopted (ADR 004, v0.19.0): call-site wrapping is `oops.Wrapf` with the inner error carrying name + classification (AGENTS Conventions)
 11. ~~If not adopting: document the decision in an ADR or AGENTS.md~~ moot — the adopt branch executed (ADR 004), so the not-adopting branch never applied; the decision is documented in docs/adr/004-samber-oops-error-construction.md and AGENTS Conventions
 12. Create curated erraudit suppressions for known-good patterns (bare error returns in cleanup, fmt.Errorf in a go-error-family project)
