@@ -76,9 +76,9 @@ Brainstorm, ranked by impact. **[S]** = surfaced this session, **[K]** = known f
 | 1  | Wire md-go-validator into `nix flake check` as a sandboxed app + check phase                                                       | High   | M      | Quality       |
 | 2  | Record md-go-validator conventions in AGENTS.md (tool path, 6 wrap strategies, substring skip semantics, two safe snippet shapes)  | High   | S      | Documentation |
 | 3  | Add `md-go-validator .` to `.buildflow.yml` (choose exactly one home with #1 — no double gate)                                     | High   | S      | Quality       |
-| 4  | Run `nix run .#doc-verify` on the current tree                                                                                     | Medium | S      | Quality       |
+| ~~4~~ | ~~Run `nix run .#doc-verify` on the current tree~~ done 2026-10-07 (the docs-health resolution header records doc-verify green on the post-fix tree; `nix run .#doc-verify` is a standing member of the flake `apps.pre-release` release gate — flake.nix:940-942)                                                                                     | Medium | S      | Quality       |
 | 5  | Add CHANGELOG entry for the README webhook fix (fold with a dprint-covered file)                                                   | Medium | S      | Documentation |
-| 6  | Align or cross-reference `ExampleVerifyWebhookSignature` with the README constructor snippet                                       | Medium | S      | Quality       |
+| ~~6~~ | ~~Align or cross-reference `ExampleVerifyWebhookSignature` with the README constructor snippet~~ done 2026-12-26 (both snippets now tell one story — parse the key once, read the raw body, `VerifyWebhookSignature` on the unmodified bytes before re-marshalling, 401 on failure: README.md webhook block ~1288-1316 vs `example_test.go:224` `ExampleVerifyWebhookSignature`; the one-story invariant is pinned as the AGENTS.md "README/docs fenced-Go snippets must be ONE well-formed shape" gotcha)                                       | Medium | S      | Quality       |
 | 7  | Record a validator baseline (55 files / 33 blocks) and fail CI if the scanned-block count drops unexpectedly                       | Medium | S      | Quality       |
 | 8  | Decide + document scan policy for archived docs (exclude from validator vs. keep honoring skip directives)                         | Low    | S      | Cleanup       |
 | 9  | Upstream (md-go-validator): name files in verbose per-block output                                                                 | Low    | S      | Feature       |
@@ -94,9 +94,9 @@ Brainstorm, ranked by impact. **[S]** = surfaced this session, **[K]** = known f
 | 14 | Re-enable the GitHub CI workflow (push, un-disable, first green run)                            | High   | S      | Infra    |
 | 15 | Unfreeze the README coverage badge after CI is green (badge job owns its own concurrency queue) | Medium | S      | Infra    |
 | 16 | Run `nix run .#apidiff` (gorelease) before the next tag                                         | Medium | S      | Release  |
-| 17 | Tag the next release (docs fix rides along or a dedicated patch)                                | Medium | S      | Release  |
-| 18 | Post-tag: verify `proxy.golang.org/<module>/@v/list` + clean-dir `go get module@version`        | Medium | S      | Release  |
-| 19 | Post-tag: check pkg.go.dev propagation (≤1h lag; `/fetch` 404 is normal)                        | Low    | S      | Release  |
+| ~~17~~ | ~~Tag the next release (docs fix rides along or a dedicated patch)~~ done 2026-10-07 (v0.12.0 tagged — CHANGELOG `[0.12.0]` - 2026-10-07; git tag `v0.12.0`; eight further trains through v0.19.0 since)                                | Medium | S      | Release  |
+| ~~18~~ | ~~Post-tag: verify `proxy.golang.org/<module>/@v/list` + clean-dir `go get module@version`~~ done 2026-12-26 (live fetch: proxy.golang.org/github.com/larsartmann/wise-go/@v/list enumerates v0.1.0-v0.19.0 incl. every post-fix train; pkg.go.dev reports a valid go.mod for v0.19.0)        | Medium | S      | Release  |
+| ~~19~~ | ~~Post-tag: check pkg.go.dev propagation (≤1h lag; `/fetch` 404 is normal)~~ done 2026-12-26 (live fetch: pkg.go.dev/github.com/larsartmann/wise-go renders — Latest v0.19.0, published Dec 1, 2026, Apache-2.0, full README TOC + examples index)                        | Low    | S      | Release  |
 
 **Hygiene guards [K]**
 
@@ -104,7 +104,7 @@ Brainstorm, ranked by impact. **[S]** = surfaced this session, **[K]** = known f
 | -- | ------------------------------------------------------------------------------------------------------------------------------- | ------ | ------ | -------- |
 | 20 | After every `go get`/buildflow run: `grep '^go ' go.mod` must be `go 1.26` (normalize's canonical form), never 1.26.7 or 1.27.x | High   | S      | Quality  |
 | 21 | Review any future `buildflow --fix` diffs against the curated linter list (no generic enable-everything config)                 | Medium | S      | Quality  |
-| 22 | Keep flake.nix Go-fileset + README links-check unions updated when adding files/links                                           | Medium | S      | Quality  |
+| ~~22~~ | ~~Keep flake.nix Go-fileset + README links-check unions updated when adding files/links~~ done — adopted as AGENTS.md gotchas: "flake.nix fileset must list all Go files" (AGENTS.md:40) and "Flake links-check fileset must contain every README link target … or the check fails File not found" (AGENTS.md:42); verified 2026-12-26                                           | Medium | S      | Quality  |
 | 23 | Verify GOEXPERIMENT=jsonv2 env injection still covers new buildflow steps                                                       | Medium | S      | Quality  |
 | 24 | Keep the OTT value out of any new error strings/logs (SCA surface invariant)                                                    | High   | S      | Security |
 
@@ -116,7 +116,7 @@ Brainstorm, ranked by impact. **[S]** = surfaced this session, **[K]** = known f
 | 26 | For each new endpoint: cross-check field types/optionality against the live preview reference (the 2026-08-08-era spec is stale for NEW endpoints) | High   | S      | Quality       |
 | 27 | Maintain the raw/public mirror-pair discipline + `// art-dupl:accept` placement rules (in-body for interior clones) for new types                  | Medium | S      | Quality       |
 | 28 | Route new webhook payloads through `decodeWebhookEvent[T]` (never re-duplicate decoders)                                                           | Medium | S      | Quality       |
-| 29 | Send `Accept-Minor-Version: 1` via `extraHeaders` on any new account-requirements endpoint                                                         | Medium | S      | Quality       |
+| ~~29~~ | ~~Send `Accept-Minor-Version: 1` via `extraHeaders` on any new account-requirements endpoint~~ done — adopted as the AGENTS.md:67 gotcha ("`Accept-Minor-Version: 1` on account-requirements … Any future account-requirements endpoint sends the same header"); mechanism shipped as the `getWithQueryHeaders` extraHeaders hook (client.go:216-226, doc comment names Accept-Minor-Version); verified 2026-12-26                                                         | Medium | S      | Quality       |
 | 30 | Audit which of the 41 endpoint methods lack Example functions; add for the highest-traffic gaps (compile-only, keep the nolint)                    | Medium | M      | Documentation |
 | 31 | Raise spec-conformance floors (25/60/3) toward actuals (37/177/5) as the surface grows; re-check under `go test -shuffle`                          | Low    | S      | Quality       |
 | 32 | Add statement-format conformance beyond the documented `.json` exemption only if Wise documents more formats                                       | Low    | S      | Quality       |
@@ -141,8 +141,8 @@ Brainstorm, ranked by impact. **[S]** = surfaced this session, **[K]** = known f
 | 41 | Extend error-context promotion tests if a new error type is added (only override `ErrorContext()` with genuinely new keys)         | Medium | S      | Quality  |
 | 42 | Keep `Money` free of arithmetic methods (anti-corruption-layer invariant) — reject feature requests for Add/Sub                    | Medium | S      | Quality  |
 | 43 | Run `go test -race ./...` + `golangci-lint run` before any release (local gates while CI is off)                                   | High   | S      | Quality  |
-| 44 | Check `//nolint:bodyclose` on `getWithQuery` survives refactors (responseCloser contract)                                          | Low    | S      | Quality  |
-| 45 | When touching webhooks.go: keep snake_case tagliatelle exclusion for `internal/raw/webhooks.go`, never via package-clause nolint   | Low    | S      | Quality  |
+| ~~44~~ | ~~Check `//nolint:bodyclose` on `getWithQuery` survives refactors (responseCloser contract)~~ resolved 2026-12-26 (checked: the nolint itself is gone because the flagged pattern was refactored away — `getWithQuery` now delegates to `c.request` (client.go:207-213) and zero `nolint:bodyclose` occurrences remain in the tree, bodyclose still enabled (.golangci.yml:22); the responseCloser contract is pinned in the AGENTS.md "`//nolint:bodyclose`" gotcha)                                          | Low    | S      | Quality  |
+| ~~45~~ | ~~When touching webhooks.go: keep snake_case tagliatelle exclusion for `internal/raw/webhooks.go`, never via package-clause nolint~~ verified 2026-12-26 (the exclusion lives as a per-FILE path rule in .golangci.yml — `path: internal/raw/webhooks\.go` → linters: [tagliatelle] — never a package-clause nolint)   | Low    | S      | Quality  |
 | 46 | Verify quote endpoints still share `quoteAccountRequirements` when adding quote features (no re-duplication)                       | Low    | S      | Quality  |
 
 **Upstream/tooling**
