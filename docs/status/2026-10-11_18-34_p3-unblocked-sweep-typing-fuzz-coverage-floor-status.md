@@ -79,25 +79,25 @@ _(honest count: 30; not padded to 50 — the remaining 20 slots would be inventi
 5. Live-fuzz the three seeded targets (5s each) to prove corpus+harness under mutation.
 6. Run `buildflow doctor`; disposition the 9 unavailable tools.
 7. Triage statix's 27 flake.nix warnings (likely generated-pattern false positives; document as deliberate non-fix if so).
-8. Record the vulnix 21-advisory set's disposition (toolchain drvs, not repo code) in AGENTS.md or a review note.
+8. ~~Record the vulnix 21-advisory set's disposition (toolchain drvs, not repo code) in AGENTS.md or a review note.~~ done 2026-10-11 — the same-day 19:20 report §a8 consolidated it into one pre-dispositioned AGENTS.md bullet (toolchain drvs, build-time only; lever = scheduled `nix flake update nixpkgs`); the TODO_LIST vulnix row was later struck resolved 2026-10-31
 9. Cross-repo: record the go-retry drift + Ginkgo `-count>1` + `gh --body-file` lessons in crush-config `references/lessons.md`.
-10. Cross-repo: fix the `check-skill-fanout.sh` path/doc mismatch (crush-config).
+10. Cross-repo: fix the `check-skill-fanout.sh` path/doc mismatch (crush-config). <!-- fresh:skip: sibling-scoped — crush-config repo owns that script -->
 
 **User-gated (one approval unblocks each):**
 13. Provide `WISE_SANDBOX_API_KEY` → runs items 14–16.
 14. Sandbox live-verification of the five spec-vs-live assumptions (P1).
 15. OTT `2026Q3→2026Q4` probe + flip (P1).
 16. First recorded sandbox integration run + CHANGELOG entry (P2).
-17. Approve the v1.0.0 tag (P2; audit is green).
+17. Approve the v1.0.0 tag (P2; audit is green). **→ routed to TODO_LIST, the "Lock the public API at v1.0" row**
 18. Decide `RequestLog.RetryAfterDelay` freeze vs observer interface (P2).
-19. Decide typed recipient `Details` vs map freeze (P2).
+19. ~~Decide typed recipient `Details` vs map freeze (P2).~~ done 2026-10-31 — spike memo `docs/planning/2026-10-31_12-28_typed-details-spike.md`: keep the map (server-owned vocabulary); TODO_LIST row struck resolved
 20. Set `CACHIX_AUTH_TOKEN` + verify the `larsartmann` cache exists (P2).
 21. Set `ERRAUDIT_TOKEN`, then delete the two `continue-on-error`/`if` lines in the erraudit CI job (P2).
 22. Approve push + `gh workflow enable ci` + watch first run (P2; un-freezes the coverage badge).
 23. Decide the darwin check matrix (pin nixpkgs-26.05-darwin vs drop x86_64-darwin) (P3 decision).
 
 **Larger arcs:**
-24. Go 1.27 migration when its 4 unlock conditions land (plan exists).
+24. ~~Go 1.27 migration when its 4 unlock conditions land (plan exists).~~ done 2026-12-01 — executed (TODO_LIST row struck resolved: module floor `go 1.27`, flake on `go_1_27`, govulncheck 0 findings)
 25. CI re-enable follow-ups: promote coverage floor gate off-machine, watch the badge job's first push-back.
 26. Extract a shared fuzz-body skeleton IF a fourth similar fuzz target appears (defer until then).
 27. `2026Q4` rolver ritual documentation (ROADMAP raw idea).

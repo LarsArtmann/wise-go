@@ -144,9 +144,9 @@ Nothing is broken or shipped in a dangerous state. Honest missteps:
 25. Batch groups API
 26. Direct debit accounts API
 27. Bulk settlement API
-28. Pay-in deposit details API
+28. ~~Pay-in deposit details API~~ not-do — demand-gated: the FEATURES coverage matrix carries it as the DEMAND_GATED row "Payin deposit details" (plan-doc row 33 struck not-do).
 29. Third-party transfers API
-30. Sandbox simulation helpers
+30. ~~Sandbox simulation helpers~~ won't implement — OUT_OF_SCOPE in the FEATURES coverage matrix (testing-only family; plan-doc row 51 struck won't-implement).
 
 ### Observability & quality
 
@@ -157,21 +157,21 @@ Nothing is broken or shipped in a dangerous state. Honest missteps:
 35. ~~Context-aware retry cancellation~~ done (done at e508572)
 36. ~~Add godoc examples for new public types~~ done (done at 20810a7)
 37. ~~API audit for exported symbols ahead of v1.0~~ done (done 2026-08-21 (docs/reviews/2026-08-21_v1.0-api-audit.md))
-38. Full OpenAPI-derived type review
-39. Add property-based tests for Money/Quote/Transfer mapping
+38. ~~Full OpenAPI-derived type review~~ superseded 2026-10-07 — the OpenAPI spec-conformance gate validates every mock exchange against the vendored spec snapshot (CHANGELOG [0.12.0]; `spec_conformance_test.go`) and `nix run .#spec-drift` tracks bundle drift, so a one-off derived-type review is no longer the mechanism.
+39. ~~Add property-based tests for Money/Quote/Transfer mapping~~ done — landed as Go fuzz targets rather than gopter: `FuzzToMoney`/`FuzzNewCurrency` (Money boundary), `FuzzParseWiseTimestamp`/`FuzzParseWiseDate`, `FuzzDecodeExchangeRates`; corpora checked in under `testdata/fuzz/` (CHANGELOG [0.14.0]).
 40. ~~CI speed: add Cachix binary cache~~ done (wired (ad2ddac); token user-gated)
 
 ### Long-term / specialized
 
 41. Cards API
-42. Card orders API
-43. Card transactions API
-44. Spend limits & controls
-45. KYC review API
+42. ~~Card orders API~~ won't implement — OUT_OF_SCOPE in the FEATURES coverage matrix (cards family; plan-doc row 44 struck won't-implement).
+43. ~~Card transactions API~~ won't implement — OUT_OF_SCOPE in the FEATURES coverage matrix (cards family; plan-doc row 44 struck won't-implement).
+44. ~~Spend limits & controls~~ won't implement — OUT_OF_SCOPE in the FEATURES coverage matrix (spend/limits families in the tier-4 OUT_OF_SCOPE cluster; plan-doc row 44 struck won't-implement).
+45. ~~KYC review API~~ won't implement — OUT_OF_SCOPE in the FEATURES coverage matrix (KYC is in the tier-4 OUT_OF_SCOPE cluster).
 46. SCA factor APIs (PIN, facemaps, device fingerprints, OTP)
 47. Disputes API
-48. Digital wallet push provisioning
-49. Cases / partner support API
+48. ~~Digital wallet push provisioning~~ won't implement — OUT_OF_SCOPE in the FEATURES coverage matrix (plan-doc row 45 struck won't-implement).
+49. ~~Cases / partner support API~~ won't implement — OUT_OF_SCOPE in the FEATURES coverage matrix (plan-doc row 50 struck won't-implement).
 50. OAuth token helper
 
 ---

@@ -89,18 +89,18 @@ _Items 1–12 are new from this session's observations. Items 13–40 are carry-
 21. ~~`ListCurrencies`. Impact: Low. Effort: S. Feature.~~ done at `e508572` (14.x).
 22. ~~Per-request correlation ID override. Impact: Medium. Effort: S. Feature.~~ done at `e508572` (15.x).
 23. ~~mTLS support/docs. Impact: Medium. Effort: S. Documentation/Feature.~~ done at `e508572` (18.x, README section).
-24. ~~Credentialed sandbox integration-test workflow. Impact: Critical. Effort: M. Quality.~~ workflow + key-gated tests shipped (`ecdc738`); live run still blocked on the key (TODO_LIST P2).
-25. ~~v1.0 API audit + lock. Impact: High. Effort: M. Quality.~~ audit done 2026-08-21 (green, `docs/reviews/2026-08-21_v1.0-api-audit.md`); the tag itself still user-gated (TODO_LIST P1); re-audit queued for the v0.10.0 additions (2026-09-13).
+24. ~~Credentialed sandbox integration-test workflow. Impact: Critical. Effort: M. Quality.~~ done 2026-10-17 — workflow + key-gated live tests shipped (`ecdc738`); the first credentialed live run is green (CHANGELOG [0.16.0]; `sandbox_live_test.go`; sandbox lane facts in AGENTS).
+25. ~~v1.0 API audit + lock. Impact: High. Effort: M. Quality.~~ done 2026-08-21 — audit green (`docs/reviews/archived/2026-08-21_v1.0-api-audit.md`, re-audited 2026-09-13); the v1.0.0 tag is routed to ROADMAP, the "Lock the public API surface" row (still user-gated there).
 26. ~~`govulncheck` findings triage (GO-2026-6218 et al.). Impact: Medium. Effort: S. Quality.~~ done (execution session 22.x — all stdlib, fixed by toolchain; re-run queued on 1.26.7, TODO_LIST P4).
-27. ~~Cachix binary cache for CI. Impact: Medium. Effort: S. CI.~~ wired (`ad2ddac`); token still user-gated (TODO_LIST P2).
+27. ~~Cachix binary cache for CI. Impact: Medium. Effort: S. CI.~~ superseded — the cachix step is wired in ci.yml; the secret is routed to TODO_LIST, the "Set the `CACHIX_AUTH_TOKEN` secret" row (still open there, user-gated).
 28. ~~`WithLogger` request/response hook. Impact: Medium. Effort: M. Feature.~~ done at `e508572` (16.x).
 29. `WithMetrics` hook. Impact: Low. Effort: M. Feature. ← still open (ROADMAP).
 30. ~~Context-aware retry cancellation. Impact: Medium. Effort: M. Quality.~~ done at `e508572` (17.x).
-31. ~~Typed recipient-detail structs or per-corridor key constants. Impact: High. Effort: M/L. Feature.~~ still user-gated (TODO_LIST P2; five reports and counting).
+31. ~~Typed recipient-detail structs or per-corridor key constants. Impact: High. Effort: M/L. Feature.~~ resolved 2026-10-31 — owner decision: keep the `map[string]string` map, typed structs declined (spike memo `docs/planning/2026-10-31_12-28_typed-details-spike.md`; TODO_LIST row struck).
 32. `Quote` residual fields (`rateExpirationTime`, `targetAmountAllowed`, `user`). Impact: Low. Effort: S. Feature. ← still open (ROADMAP long-tail).
-33. ~~Generic `Page[T]` pagination abstraction (third paginated endpoint trigger). Impact: Low. Effort: M. Refactor.~~ still gated by its own trigger (two paginated endpoints; ROADMAP guard stands).
-34. Property-based tests for Money/Quote/Transfer mapping. Impact: Medium. Effort: M. Quality. ← still open (TODO_LIST P4 micro-batch).
-35. ~~Service-client sub-structure decision + migration plan (threshold reached; sequence after core-flow completion). Impact: High. Effort: L. Refactor.~~ decision recorded in ROADMAP: v1.0 on the flat surface first, then service clients in one release cycle.
+33. ~~Generic `Page[T]` pagination abstraction (third paginated endpoint trigger). Impact: Low. Effort: M. Refactor.~~ superseded — routed to ROADMAP, the "Pagination generalization" row (the third-paginated-endpoint trigger is still unmet).
+34. ~~Property-based tests for Money/Quote/Transfer mapping. Impact: Medium. Effort: M. Quality.~~ done — landed as Go fuzz targets rather than gopter: `FuzzToMoney`/`FuzzNewCurrency` (Money boundary), `FuzzParseWiseTimestamp`/`FuzzParseWiseDate`, `FuzzDecodeExchangeRates`, with corpora checked in under `testdata/fuzz/` (CHANGELOG [0.14.0]).
+35. ~~Service-client sub-structure decision + migration plan (threshold reached; sequence after core-flow completion). Impact: High. Effort: L. Refactor.~~ decided — ROADMAP Axis 4 records it: v1.0 on the flat surface first, then the service-client sub-structure in one release cycle (routed to ROADMAP, the "service-client sub-structure" row).
 36. Sandbox simulation helpers. Impact: Low. Feature. ← still open (ROADMAP long-tail).
 37. `GetAccountRequirements` (recipient-first flow). Impact: Medium. Effort: M. Feature. ← still open (plan tier 3+).
 38. `CheckAccountQuoteCompatibility`. Impact: Low. Effort: S. Feature. ← still open (plan tier 3+).

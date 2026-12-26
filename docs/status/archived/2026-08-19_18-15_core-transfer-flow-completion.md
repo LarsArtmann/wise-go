@@ -84,7 +84,7 @@
 
 ### Observability & quality
 
-- ~~Sandbox credential integration tests (needs user's key),~~ workflow + key-gated test shipped (`ecdc738`); live run still blocked on the key (TODO_LIST P2). ~~`WithLogger`/`WithMetrics` hooks,~~ `WithLogger` done at `e508572`; `WithMetrics` still open (ROADMAP). ~~mTLS docs,~~ done (README). ~~Context-aware retry cancellation,~~ done at `e508572`. ~~godoc examples for new public types,~~ done (`20810a7`, 20 examples). ~~v1.0 API audit,~~ done (green, `docs/reviews/2026-08-21_v1.0-api-audit.md`). ~~Property-based tests,~~ still open (ROADMAP). ~~Cachix cache.~~ wired (`ad2ddac`), token still user-gated (TODO_LIST P2).
+- ~~Sandbox credential integration tests (needs user's key),~~ done 2026-10-17 — key-gated live tests + workflow shipped (`ecdc738`); first credentialed live run green (CHANGELOG [0.16.0]). ~~`WithLogger`/`WithMetrics` hooks,~~ resolved for `WithLogger` (done at `e508572`); `WithMetrics` routed to ROADMAP, the "Metrics hook" row (on hold). ~~mTLS docs,~~ done (README). ~~Context-aware retry cancellation,~~ done at `e508572`. ~~godoc examples for new public types,~~ done (`20810a7`, 20 examples). ~~v1.0 API audit,~~ done (green, `docs/reviews/archived/2026-08-21_v1.0-api-audit.md`). ~~Property-based tests,~~ done — landed as Go fuzz targets (CHANGELOG [0.14.0]). ~~Cachix cache.~~ superseded — routed to TODO_LIST, the "Set the `CACHIX_AUTH_TOKEN` secret" row (step wired; still open there, user-gated).
 
 ---
 
@@ -148,17 +148,17 @@ Nothing is broken or shipped dangerously. Honest missteps this session:
 
 ### Sandbox & integration
 
-20. Credentialed sandbox integration test workflow (needs user's sandbox key).
+20. ~~Credentialed sandbox integration test workflow (needs user's sandbox key).~~ done 2026-10-17 — `WISE_SANDBOX_API_KEY`-gated live tests (`sandbox_live_test.go`) + the dispatch-gated `sandbox-live.yml` workflow; first credentialed live run green (CHANGELOG [0.16.0]; sandbox lane facts in AGENTS).
 21. Verify `GetDeliveryEstimate` + `ValidateTransferRequirements` wire formats against real sandbox responses.
-22. Sandbox simulation helpers (fund transfer, cross-border payment confirmations).
+22. ~~Sandbox simulation helpers (fund transfer, cross-border payment confirmations).~~ won't implement — OUT_OF_SCOPE in the FEATURES coverage matrix (testing-only family; plan-doc row 51 struck won't-implement).
 
 ### Type-safety & ergonomics
 
 23. Typed recipient-detail structs (e.g. `GBPBankDetails`, `IBANDetails`) or per-currency key constants.
 24. `Quote` residual fields: `rateExpirationTime`, `targetAmountAllowed`, `user`.
-25. `pricingConfiguration` request/response exposure (partner tier).
+25. ~~`pricingConfiguration` request/response exposure (partner tier).~~ decided 2026-10-17 — the other Quote residual wire fields shipped in v0.16.0, but `pricingConfiguration` explicitly stays unparsed (complex object, no consumer demand — CHANGELOG [0.16.0]; ROADMAP "Quote residual wire fields" row).
 26. Generic `Page[T]` pagination abstraction for List* endpoints.
-27. Property-based tests for Money/quote/transfer mapping (gopter).
+27. ~~Property-based tests for Money/quote/transfer mapping (gopter).~~ done — landed as Go fuzz targets rather than gopter: `FuzzToMoney`/`FuzzNewCurrency`, `FuzzParseWiseTimestamp`/`FuzzParseWiseDate`, `FuzzDecodeExchangeRates`; corpora checked in (CHANGELOG [0.14.0]).
 28. `ProvidedAmountType`/`RateType` request-side options in `CreateQuoteRequest`.
 
 ### Observability & quality
@@ -180,16 +180,16 @@ Nothing is broken or shipped dangerously. Honest missteps this session:
 40. Batch groups API.
 41. Direct debit accounts API.
 42. Bulk settlement API.
-43. Pay-in deposit details API.
+43. ~~Pay-in deposit details API.~~ not-do — demand-gated: the FEATURES coverage matrix carries it as the DEMAND_GATED row "Payin deposit details" (plan-doc row 33 struck not-do).
 44. Third-party transfers API.
 
 ### Long-term / specialized
 
 45. Cards API.
-46. Card orders / card transactions.
-47. Spend limits & controls.
-48. KYC review API.
-49. SCA factor APIs (PIN, facemaps, OTP devices).
+46. ~~Card orders / card transactions.~~ won't implement — OUT_OF_SCOPE in the FEATURES coverage matrix (cards family; plan-doc row 44 struck won't-implement).
+47. ~~Spend limits & controls.~~ won't implement — OUT_OF_SCOPE in the FEATURES coverage matrix (spend/limits families in the tier-4 OUT_OF_SCOPE cluster).
+48. ~~KYC review API.~~ won't implement — OUT_OF_SCOPE in the FEATURES coverage matrix (tier-4 OUT_OF_SCOPE cluster).
+49. ~~SCA factor APIs (PIN, facemaps, OTP devices).~~ won't implement — OUT_OF_SCOPE in the FEATURES coverage matrix (SCA-factor family in the tier-4 OUT_OF_SCOPE cluster; the module-split question stays deferred-with-trigger in ROADMAP "SCA factor module decision").
 50. Disputes, digital wallet push provisioning, Cases, OAuth token helper.
 
 ---
