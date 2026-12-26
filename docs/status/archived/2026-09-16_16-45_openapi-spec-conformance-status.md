@@ -70,15 +70,15 @@ Nothing catastrophic. Two self-inflicted wounds, both recovered, both instructiv
 
 ## f) NEXT (up to 50, impact-ordered; top ~15 are this-session commitments, rest are ROADMAP fuel)
 
-1. Pass `conformanceOptions()` to `ResponseValidationInput.Options` (1-line) → re-run; expect most date-time failures to clear.
+1. ~~Pass `conformanceOptions()` to `ResponseValidationInput.Options` (1-line) → re-run; expect most date-time failures to clear.~~ done — landed with the v0.12.0 gate: `conformanceOptions()` feeds BOTH validation inputs (`spec_conformance_test.go`; AGENTS spec-conformance gotcha states it explicitly).
 2. Confirm the permissive `date-time` validator is honored on the 3.1/2020-12 path (if not: strip `format` during doc post-load instead).
-3. `omitzero` on nullable pointer fields in `raw.TransferRequirementField` (`displayFormat`, `validationRegexp`, `example`, audit siblings).
+3. ~~`omitzero` on nullable pointer fields in `raw.TransferRequirementField` (`displayFormat`, `validationRegexp`, `example`, audit siblings).~~ done — applied to the whole pointer/value-optional set incl. the audited siblings (`internal/raw/types.go`: DisplayFormat, Example, MinLength, MaxLength, ValidationRegexp, ValuesAllowed all carry `,omitzero`; verified 2026-12-26).
 4. Add `RateType: "FIXED"` to the 3 quote fixtures lacking it.
 5. Fix exchange-rate parsing to the spec array shape (`[]raw.ExchangeRate`, pick first/validate) + fixtures; treat as probable live bug fix.
-6. Drive suite to **202/202 green**.
-7. Delete `tmp_probe/`.
+6. ~~Drive suite to **202/202 green**.~~ done 2026-10-07 — suite reached all-green and the gate shipped in v0.12.0 (header note above; CHANGELOG [0.12.0]); still green today (verified 2026-12-26: `go test -run Conformance` passes; floors now ≥25 templates / ≥60 exchanges).
+7. ~~Delete `tmp_probe/`.~~ done — the probe directory is gone from the tree (verified 2026-12-26).
 8. `buildflow format` (gofumpt/goimports) + review diff.
-9. `buildflow -s golangci-lint` / full `buildflow --fix`; clear findings.
+9. ~~`buildflow -s golangci-lint` / full `buildflow --fix`; clear findings.~~ done — buildflow findings dispositioned to ZERO (AGENTS "buildflow warning-class findings" gotcha records the per-tool dispositions).
 10. `buildflow -s gomod-check --fix` for go.mod/go.sum hygiene; review indirect additions (`gorilla/mux`, `go-openapi/*` via kin-openapi) against the banned-libraries list (transitive, not imported — document the verdict).
 11. `flake.nix`: add spec JSON to the Go fileset union; `buildflow -s nix-hash-fix --fix` for vendorHash; `nix flake check` green.
 12. Add `ids_test.go` covering `newRequestUUID` (format, v4 bits, uniqueness).
@@ -91,7 +91,7 @@ Nothing catastrophic. Two self-inflicted wounds, both recovered, both instructiv
 19. `nix run .#apidiff` (gorelease) for the type-change blast radius report.
 20. Sandbox live run (`WISE_SANDBOX_API_KEY`): settle all spec-vs-live questions in one session (see g).
 21. Spec snapshot refresh app/script + AGENTS-documented command; probe whether a JSON sibling of the docs URL exists (verify, don't guess) or convert YAML (`yj`/go-faster/yaml) — hermetic, network-isolated from tests.
-22. Decide + execute `quarterlyAPIVersion` → `2026Q4` flip as its own verified change (webhook/OTT paths live-recheck).
+22. ~~Decide + execute `quarterlyAPIVersion` → `2026Q4` flip as its own verified change (webhook/OTT paths live-recheck).~~ done — executed as verified changes: webhook subscriptions moved to the 2026Q4 surface in v0.12.0 (CHANGELOG [0.12.0]) and the OTT surface rolled 2026Q3 → 2026Q4 with a live probe 2026-10-16 (CHANGELOG [0.16.0]; AGENTS quarterly-surface gotcha).
 23. Negative self-test for the harness (feed one intentionally-invalid exchange; assert the gate FAILS).
 24. Raw-type field-coverage gate: spec-required response fields vs raw struct tags (second conformance axis).
 25. Extend recorder to `internal_test.go` transport harnesses (optional, low value).
