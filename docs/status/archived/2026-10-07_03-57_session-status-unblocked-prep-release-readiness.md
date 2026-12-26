@@ -111,34 +111,34 @@ Impact: 🔴 Critical / 🟠 High / 🟡 Medium / ⚪ Low. Effort: S <30min / M 
 | 2  | `gh release create v0.10.0 --notes-file docs/releases/v0.10.0-release-notes.md`                                | 🟠     | S      | Release       | #1                |
 | 3  | `gh release create v0.11.0 --notes-file docs/releases/v0.11.0-release-notes.md`                                | 🟠     | S      | Release       | #1                |
 | 4  | Verify Latest flag, release pages, and that `go get github.com/larsartmann/wise-go@v0.11.0` resolves clean-dir | 🟠     | S      | Release       | #2–3              |
-| 5  | (opt, needs g1 answer) stage #2–3 as drafts instead                                                            | 🟡     | S      | Release       | #1                |
+| ~~5~~  | ~~(opt, needs g1 answer) stage #2–3 as drafts instead~~ moot 2026-10-07 — both releases published directly that day (per the 03-45 buildflow report), draft-staging never needed                                                            | 🟡     | S      | Release       | #1                |
 | 6  | Fix stale v0.10.0 notes header ("tag approved and pushed" → already pushed) (d1)                               | 🟡     | S      | Documentation | —                 |
 | 7  | CHANGELOG `[Unreleased]` entry for the release-notes prep files (d3)                                           | 🟡     | S      | Documentation | —                 |
 | 8  | Extend `doc-verify` count-claims to `docs/releases/*.md` method counts (d6)                                    | 🟡     | S      | Quality       | —                 |
-| 9  | Operator drops `WISE_SANDBOX_API_KEY` into env (or secret store) (g3)                                          | 🔴     | S      | Verification  | USER              |
+| ~~9~~  | ~~Operator drops `WISE_SANDBOX_API_KEY` into env (or secret store) (g3)~~ done 2026-10-17 — key landed (mirrored at `~/.secrets/wise-sandbox.key`, mode 600, per the AGENTS.md sandbox-lane gotcha); first live pass ran that day                                          | 🔴     | S      | Verification  | USER              |
 | 10 | Run sandbox suite: `WISE_SANDBOX_API_KEY=… go test -run TestSandboxLive -v .`                                  | 🔴     | S      | Verification  | #9                |
 | 11 | Verify assumption 1/5: statement `type` COMPACT/FLAT accepted live                                             | 🔴     | S      | Verification  | #10               |
 | 12 | Verify assumption 2/5: `X-idempotence-uuid` on balance creation                                                | 🔴     | S      | Verification  | #10               |
 | 13 | Verify assumption 3/5: statement `details.type` enum values                                                    | 🔴     | S      | Verification  | #10               |
 | 14 | Verify assumption 4/5: `/v1/rates` array shape (incl. `+0000` zoneless-millis tolerance)                       | 🔴     | S      | Verification  | #10               |
 | 15 | Verify assumption 5/5: funding errors are text/plain, not JSON envelope                                        | 🔴     | S      | Verification  | #10               |
-| 16 | Probe `GET /2026Q4/one-time-token/status` for non-404 (OTT surface)                                            | 🟠     | S      | Verification  | #9                |
+| ~~16~~ | ~~Probe `GET /2026Q4/one-time-token/status` for non-404 (OTT surface)~~ done 2026-10-17 — probed live in the sandbox lane (AGENTS.md quarterly-surface gotcha records the app-level-body probe); superseded in depth by the 2026-11-25 wire proof in the SCA gotcha                                            | 🟠     | S      | Verification  | #9                |
 | 17 | Flip `ottAPIVersion` to `2026Q4` in client.go + `go test ./...`                                                | 🟠     | S      | Feature       | #16               |
 | 18 | Update README/FEATURES/AGENTS quarterly-surface text for OTT post-flip                                         | 🟡     | S      | Documentation | #17               |
 | 19 | CHANGELOG `[Unreleased]` entries: sandbox pass + OTT flip                                                      | 🟡     | S      | Documentation | #11–17            |
 | 20 | Annotate TODO_LIST + the 2026-09-16 pareto plan doc as done (docs-health ANNOTATE)                             | 🟡     | S      | Documentation | #11–15            |
 | 21 | Record first successful sandbox run evidence in `docs/status/`                                                 | 🟡     | S      | Documentation | #10               |
-| 22 | Operator approves CI re-enable (g2)                                                                            | 🟠     | S      | CI            | USER              |
-| 23 | `gh workflow enable ci` and trigger/watch first run                                                            | 🟠     | S      | CI            | #22               |
-| 24 | Triage first CI run; fix any environment-only failures                                                         | 🟠     | M      | CI            | #23               |
+| 22 | Operator approves CI re-enable (g2) **→ routed to TODO_LIST, the "Re-enable CI on GitHub" row**                                                                            | 🟠     | S      | CI            | USER              |
+| 23 | `gh workflow enable ci` and trigger/watch first run **→ routed to TODO_LIST, the "Re-enable CI on GitHub" row**                                                            | 🟠     | S      | CI            | #22               |
+| 24 | Triage first CI run; fix any environment-only failures **→ routed to TODO_LIST, the "Confirm the CI `dprint-format` failure is gone on the next pushed run." row**                                                         | 🟠     | M      | CI            | #23               |
 | 25 | After first green run: unfreeze coverage badge; update AGENTS.md "CI disabled" note                            | 🟡     | S      | Documentation | #24               |
 | 26 | Operator creates PAT (read: private erraudit repo)                                                             | 🟠     | S      | CI            | USER              |
 | 27 | `gh secret set ERRAUDIT_TOKEN`; delete the two `continue-on-error` lines → blocking gate                       | 🟠     | S      | Quality       | #26               |
 | 28 | Verify erraudit job runs the canonical `--type-aware --enforce-coded-errors` gate green                        | 🟠     | S      | Quality       | #27               |
 | 29 | Operator provides Cachix token; confirm `larsartmann` cache exists                                             | 🟡     | S      | CI            | USER              |
 | 30 | `gh secret set CACHIX_AUTH_TOKEN`; verify nix job pushes                                                       | 🟡     | S      | CI            | #29               |
-| 31 | Operator approves `v1.0.0` tag (recommend: AFTER #10–15 green) (g3)                                            | 🔴     | S      | Release       | USER              |
-| 32 | `git tag -a v1.0.0 -m … && git push origin v1.0.0`                                                             | 🔴     | S      | Release       | #31               |
+| 31 | Operator approves `v1.0.0` tag (recommend: AFTER #10–15 green) (g3) **→ routed to TODO_LIST, the "Lock the public API at v1.0" row**                                            | 🔴     | S      | Release       | USER              |
+| 32 | `git tag -a v1.0.0 -m … && git push origin v1.0.0` **→ routed to TODO_LIST, the "Lock the public API at v1.0" row**                                                             | 🔴     | S      | Release       | #31               |
 | 33 | Verify v1.0.0 on proxy + pkg.go.dev; `go get …@v1.0.0` consumer test                                           | 🔴     | S      | Release       | #32               |
 | 34 | Post-v1.0: freeze-map decision note for typed `Details` (typed accessors later)                                | 🟡     | S      | Decision      | #32               |
 | 35 | Operator decides typed `Details` map-vs-structs (map recommended for v1.0)                                     | 🟡     | S      | Decision      | USER              |

@@ -74,13 +74,13 @@ Nothing irreparable shipped; the honest ledger of this session's self-inflicted 
 | 7  | Decide `HealthCheck(ctx)` alias: only if a real consumer surfaces; otherwise close the README naming note                                  | Decision  |
 | 8  | Harmonize AGENTS.md's "46 endpoint methods across 17 resources" with FEATURES' precise denominators (methods vs operations vs files)       | Small     |
 | 9  | Consider a one-line AGENTS.md note "samber/do deliberately absent; recheck 2026-10-31" ONLY if judged non-duplicative                      | Small     |
-| 10 | Split the TODO_LIST F-1 row: strike the docs-half as done, keep code-half open (scannability per annotation convention)                    | Small     |
+| ~~10~~ | ~~Split the TODO_LIST F-1 row: strike the docs-half as done, keep code-half open (scannability per annotation convention)~~ resolved 2026-10-31 (moot — the code-half was executed the same day instead of split out: `VerifyCredentials(ctx)` shipped per the TODO_LIST P3 "~~`Health` code-half~~ done 2026-10-31" row, both halves now closed) | Small     |
 | 11 | Liveness probe research: verify a cheapest-endpoint candidate against the LIVE API before any code (demand-gated)                          | Gated     |
 | 12 | Re-run this samber/do+health recheck on the next `samber/do` release that touches lifecycle/health surface (>v2.1.0)                       | Cadence   |
 | 13 | Sequence the ADR-002 service-client split (trigger reached) — planning decision for the v1.x line                                          | Planning  |
 | 14 | Add a README index to `docs/architecture-understanding/` (5-report series, zero index)                                                     | Small     |
 | 15 | Consider godoc precision: replace "~4 attempts × 30s" in `Health` godoc with the exact default budget numbers                              | Small     |
-| 16 | Add a compile-only `ExampleHealth` to `example_test.go` (existing nolint pattern) showing the ctx-deadline bound                           | Small     |
+| ~~16~~ | ~~Add a compile-only `ExampleHealth` to `example_test.go` (existing nolint pattern) showing the ctx-deadline bound~~ done (`ExampleClient_Health` ships in example_test.go with a `context.WithTimeout` 3s bound and the nolint pattern) | Small     |
 | 17 | Next release: refresh FEATURES/spec-conformance actual counts (doc-verify checks them anyway — zero extra gate work)                       | Routine   |
 | 18 | Circuit breaker: keep demand-gated stance (ROADMAP.md:305); no action absent a consumer signal                                             | Gated     |
 | 19 | Process rule (this repo's AGENTS or my habits): "prose counts in non-swept docs are UNGATED — derive, don't recall" — encode where durable | Process   |

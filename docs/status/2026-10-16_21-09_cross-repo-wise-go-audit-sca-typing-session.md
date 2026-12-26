@@ -106,26 +106,26 @@ typed OTT (awaits release) · wise-go v0.14.0 release chain (pre-release, tag, a
 ## f) Up to 50 things to get done next (sorted by impact × ease; ⏳=owner-gated)
 
 1. ⏳ G1: approve the pending Wise SCA (dashboard flow / `bank-sync sca approve`) — unblocks ALL prod transaction flow
-2. ⏳ G2: rule on the golangci sweep — recommended: curated-config-wins (aa89699c precedent)
-3. E1: restore curated `.golangci.yml` in bank-sync (drop gohumanize; judge lll/gocognit/gci sites individually) [F3–F8]
+2. ⏳ G2: rule on the golangci sweep — recommended: curated-config-wins (aa89699c precedent) <!-- fresh:skip: sibling-scoped — bank-sync lint-gate owner ruling (bank-sync plan scope; spot-check 2026-12-26: gohumanize absent from bank-sync .golangci.yml, curated config restored) -->
+3. E1: restore curated `.golangci.yml` in bank-sync (drop gohumanize; judge lll/gocognit/gci sites individually) [F3–F8] <!-- fresh:skip: sibling-scoped — bank-sync repo work; spot-check 2026-12-26: gohumanize gone from bank-sync .golangci.yml -->
 4. E2: add the golangci parse-only coherence flake check, negative-tested [F9–F11]
-5. ⏳ G3/Q26: pick the correlation-ID source — recommended: sync-cycle ID
-6. E3: plumb `WithRequestCorrelationID(ctx, cycleID)` at sync-cycle entry + httptest header assertions [F13–F17]
-7. E4: `wise_http_retries_total` + `wise_retry_after_honored_total` counters from RequestLog [F18–F21]
-8. E6: `buildflow -s nix-hash-fix --fix` (3 stale vendorHash FODs) + `nix build .#default` green [F22–F23]
+5. ⏳ G3/Q26: pick the correlation-ID source — recommended: sync-cycle ID <!-- fresh:skip: sibling-scoped — bank-sync plan decision Q26 (bank-sync TODO/plan scope) -->
+6. E3: plumb `WithRequestCorrelationID(ctx, cycleID)` at sync-cycle entry + httptest header assertions [F13–F17] <!-- fresh:skip: sibling-scoped — bank-sync repo work (bank-sync plan E3) -->
+7. E4: `wise_http_retries_total` + `wise_retry_after_honored_total` counters from RequestLog [F18–F21] <!-- fresh:skip: sibling-scoped — bank-sync repo work (bank-sync plan E4; not present in bank-sync code as of 2026-12-26 spot-check) -->
+8. E6: `buildflow -s nix-hash-fix --fix` (3 stale vendorHash FODs) + `nix build .#default` green [F22–F23] <!-- fresh:skip: sibling-scoped — bank-sync repo work (bank-sync plan E6; the wise-go-side pin dance is the TODO_LIST "Push bank-sync's v0.16.0 pin bump" row) -->
 9. E5: redeploy prod, verify `wise-go v0.13.0` in FX footer, first green cycle, canary [F35–F38]
-10. ⏳ G4: SystemNix push+switch; observe exactly one SCA-pending Discord push (no storm) [F39–F40]
-11. E7: route bank-sync Health through callSDK + pre-cancelled-ctx test [F24–F25]
-12. E10: docs closeout — annotate TODO_LIST:60/87/381, flip AGENTS/01 KNOWN-BROKEN to resolved [F31–F34]
+10. ⏳ G4: SystemNix push+switch; observe exactly one SCA-pending Discord push (no storm) [F39–F40] <!-- fresh:skip: sibling-scoped — SystemNix (user system config repo) owner gate, outside both repos' living docs -->
+11. E7: route bank-sync Health through callSDK + pre-cancelled-ctx test [F24–F25] <!-- fresh:skip: sibling-scoped — bank-sync repo work (bank-sync plan E7) -->
+12. E10: docs closeout — annotate TODO_LIST:60/87/381, flip AGENTS/01 KNOWN-BROKEN to resolved [F31–F34] <!-- fresh:skip: sibling-scoped — bank-sync docs closeout (bank-sync TODO_LIST + AGENTS/01) -->
 13. wise-go: scratch-verify bank-sync compiles against master (replace/GOWORK) — closes e)1 **→ routed — folded into the TODO_LIST v0.14.0 item (scratch-verify before tag)**
 14. wise-go: v0.14.0 release chain (`nix run .#pre-release`, tag, apidiff vs v0.13.0 re-check, proxy verification) **→ routed — TODO_LIST v0.14.0 release-chain item**
 15. bank-sync: migrate the five OTT call sites to `wisesdk.OneTimeToken` when bumping to v0.14.0 **→ routed — bank-sync repo (consumer migration rides the v0.14.0 bump)**
 16. wise-go: OTT surface quarterly-rollover probe still PARKED on 2026Q3 (probe-blind; procedure in TODO_LIST) — recheck live **→ routed — TODO_LIST P1 OTT-probe item**
 17. ~~wise-go: add the Ginkgo-Equal-newtype lesson to AGENTS.md (e)7)~~ done — Ginkgo-Equal-newtype lesson added to AGENTS.md (2026-10-16 docs-health pass)
-18. bank-sync E8: decide + implement SDK-version about/system surface [F26–F28]
-19. bank-sync E9: historical-FX design note (consumer-gated; `rates.go:23` seam) [F29–F30]
+18. bank-sync E8: decide + implement SDK-version about/system surface [F26–F28] <!-- fresh:skip: sibling-scoped — bank-sync repo work (bank-sync plan E8) -->
+19. bank-sync E9: historical-FX design note (consumer-gated; `rates.go:23` seam) [F29–F30] <!-- fresh:skip: sibling-scoped — bank-sync consumer-side design note; the wise-go historical-FX expansion surface stays ROADMAP demand-gated -->
 20. bank-sync: audit daemon commit eb12168a contents for parallel-session mixing (e)3)
-21. bank-sync: browser-e2e date-filter stall (noticed in 08:27 report; NOT this session's scope — separate track)
+21. bank-sync: browser-e2e date-filter stall (noticed in 08:27 report; NOT this session's scope — separate track) <!-- fresh:skip: sibling-scoped — bank-sync e2e defect, explicitly another track -->
 22. wise-go: SCA-session endpoint + type when a consumer exists (ROADMAP trigger)
 23. wise-go: `wise-go/sca-jose` module when a JOSE factor is built (ROADMAP trigger D4)
 24. ⏳ ratify: the lll re-removal in wise-go (b/e)2 — already shipped, needs owner sign-off)

@@ -138,16 +138,16 @@ Endpoint expansion (from the FEATURES matrix — tiers per the implementation pl
 
 | #  | Task                                                                                                        |
 | -- | ----------------------------------------------------------------------------------------------------------- |
-| 17 | DELETE /v4/profiles/{id}/balances/{id} (close balance) **→ demand-gated per the FEATURES coverage matrix**  |
-| 18 | POST /v4/profiles/{id}/balance-movements (convert/move) **→ demand-gated per the FEATURES coverage matrix** |
-| 19 | Remaining balance operations (per coverage matrix) **→ demand-gated per the FEATURES coverage matrix**      |
-| 20 | Bank account details ordering operation **→ demand-gated per the FEATURES coverage matrix**                 |
+| ~~17~~ | ~~DELETE /v4/profiles/{id}/balances/{id} (close balance)~~ **Won't implement — demand-gated per the FEATURES coverage matrix; no consumer demand, not shipped through v0.19.0.**  |
+| ~~18~~ | ~~POST /v4/profiles/{id}/balance-movements (convert/move)~~ **Won't implement — demand-gated per the FEATURES coverage matrix; no consumer demand, not shipped through v0.19.0.** |
+| ~~19~~ | ~~Remaining balance operations (per coverage matrix)~~ **Won't implement — demand-gated per the FEATURES coverage matrix; no consumer demand.**      |
+| ~~20~~ | ~~Bank account details ordering operation~~ **Won't implement — demand-gated per the FEATURES coverage matrix; no consumer demand.**                 |
 | 21 | Profile write operations **→ demand-gated per the FEATURES coverage matrix**                                |
-| 22 | Quotes PATCH update **→ demand-gated per the FEATURES coverage matrix**                                     |
-| 23 | Recipients deactivate / compatibility / confirmations **→ demand-gated per the FEATURES coverage matrix**   |
-| 24 | 3 remaining standard-transfers operations **→ demand-gated per the FEATURES coverage matrix**               |
+| ~~22~~ | ~~Quotes PATCH update~~ **Won't implement — demand-gated per the FEATURES coverage matrix; no consumer demand, not shipped through v0.19.0.**                                     |
+| ~~23~~ | ~~Recipients deactivate / compatibility / confirmations~~ **Won't implement — demand-gated per the FEATURES coverage matrix; no consumer demand.**   |
+| ~~24~~ | ~~3 remaining standard-transfers operations~~ **Won't implement — demand-gated per the FEATURES coverage matrix; no consumer demand.**               |
 | 25 | Multi-currency account configuration operation **→ demand-gated per the FEATURES coverage matrix**          |
-| 26 | Comparison operation (tier-2 leftover) **→ demand-gated per the FEATURES coverage matrix**                  |
+| ~~26~~ | ~~Comparison operation (tier-2 leftover)~~ **Won't implement — demand-gated per the FEATURES coverage matrix; no consumer demand.**                  |
 
 Quality / infrastructure:
 
@@ -174,7 +174,7 @@ Quality / infrastructure:
 | ~~45~~ | ~~Demand-gated: Postman collection, currency-conversion helpers, mock server (re-evaluate only on real consumer ask)~~ **Won't implement — documented non-goal, demand-gated.**    |
 | ~~46~~ | ~~Keep response caching a documented non-goal (stateless client by design)~~ **Won't implement — documented non-goal: stateless client by design.**                                |
 | ~~47~~ | ~~AGENTS.md: add a short release-ritual note (CI-disabled exception, apidiff-before-tag)~~ done — AGENTS Build and Dev documents the pre-release chain and CI state                |
-| 48     | Check next Dependabot actions-group sweep lands green (last: `55acf61`) **→ ongoing Dependabot watch**                                                                             |
+| ~~48~~ | ~~Check next Dependabot actions-group sweep lands green (last: `55acf61`)~~ moot 2026-12-26 — standing weekly grouped Dependabot cadence (config 2026-09-10, actions bump `55acf61` 2026-09-19); sweep-green checks are routine CI ops under the CI-enable row, not a report task                                                                             |
 | 49     | After CI enable: re-run apidiff in CI so surface deltas gate merges, not releases **→ post-CI-enable follow-up**                                                                   |
 | 50     | Consider tagging strategy note: v0.x releases ship without `--prerelease` (repo convention) — document it in the release template **→ note rides the docs/releases conventions**   |
 

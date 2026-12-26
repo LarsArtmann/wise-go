@@ -326,8 +326,8 @@ suite green (`go test .` → ok, 3.8s); `golangci-lint run` → 0 issues.
 31. ~~When CI lands: add md-go-snippets-equivalent (md-go-validator) as a CI~~ done — the CI nix job runs nix flake check, which includes checks.md-go-snippets
     ~~step so the gate also runs off-machine.~~
 32. v1.0.0 tag (P2, user-gated). **→ user-gated v1.0.0 decision**
-33. Typed recipient Details decision (P2, user-gated). **→ open decision, user-gated**
-34. CACHIX_AUTH_TOKEN / ERRAUDIT_TOKEN secrets (P2, user-gated). **→ consolidated user ask pending**
+33. ~~Typed recipient Details decision (P2, user-gated).~~ done 2026-10-31 — resolved via the typed-details spike memo (keep the map; `docs/planning/2026-10-31_12-28_typed-details-spike.md`; TODO_LIST row struck resolved)
+34. CACHIX_AUTH_TOKEN / ERRAUDIT_TOKEN secrets (P2, user-gated). **→ routed to TODO_LIST, the "Set the `CACHIX_AUTH_TOKEN` secret" row; ERRAUDIT half → routed to TODO_LIST, the "Set the `ERRAUDIT_TOKEN` secret" row**
 35. ~~GOEXPERIMENT ergonomics via direnv/home-manager (P2, user-machine) —~~ done — the tracked .envrc sets GOEXPERIMENT on cd (use flake + use_go_env)
     ~~would ALSO kill the LSP env-divergence class.~~
 36. Add the CAMT content-type assertion to the spec-conformance statement **→ minor docs idea, still open**
@@ -346,14 +346,14 @@ suite green (`go test .` → ok, 3.8s); `golangci-lint run` → 0 issues.
     ~~into a shared snippet if a third consumer appears (YAGNI today).~~
 42. ~~Add `docs/bench/README.md` one-pager (what the files are, how to~~ done — docs/bench/README.md exists
     ~~regenerate) if the dir grows past one baseline.~~
-43. Evaluate `-count=10` baselines on the next regeneration (6 runs gave a **→ open idea for the next regeneration**
-    noisy ParseWebhookEvent spread: 1262–1750 ns/op).
+43. ~~Evaluate `-count=10` baselines on the next regeneration (6 runs gave a~~ decided — regeneration methodology stayed at `-count 6` (docs/bench/README.md pins it); two further baselines (v0.14.0 2026-10-16, v0.15.0 2026-10-17) were cut without the `-count=10` escalation
+    ~~noisy ParseWebhookEvent spread: 1262–1750 ns/op).~~
 44. Look into the ParseWebhookEvent bench variance (JSON decode of a **→ open idea**
     multi-line payload; -benchtime tuning may stabilize).
 45. ~~Add fuzz target for `parseWiseTimestamp`'s sibling `parseWiseDate`~~ done — FuzzParseWiseDate exists at helpers_test.go:471
     ~~(statement dates) if not covered by the existing timestamp fuzz.~~
-46. Extend `FuzzNewCurrency` with the Money-currency pairing path **→ open idea**
-    (`toMoney`) if corrupt-currency fixtures aren't already table-covered.
+46. ~~Extend `FuzzNewCurrency` with the Money-currency pairing path~~ **→ routed to ROADMAP, the "Property tests for `Money` cents conversion" row** (`FuzzNewCurrency` exists at helpers_test.go:583; the toMoney pairing path remains uncovered)
+    ~~(`toMoney`) if corrupt-currency fixtures aren't already table-covered.~~
 47. Check whether `readBody`'s size-limit branch (if any) is covered; the **→ open idea**
     unreadable-body test covers the error branch only.
 48. ~~Document the md-go-validator scope decision (living docs + docs/ tree;~~ done — AGENTS Build and Dev documents the tool and its scope

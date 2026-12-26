@@ -107,7 +107,7 @@
 26. ~~File embedded-erraudit false positives (29 at HEAD).~~ done — filed as #34, closed
 27. ~~File `nix run .#reinstall` profile-lock bug.~~ done — filed as #35, open
 28. ~~File `file-size-check` 0-scan bug for root-package layouts.~~ done — filed as #36, open
-29. Align `go-version-auto-configure` vs `go-mod-normalize` vs `go-structure-linter:repair`. **→ upstream alignment, open**
+29. Align `go-version-auto-configure` vs `go-mod-normalize` vs `go-structure-linter:repair`. <!-- fresh:skip: sibling-scoped — alignment across three separate upstream tool repos (go-version-auto-configure, go-mod-normalize, go-structure-linter); repo-side mitigation lives in the AGENTS go-directive flipflop gotcha -->
 
 **Release / CI (mostly user-gated)**
 30. Set `ERRAUDIT_TOKEN` → make the erraudit gate blocking. **→ consolidated user ask pending**
@@ -118,13 +118,13 @@
 35. Decide `v1.0.0` timing (audit green; gated on approval). **→ user-gated v1.0.0 decision**
 
 **Endpoint expansion (demand-gated, from the FEATURES matrix)**
-36. `DELETE /v4/profiles/{id}/balances/{id}` (close balance). **→ demand-gated per the FEATURES matrix**
-37. `POST /v4/profiles/{id}/balance-movements`. **→ demand-gated per the FEATURES matrix**
-38. Bank-details ordering ops. **→ demand-gated per the FEATURES matrix**
+36. ~~`DELETE /v4/profiles/{id}/balances/{id}` (close balance).~~ **Won't implement — demand-gated per the FEATURES matrix; no consumer demand, not shipped through v0.19.0.**
+37. ~~`POST /v4/profiles/{id}/balance-movements`.~~ **Won't implement — demand-gated per the FEATURES matrix; no consumer demand.**
+38. ~~Bank-details ordering ops.~~ **Won't implement — demand-gated per the FEATURES matrix; no consumer demand.**
 39. Profile write ops (personal/business create/update). **→ demand-gated per the FEATURES matrix**
-40. Quotes `PATCH`. **→ demand-gated per the FEATURES matrix**
-41. Recipients deactivate / compatibility / confirmations. **→ demand-gated per the FEATURES matrix**
-42. Remaining standard-transfer read ops. **→ demand-gated per the FEATURES matrix**
+40. ~~Quotes `PATCH`.~~ **Won't implement — demand-gated per the FEATURES matrix; no consumer demand, not shipped through v0.19.0.**
+41. ~~Recipients deactivate / compatibility / confirmations.~~ **Won't implement — demand-gated per the FEATURES matrix; no consumer demand.**
+42. ~~Remaining standard-transfer read ops.~~ **Won't implement — demand-gated per the FEATURES matrix; no consumer demand.**
 43. MCA configuration op. **→ demand-gated per the FEATURES matrix**
 44. Comparison op. **→ demand-gated per the FEATURES matrix**
 45. Decide app-level webhook subscriptions (client-credentials mode). **→ demand-gated per the FEATURES matrix**

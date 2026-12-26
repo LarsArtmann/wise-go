@@ -96,12 +96,12 @@ Three new upstream BuildFlow bugs are evidenced and queued: (a) embedded erraudi
 
 1. ~~Harvest both status reports' (b)/(c)/(f) into TODO_LIST.md once the concurrent release-notes edit lands (docs-health HARVEST).~~ done — harvested by later sweeps
 2. ~~File upstream: embedded erraudit false positives at HEAD (evidence: client.go:135–155/189/394 finding set, identical at 3bb229e + 202b114; canonical standalone gate clean on identical tree) — pending g2.~~ done — filed as #34, closed 2026-10-07
-3. ~~File upstream: `nix run .#reinstall` leaves the nix profile locked at the old rev (profile entry `rev=3bb229e` untouched after REINSTALL-OK; manual `nix profile remove/add` of the store path required).~~ done — filed as #35 (still open upstream)
-4. ~~File upstream: file-size-check scans 0 files in root-package Go repos (0 findings at 350 AND 700; `filesScanned: 0` in summary; affects every repo with root .go files).~~ done — filed as #36 (still open upstream)
+3. ~~File upstream: `nix run .#reinstall` leaves the nix profile locked at the old rev (profile entry `rev=3bb229e` untouched after REINSTALL-OK; manual `nix profile remove/add` of the store path required).~~ done 2026-10-07 — filed upstream as BuildFlow #35 (open there; ROADMAP raw ideas pin it)
+4. ~~File upstream: file-size-check scans 0 files in root-package Go repos (0 findings at 350 AND 700; `filesScanned: 0` in summary; affects every repo with root .go files).~~ done 2026-10-07 — filed upstream as BuildFlow #36 (open there; ROADMAP raw ideas pin it)
 5. File upstream (minor): `-s <skipped-tool> --format finding` emits `findings: null` with no skipped marker — jq `null | length` masquerades as 0 findings; emit `.summary.total=0` + `skipped: true` instead. **→ rides the display-defect filing lane**
 6. Re-run `buildflow doctor`: binary-freshness check should now be OK on 202b114; enumerate the 9 unavailable tools by name while there. **→ doctor enumeration, open**
 7. ~~Verify gopls diagnostics are clean post-restart (the six stale 1.27 `UnsupportedFeature` errors should be gone).~~ done — root-caused same day: env divergence; .crushrc fix
-8. Isolate lychee's verdict on `bugcrowd.com/wise` (`buildflow -s lychee --format finding`). **→ superseded: doc-verify lychee covers the link every run**
+8. ~~Isolate lychee's verdict on `bugcrowd.com/wise` (`buildflow -s lychee --format finding`).~~ superseded 2026-10-07 — doc-verify lychee covers the link every run
 9. One-shot sweep: `-s <tool> --format finding` per remaining warning-class tool (vulnix, go-auto-upgrade, lychee) → itemized log so "exit 0 with warnings" has a finite known list. **→ itemization idea, open**
 10. Watch one more full run for result-cache behavior (two consecutive runs tonight showed 0% hit rate — if it persists at unchanged trees, that's another upstream signal). **→ cache-watch idea, open**
 
@@ -136,11 +136,11 @@ Three new upstream BuildFlow bugs are evidenced and queued: (a) embedded erraudi
 
 **P5 — environment / advisories**
 32. Install `interrogate` (or consciously exclude); identify the other 8 unavailable tools (see P0-6). **→ tooling gap, open**
-33. Add dprint to devShells.default (warning: running via `nix run nixpkgs#dprint` without project deps). **→ devShell idea, open**
-34. lychee private-links fleet decision (GITHUB_TOKEN vs exclude regex). **→ fleet decision, open**
+33. ~~Add dprint to devShells.default (warning: running via `nix run nixpkgs#dprint` without project deps).~~ done 2026-10-31 — dprint is in the devShell (`flake.nix` pipeline-tools block) and the hermetic `checks.dprint-format` gates formatting
+34. lychee private-links fleet decision (GITHUB_TOKEN vs exclude regex). <!-- fresh:skip: sibling-scoped — fleet-wide BuildFlow/lychee policy decision, owned by the BuildFlow fleet config, not this repo -->
 35. CI re-enable on GitHub: push + enable + first green run (preconditions met tonight). **→ CI enable pending user step**
 36. After CI enablement: coverage-badge job unfreezes; erraudit CI job re-checked against the canonical invocation. **→ post-enable follow-up**
-37. Set GITHUB_TOKEN for CI lychee once policy lands. **→ post-policy follow-up**
+37. ~~Set GITHUB_TOKEN for CI lychee once policy lands.~~ moot 2026-12-26 — CI has no lychee step (link checks run in the local doc-verify gate via `lychee --offline`, flake.nix); nothing to authenticate today
 
 **P6 — docs / memory**
 38. Cross-project lesson (crush-config `references/lessons.md`, by commit): "bundled-analyzer vs canonical-gate divergence + jq null-length trap + reinstall-doesn't-switch-profile" — generalizes beyond this repo. **→ cross-repo lesson lane**
