@@ -171,14 +171,14 @@ Nothing destructive; four honest near-misses:
    `WithRetry` max delay (hook- or timing-based).
 2. doRequest-level test: non-retryable typed error returns WITHOUT
    `ErrExhausted` in the chain (replaces deleted guard arms).
-3. Verify/add a 5xx-exhaustion BDD spec surfacing `*ServerError` (coordinate
-   with the parallel session's wise_test.go work).
-4. Run `nix run .#apidiff` — confirm zero public-API delta vs v0.11.0.
+3. ~~Verify/add a 5xx-exhaustion BDD spec surfacing `*ServerError` (coordinate
+   with the parallel session's wise_test.go work).~~ done — the spec exists: `wise_test.go` "should surface the typed ServerError through retry exhaustion" (plus the Health typed-error contract tests pinning retry-exhausted 5xx → `*ServerError`).
+4. ~~Run `nix run .#apidiff` — confirm zero public-API delta vs v0.11.0.~~ superseded — the swap shipped inside v0.12.0 together with the intentional breaking `StatementType` change, so a "zero delta" check was moot by design; apidiff is now part of the standing pre-release gate chain (`nix run .#apidiff`, flake `apps.pre-release`).
 5. Probe ctx-cancellation semantics DURING attempts (delay semantics are
    documented; attempt semantics are not) — pin in AGENTS if noteworthy.
 6. Decide release shape: executor swap rides `[Unreleased]` with the breaking
    StatementType change, or a separate executor-only release (question g-1).
-7. Mirror the 90% coverage floor into flake `checks.test` (existing P3).
+7. ~~Mirror the 90% coverage floor into flake `checks.test` (existing P3).~~ done 2026-10-16 — floor single-sourced from ci.yml into the sandboxed `checks.test` with the `checks.coverage-floor-parity` guard (flake.nix).
 8. `FuzzParseRetryAfter` — HTTP-date edges, following the
    `FuzzParseWiseTimestamp` corpus pattern.
 9. Confirm the spec-conformance gate covers a 429→429→success exchange
@@ -187,36 +187,36 @@ Nothing destructive; four honest near-misses:
     retry logging (go-retry has the hook; demand-gated).
 11. go-error-family v0.10.1 exists — ecosystem bump evaluation
     (go-ecosystem-upgrade flow, all consumers).
-12. Annotate `docs/status/2026-09-16_16-35_*.md`: its ADR 003 item is now
-    executed (docs-health ANNOTATE).
-13. HARVEST this report's (f) list into TODO_LIST/ROADMAP with routing rigor.
+12. ~~Annotate `docs/status/2026-09-16_16-35_*.md`: its ADR 003 item is now
+    executed (docs-health ANNOTATE).~~ done 2026-12-26 — the 16:35 matrix report's ADR 003 row is struck with the executed verdict (this drain pass).
+13. ~~HARVEST this report's (f) list into TODO_LIST/ROADMAP with routing rigor.~~ done — the successor docs-health passes harvested it (most items below are already marked "existing ROADMAP/TODO item" and live there; the 2026-10-07/10-17 sweeps closed the rest).
 14. Re-enable CI on GitHub (P2, user-gated) — then verify the frozen coverage
     badge job wakes up.
 15. Publish Release objects v0.10.0/v0.11.0 (P1, user-gated).
 16. Pin `gofumpt`/`govulncheck`/`gorelease` versions (P1).
 17. `v1.0.0` tag decision (P2, user-gated).
-18. Typed recipient `Details` decision (P2).
-19. Sandbox creds + first credentialed run (P2).
+18. ~~Typed recipient `Details` decision (P2).~~ resolved 2026-10-31 — owner decision: keep the map (spike memo `docs/planning/2026-10-31_12-28_typed-details-spike.md`; TODO_LIST row struck).
+19. ~~Sandbox creds + first credentialed run (P2).~~ done 2026-10-17 — first credentialed live run green; key-gated lane permanent (CHANGELOG [0.16.0]; AGENTS sandbox lane facts).
 20. `CACHIX_AUTH_TOKEN` (P2).
-21. GOEXPERIMENT direnv/home-manager pin (P2, user machine).
+21. ~~GOEXPERIMENT direnv/home-manager pin (P2, user machine).~~ done 2026-10-07 — resolved repo-side via the tracked `.envrc` (direnv `use flake` + `use_go_env`; AGENTS "GOEXPERIMENT=jsonv2 required" gotcha).
 22. erraudit pass + curated config + CI/buildflow gate (P3).
 23. `.github/SECURITY.md` (P3).
 24. doc-verify hardening: fail loudly on EMPTY count claims (P3).
 25. CONTRIBUTING currency: apidiff/doc-verify/90% gate + Ginkgo `-count` notes (P3).
-26. Quality micro-batch items from TODO P3.
+26. ~~Quality micro-batch items from TODO P3.~~ done — landed via the conformance-era work (statement content-variants in the conformance floors, webhook godoc examples, `wise.Version` in v0.12.0; sibling 15:30 report f.14 verdict).
 27. Dedupe AGENTS.md's duplicated "Retry-After + X-Rate-Limited-By" gotcha
     bullets (pre-existing duplication, spotted this session).
 28. FEATURES.md full file:line-ref drift sweep (beyond my 7 rows).
 29. README: expand the one-line retry feature into a short "Retries & rate
     limits" section (cap semantics, jitter, what is not retried).
-30. Use `nix run nixpkgs#nix-update -- wise-go-test` for vendorHash updates
-    (per vendorHash.nix's own header) instead of manual paste.
+30. ~~Use `nix run nixpkgs#nix-update -- wise-go-test` for vendorHash updates
+    (per vendorHash.nix's own header) instead of manual paste.~~ superseded — the vendorHash.nix header no longer recommends nix-update: the repair policy is `buildflow -s nix-hash-fix --fix` (header verified 2026-12-26; AGENTS vendorHash gotchas).
 31. Check whether dependabot config picks up go-retry for future bumps.
-32. Cross-check the go-retry rev pin via `git ls-remote` (proxy Hash by
-    construction; belt-and-suspenders).
+32. ~~Cross-check the go-retry rev pin via `git ls-remote` (proxy Hash by
+    construction; belt-and-suspenders).~~ done — automated: the pin-sync gate verifies in-house flake pins against go.mod and the remote tags (`nix run .#pin-sync`; pin-sync job in ci.yml; AGENTS pin-sync discipline).
 33. go-retry upstream: add a Retry-After-aware recipe/example (wise-go's
-    DelayFunc pattern) to its README.
-34. go-retry upstream: record the capped-honoring design as a decision there.
+    DelayFunc pattern) to its README. <!-- fresh:skip: sibling-scoped — lives in the go-retry repository, not wise-go -->
+34. go-retry upstream: record the capped-honoring design as a decision there. <!-- fresh:skip: sibling-scoped — lives in the go-retry repository, not wise-go -->
 35. Consider a dedicated `WithRetryDelayCap` option if consumers ever need
     "bound backoff growth but honor server hints fully" (design discussion).
 36. Bench retry-executor overhead before/after the swap (failsafe claimed low
@@ -229,7 +229,7 @@ Nothing destructive; four honest near-misses:
 42. `WithMetrics` hook (existing ROADMAP).
 43. Webhook end-to-end README quickstart (existing ROADMAP).
 44. `ParseWebhookEvent` RFC3339 fast path (existing ROADMAP).
-45. Housekeeping: prune `/tmp/goretry-review/` + `/tmp/cover.out`.
+45. ~~Housekeeping: prune `/tmp/goretry-review/` + `/tmp/cover.out`.~~ moot — both paths are absent (verified 2026-12-26; /tmp is ephemeral).
 46. Verify daemon sweep of the still-uncommitted CHANGELOG/TODO/report edits
     actually matches intent (its messages never do).
 47. After the parallel session lands rates.go/internal/raw/wise_test.go:
@@ -237,8 +237,8 @@ Nothing destructive; four honest near-misses:
 48. Consider documenting `ErrCanceled`/`ErrDeadlineExceeded` wrapping in the
     error-context convention if it earns an `ErrorContext` note.
 49. ADR 001/002 re-affirmation at the v1.0 audit (existing lineage).
-50. go.mod directive guard: teach doc-verify/buildflow to reject directive-only
-    bumps (see e-5).
+50. ~~go.mod directive guard: teach doc-verify/buildflow to reject directive-only
+    bumps (see e-5).~~ resolved — structurally: gvac's `respect_patch_floor` (unskipped 2026-10-07, `.buildflow.yml`) makes the go-directive floor policy instead of drift — "the go-version flipflop is structurally over"; the standing posture is recorded in TODO_LIST's resolved go-directive policy row.
 
 ## g) QUESTIONS I CANNOT FIGURE OUT MYSELF
 

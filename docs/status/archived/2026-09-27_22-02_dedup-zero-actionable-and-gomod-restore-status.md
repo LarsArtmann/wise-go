@@ -94,7 +94,7 @@ Legend: Impact Critical/High/Medium/Low · Effort S (<30min) / M (30min-2h) / L 
 | 1 | Commit the go.mod restore with a message that explains the 11-day outage (not a daemon chore)                                                   | Critical | S      | Bug           |
 | 2 | Add toolchain-drift guard: check go.mod `go` directive ≤ nix toolchain version (CI step or pre-commit) — mechanically impossible to repeat (d1) | Critical | S      | Quality       |
 | 3 | Re-enable GitHub CI workflow (push, flip `disabled_manually`, first green run)                                                                  | High     | M      | Feature       |
-| 4 | Root-cause which toolchain wrote `go 1.27.1` (non-nix go in PATH? which `go get`?)                                                              | Medium   | S      | Investigation |
+| ~~4~~ | ~~Root-cause which toolchain wrote `go 1.27.1` (non-nix go in PATH? which `go get`?)~~ done 2026-09-27 — root-caused same night (update note above): buildflow's `go-structure-linter:repair` + `go-version-auto-configure` wrote the bump; fixed via `.buildflow.yml` skip_steps; structurally over since respect_patch_floor (2026-10-07)                                                              | Medium   | S      | Investigation |
 | 5 | Add scheduled GH Action running `nix flake check` weekly so broken master can't hide behind disabled CI (depends on #3)                         | Medium   | M      | Quality       |
 
 ### Webhook split brain (shame-driven, do early)
@@ -103,7 +103,7 @@ Legend: Impact Critical/High/Medium/Low · Effort S (<30min) / M (30min-2h) / L 
 | -- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | ------ | -------- |
 | 6  | Type the webhook helpers: `decodeWebhookPayload`/`parseWebhookOccurredAt` + 3 decoders take `WebhookEventType` constants instead of literals                                                        | High   | S      | Quality  |
 | 7  | Add a consistency test: every decoder's event label must equal a `WebhookEventType` constant value (guards #6 forever)                                                                              | Medium | S      | Testing  |
-| 8  | Rename `parseWebhookOccurredAt` param `value` → `rawOccurredAt`                                                                                                                                     | Medium | S      | Quality  |
+| ~~8~~  | ~~Rename `parseWebhookOccurredAt` param `value` → `rawOccurredAt`~~ done — the parameter is `rawOccurredAt` today (webhooks.go; verified 2026-12-26); the helpers also take typed `WebhookEventType` now (b2 closed)                                                                                                                                     | Medium | S      | Quality  |
 | 9  | Decide + document BalanceCredit toMoney error classification (corruption vs plain wrap)                                                                                                             | Medium | S      | Quality  |
 | 10 | Add error-message pins for payout-failure + balances#credit decoders (only state-change is pinned today, wise_test.go:4085/4105)                                                                    | Medium | S      | Testing  |
 | 11 | Investigate the decoder-less constants (`transfers#active-cases`, `transfers#refund`, `transfers#case-state-change`, types.go:642-644): useful typed `trigger_on` values, or ghosts to wire/remove? | Medium | M      | Feature  |
@@ -116,8 +116,8 @@ Legend: Impact Critical/High/Medium/Low · Effort S (<30min) / M (30min-2h) / L 
 | 13 | Document canonical art-dupl invocation + 0-actionable baseline in AGENTS.md Build & Dev                                                     | Medium | S      | Documentation |
 | 14 | Run `nix run .#apidiff` to prove zero public-API drift from the refactor                                                                    | Medium | S      | Quality       |
 | 15 | Direct micro-tests for the 3 new helpers (`accountRequirementsQuery("")==""`, decode corruption path, occurred_at corruption path)          | Medium | S      | Testing       |
-| 16 | Calibrate one `art-dupl --no-actionability -t 2` run to confirm the 10 non-actionable groups are boilerplate                                | Low    | S      | Quality       |
-| 17 | Verify TransferRequirement mirror-pair suppression survives art-dupl version updates (declaration-level directives are the fragile kind)    | Low    | S      | Quality       |
+| ~~16~~ | ~~Calibrate one `art-dupl --no-actionability -t 2` run to confirm the 10 non-actionable groups are boilerplate~~ done — absorbed by the accepted-baseline regime: AGENTS art-dupl gotcha records 27 groups all accepted, 0 actionable / exit 0 (2026-10-24)                                | Low    | S      | Quality       |
+| ~~17~~ | ~~Verify TransferRequirement mirror-pair suppression survives art-dupl version updates (declaration-level directives are the fragile kind)~~ done — survival verified by the 2026-10-24 accepted-baseline run (AGENTS art-dupl gotcha: 27 groups all accepted, 0 actionable, exit 0 — the mirror pair's directives still suppress)    | Low    | S      | Quality       |
 | 18 | Consider reusing `decodeWebhookPayload` inside ParseWebhookEvent's envelope decode, or document why it stays inline (different label shape) | Low    | S      | Quality       |
 | 19 | Style check: helpers build error labels via concatenation while nearby WrapCorruption sites use `fmt.Sprintf` — pick one and note it        | Low    | S      | Quality       |
 
@@ -129,9 +129,9 @@ Legend: Impact Critical/High/Medium/Low · Effort S (<30min) / M (30min-2h) / L 
 | 21 | AGENTS.md Build & Dev: document that outside `nix develop`, tests need `GOEXPERIMENT=jsonv2 go test` (I hit this immediately) | Medium | S      | Documentation |
 | 22 | Skim README Design Decisions to confirm nothing describes classifyTransactionType's inline branch shape                       | Low    | S      | Documentation |
 | 23 | Godoc note on webhook decoders that their error strings are test-pinned                                                       | Low    | S      | Documentation |
-| 24 | Cross-link AGENTS.md art-dupl gotcha to this report                                                                           | Low    | S      | Documentation |
+| ~~24~~ | ~~Cross-link AGENTS.md art-dupl gotcha to this report~~ done — the AGENTS art-dupl gotcha carries this report's placement mechanics ("declaration-level clones take a doc-comment directive; body-interior clones need it INSIDE the cloned range") and cites its history (`docs/reviews/2026-10-16_agents-incident-narratives.md`)                                                                           | Low    | S      | Documentation |
 | 25 | Annotate/archive this report when its items ship (ANNOTATE discipline)                                                        | Low    | S      | Documentation |
-| 26 | Run `nix run .#doc-verify` to confirm count-claims unaffected (internal-only refactor)                                        | Low    | S      | Documentation |
+| ~~26~~ | ~~Run `nix run .#doc-verify` to confirm count-claims unaffected (internal-only refactor)~~ done — doc-verify runs green repeatedly since (release-gate chain member; count-claim guards intact through v0.19.0)                                        | Low    | S      | Documentation |
 
 ### Housekeeping / hygiene
 
@@ -142,7 +142,7 @@ Legend: Impact Critical/High/Medium/Low · Effort S (<30min) / M (30min-2h) / L 
 | 29 | End-of-session daemon-commit audit: `git log` vs intended changes (done mid-session, repeat at close)                                  | Low    | S      | Housekeeping  |
 | 30 | Sweep `docs/status/` + `docs/reviews/`: `git mv` fully-shipped reports into `archived/` per convention                                 | Low    | S      | Documentation |
 | 31 | Coverage badge: after CI re-enable (#3), verify the badge job wakes up (frozen since CI disabled)                                      | Low    | S      | Housekeeping  |
-| 32 | Explicit no-release decision: this refactor touches zero exported identifiers — record that no tag is needed (this line is the record) | Low    | S      | Decision      |
+| ~~32~~ | ~~Explicit no-release decision: this refactor touches zero exported identifiers — record that no tag is needed (this line is the record)~~ decided — recorded in-line: zero exported identifiers touched, no release for the refactor alone; the next release train folded it in (v0.12.0 era, CHANGELOG) | Low    | S      | Decision      |
 
 ### Bigger rocks (from documented repo state, NOT new research)
 
@@ -153,7 +153,7 @@ Legend: Impact Critical/High/Medium/Low · Effort S (<30min) / M (30min-2h) / L 
 | 35 | Refresh the 2026-08-08-era OpenAPI snapshot against the live preview reference for any NEW endpoint work (documented staleness risk)                     | Medium | M      | Research      |
 | 36 | PIN challenges (JOSE/JWE) explicitly out of SDK scope — decide if that's still the right call as SCA usage grows                                         | Low    | S      | Policy        |
 | 37 | Historical reports archive sweep beyond docs (any stale planning docs referencing the old art-dupl "one clone group" claim)                              | Low    | S      | Documentation |
-| 38 | Consider BDD migration of the classification table (helpers_test.go) to Ginkgo DescribeTable per bdd-testing convention — only if the suite standardizes | Low    | M      | Testing       |
+| ~~38~~ | ~~Consider BDD migration of the classification table (helpers_test.go) to Ginkgo DescribeTable per bdd-testing convention — only if the suite standardizes~~ not-do — the condition never fired: the classification table remains plain table tests in helpers_test.go (verified 2026-12-26); no DescribeTable standardization happened | Low    | M      | Testing       |
 | 39 | After #6 lands, re-run the full battery and update the AGENTS.md baseline note to "0 actionable, typed labels"                                           | Low    | S      | Quality       |
 
 ---
