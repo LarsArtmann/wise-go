@@ -233,7 +233,7 @@ first audit against the v0.14.0 release state (no earlier baseline claimed).
    probe + flip, first recorded sandbox-live run (routed: TODO P1/P2).
 5. ⏳ **v1.0.0 tag on approval** — audit lineage verified at 46 this session;
    one command on your word (routed: TODO P2).
-6. ⏳ **Typed recipient `Details` decision** (routed: TODO P2).
+6. ~~⏳ **Typed recipient `Details` decision** (routed: TODO P2).~~ done — resolved 2026-10-31 in the very TODO row it named: keep the map, freeze at v1.0, typed accessors demand-gated (spike memo `docs/planning/2026-10-31_12-28_typed-details-spike.md`).
 7. ⏳ **`Health` code-half decision** (routed: TODO P3 Decisions).
 8. ⏳ **Spec-drift `--fail-on-drift` posture** (routed: TODO P3 Decisions).
 9. ⏳ **Flake pinning strategy (rev vs tag)** (routed: TODO P3 Decisions).
@@ -259,7 +259,7 @@ first audit against the v0.14.0 release state (no earlier baseline claimed).
     new).
 20. ✅ ~~**api-docs-study §2 tier-table maximalist strike pass**~~ RESOLVED 2026-10-17 (`963d094`): banner-grade re-affirmed with a disposition footer — per-row strikes would duplicate FEATURES/TODO maintenance (§g1 was unanswered; conservative default taken).
 21. ✅ ~~**Implementation-plan tier-2/3 per-row verdicts**~~ RESOLVED with #20 (same disposition, `963d094`).
-22. ⏳ **TODO P1 retitle/ruling** — key-gated rows under P1 vs P2 (new; §g.2) — v0.15.0 train kept the ruling untouched; still awaiting.
+22. ~~⏳ **TODO P1 retitle/ruling** — key-gated rows under P1 vs P2 (new; §g.2) — v0.15.0 train kept the ruling untouched; still awaiting.~~ moot — the key-gated rows it concerned were resolved by the v0.16.0 sandbox ship, and TODO_LIST's standing structure (P2 "User-gated" vs executable P1/P3) is the split the ruling was asked to settle.
 23. ✅ ~~**DOMAIN_LANGUAGE: error-system terms**~~ DONE 2026-10-17 (`73003c5`: WiseErrorCode, WiseErrorDetail, code sentinel, status-driven typed errors). Original observation:
     `Details` envelope semantics are new domain vocabulary since the 00-07
     session verified 22/22 terms (new observation this session).

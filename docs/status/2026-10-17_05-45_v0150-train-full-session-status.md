@@ -104,13 +104,13 @@
 4. ⏳ **Ratify or revert the autonomous calls** — Discussions enable (server-side), D5 darwin drop (committed), M22 banner-grade resolution (docs). §g-3.
 5. ⏳ **Decisions D2–D6** — Health code-half, spec-drift posture, pinning strategy, cache default; memos with recommendations exist; one word each.
 6. ⏳ **Sandbox-key lane** — 5-assumption pass, OTT Q4 probe/flip, first recorded live run, credentialed tests.
-7. ⏳ **§g.2 carry-over — TODO P1/P2 composition ruling** (untouched three sessions).
+7. ~~⏳ **§g.2 carry-over — TODO P1/P2 composition ruling** (untouched three sessions).~~ moot — the key-gated rows the ruling concerned were resolved by the v0.16.0 sandbox ship (ROADMAP "Sandbox verification — SHIPPED (2026-10-17)"), and TODO_LIST now carries the user-gated-vs-executable split the ruling asked about (P2 "User-gated").
 8. **Scrub the five historical release bodies (v0.10–v0.14)** of the meta header if you want history clean — one `gh release edit` each; files optional (frozen-at-tag convention).
-9. **AGENTS second compression pass** — 47.4 → <30 KB; run the cross-doc contradiction sweep in the same pass.
+9. ~~**AGENTS second compression pass** — 47.4 → <30 KB; run the cross-doc contradiction sweep in the same pass.~~ resolved 2026-10-31 — prune part 3 (full-rewrite pass) landed 56,812 → 40,634 bytes with the <30 KB target retired as unreachable-without-loss (TODO_LIST struck prune row) and the placement/contradiction audit re-verified during the rewrite.
 10. **Wire `spec_drift_parity.py` into `checks.script-fixtures`** so extractor drift cannot land silently.
 11. **First CI-run follow-through** (after #1): badge verification, cachix/erraudit disposition once secrets exist, art-dupl blocking promotion per criteria.
 12. **Bank-sync pin bump to v0.15.0 + sentinel-idiom sweep** (their repo); host redeploy = ask #3.
-13. **Name the two new art-dupl groups** — replace the inferred attribution with per-group evidence.
+13. ~~**Name the two new art-dupl groups** — replace the inferred attribution with per-group evidence.~~ moot — the inferred "+2 catalog/matrix" attribution sentence no longer exists in living docs; AGENTS records dated directive-accepted counts (27 groups 2026-10-24, all accepted) and the TODO art-dupl item was narrowed 2026-12-01.
 14. **Full buildflow re-run** to re-satisfy the infra-touching rule after the D5 flake commit (flake check + `--all-systems` already green; expect nothing new).
 15. **Embed the breaking-migration table in future release bodies** (or decide the link-out is the standing format) — v0.15.0 links out.
 16. **Fuzz-smoke full-loop local dry-run** (all 9 targets through the job's script) before CI's first run.
@@ -123,12 +123,12 @@
 23. **Document `--extractor regex` as the parity reference** where the script is documented (one sentence), and set a review date for deleting the legacy path.
 24. **BDD pass over the error surface?** — a black-box `Describe("Error surface")` mirroring `TestErrorSurfaceMappingMatrix`; weigh against duplication first.
 25. **`pricingConfiguration` on Quote** — stays unparsed until a consumer needs it; revisit on demand.
-26. **pkg.go.dev render check for v0.15.0** after the lag window (should have propagated by now).
+26. ~~**pkg.go.dev render check for v0.15.0** after the lag window (should have propagated by now).~~ done 2026-12-26 (fetched pkg.go.dev/github.com/larsartmann/wise-go@v0.15.0: renders with "Published: Oct 17, 2026", full index).
 27. **Chase the `.markdownlintignore` provenance** — who committed it (parallel session or daemon), and is excluding docs/reviews|status|drafts a deliberate policy to record in AGENTS?
 28. **TMPDIR guidance in AGENTS** — one gotcha line: long nix/go jobs on this machine should set `TMPDIR=/var/tmp` when /tmp pressure is possible.
 29. **`scripts/bench_at_tag.sh`** — turn the worktree + six-capture + benchstat pattern into one command (the README documents it; the script would enforce it).
 30. **D6 flip-side bundle tracking** — when #67 lands: drop the cache bypass + re-enable file-size-check (#66) + branching-flow #15/#16 cleanups in one sweep.
-31. **Erraudit local-install watch** — re-test when the toolchain moves (M23 conditions); lifts the CI-only restriction.
+31. ~~**Erraudit local-install watch** — re-test when the toolchain moves (M23 conditions); lifts the CI-only restriction.~~ done 2026-11-27 — the watch fired: a standalone erraudit is installed locally and ran all session (docs/status/2026-11-27_09-41, which also corrected the stale AGENTS "no local install" claim); CI-side alignment is routed to the TODO_LIST "Set the `ERRAUDIT_TOKEN` secret" row.
 32. **Prune resolved asks** — asks #1/#8 are decision-ready, not open; refresh the asks file at the next pass.
 33. **FEATURES data-model sentence for the Quote fields** — endpoint rows unchanged (correct); one sentence keeps the inventory complete.
 34. **Browser-render check of the v0.15.0 release page** — body greps verified content; confirm tables/fences visually once.
@@ -146,7 +146,7 @@
 46. **CI fuzz loop `-shuffle` question** — evaluate after the first real run shows the job's runtime.
 47. **Anchor-check self-test extension** — cover the "declaration moved between files" drift class the M18/M19 incident exercised (users.go/helpers.go re-pins).
 48. **Consider a release template file** (`docs/releases/_TEMPLATE.md`) encoding the user's expectation: title, highlights, compatibility — no session-log prose; the gate then guards the latest instantiation.
-49. **HOUSEKEEPING: `/var/tmp/wise-go-session` cleanup** — my rerouted caches live there; remove after the next green full-gate run.
+49. ~~**HOUSEKEEPING: `/var/tmp/wise-go-session` cleanup** — my rerouted caches live there; remove after the next green full-gate run.~~ moot — the directory no longer exists (verified 2026-12-26).
 50. **Keep the scratch-compile reflex.** It caught a fabricated migration claim pre-ship and a real boundary bug in fuzz seeds this session. Every release-train guard built this week (parity test, quiet-machine recapture, meta-header gate) exists because a known check ran at the right moment — preserve that over any new process.
 
 ## g) Three questions I cannot figure out myself

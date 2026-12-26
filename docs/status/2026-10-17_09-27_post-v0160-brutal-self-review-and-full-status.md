@@ -100,10 +100,10 @@ Nothing unrecoverable shipped. The honest fuck-up ledger, ranked:
 
 **Release/publish tail (quick):**
 
-1. Verify pkg.go.dev rendered v0.16.0 (fetch the version page).
+1. ~~Verify pkg.go.dev rendered v0.16.0 (fetch the version page).~~ done 2026-12-26 (fetched pkg.go.dev/github.com/larsartmann/wise-go@v0.16.0: renders with "Published: Oct 17, 2026" and the full godoc index).
 2. bank-sync: push the pin-bump commits (user-gated — see g).
 3. Watch the parallel bank-sync session's `internal/server` refactor land green; rerun full bank-sync battery after.
-4. Re-measure local coverage with the new live tests; update the AGENTS gotcha number.
+4. ~~Re-measure local coverage with the new live tests; update the AGENTS gotcha number.~~ superseded — the coverage floor is single-sourced in ci.yml (CHANGELOG [0.15.0] "Coverage floor single-sourced"), AGENTS deliberately carries no coverage number to update, and the CI coverage-badge job (measurement basis documented in README) is the standing measurement.
 5. GitHub release: attach the release-notes file is done — confirm assets/body render (one look).
 
 **User-gated decisions (each one word):**
@@ -116,19 +116,19 @@ Nothing unrecoverable shipped. The honest fuck-up ledger, ranked:
 12. Spec-drift gate posture per memo D3.
 13. Flake pinning strategy per memo D4.
 14. `BUILDFLOW_NO_RESULT_CACHE=1` standing default.
-15. darwin matrix decision per memo D5.
+15. ~~darwin matrix decision per memo D5.~~ decided 2026-10-17 (D5 option b executed the same day: `go-standard.systems` 3-system list, `nix flake check --all-systems` exit 0; the x86_64-darwin drop is confirmed in the TODO_LIST decisions row "resolved 2026-10-31 ... (b) applied").
 16. CACHIX_AUTH_TOKEN secret → drop `continue-on-error`.
 17. ERRAUDIT_TOKEN secret → make erraudit job blocking.
 
 **Quality gates & hygiene:**
-18. Fresh full buildflow run (close M11 for real; triage per pre-dispositioned policy).
+18. ~~Fresh full buildflow run (close M11 for real; triage per pre-dispositioned policy).~~ done 2026-10-31 (rebuilt binary `74a9212` + fresh `BUILDFLOW_NO_RESULT_CACHE=1 GOTOOLCHAIN=auto buildflow --fix --build-mode=full`; TODO_LIST struck rebuild and reconcile rows: buildflow-reported = 0).
 19. AGENTS.md prune part 2 to <30 KB (M13; carry-every-concept rule).
 20. OTT-quarter consistency test (split-brain killer, item e2).
 21. Add `-count=1` + sandbox-reset assumptions doc to live tests.
 22. Re-verify gitleaks/codespell configs still clean after today's doc additions.
-23. art-dupl manual run (0 actionable expected) after touching sandbox_live_test.go.
+23. ~~art-dupl manual run (0 actionable expected) after touching sandbox_live_test.go.~~ resolved — superseded by later census runs with the file in tree: 27 groups on 2026-10-24, 0 actionable, all directive-accepted (AGENTS "art-dupl suppression is in-source directives" gotcha).
 24. `nix flake check --all-systems` after the D5 decision.
-25. Sweep /tmp harnesses: keep or trash (`wisebrowse`, `chromium-link`, `probebal`, expired `wise-ott.txt`).
+25. Sweep /tmp harnesses: keep or trash (`wisebrowse`, `chromium-link`, `probebal`, expired `wise-ott.txt`). **→ routed to TODO_LIST, the "Sandbox assumptions 1+3" row** (the keep-or-trash browser-tooling call is that row's user-gated Q1 disposition; the /tmp state itself is already gone — ephemeral tmpfs, verified 2026-12-26).
 
 **Sandbox lane residuals:**
 26. If M8 approved: DOM probe with 20s timeout → login (`111111` 2FA) → statements view → fresh OTT → `retry` → assumptions 1+3 verdicts.
@@ -149,10 +149,10 @@ Nothing unrecoverable shipped. The honest fuck-up ledger, ranked:
 37. benchstat consumption on first perf-touching PR (baseline committed).
 38. Coverage badge refresh verification post-CI-enable.
 39. BuildFlow issues #34/#35/#36 + md-go-validator #8/#11 — check for upstream movement.
-40. pkg.go.dev v0.16.0 page (item 1, listed for the checklist).
+40. ~~pkg.go.dev v0.16.0 page (item 1, listed for the checklist).~~ duplicate — same item as 1 above; done 2026-12-26 (page renders).
 
 **Small polish:**
-41. CONTRIBUTING: fold "tests-before-verdicts" into the verification ritual (e2 improvement #1).
+41. ~~CONTRIBUTING: fold "tests-before-verdicts" into the verification ritual (e2 improvement #1).~~ done — CONTRIBUTING carries the "**Evidence discipline (tests before verdicts)**" section citing this exact incident (the 2026-10-17 assumption-#2 flip).
 42. Add the "provisional 403" lesson to the docs-health VERIFY checklist (already in AGENTS; make it procedural).
 43. Consider `wise.Version` bump helper or note in release ritual (README shows no hardcoded version — keep it that way; verify none crept in).
 44. Live-test log hygiene: assert OTT never in logs is covered by test — extend to `t.Logf` lines (currently none print it; pin that).

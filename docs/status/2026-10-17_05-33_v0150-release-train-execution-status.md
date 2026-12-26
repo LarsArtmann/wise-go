@@ -102,7 +102,7 @@
 4. ⏳ **Ratify or revert the three autonomous calls** — Discussions enable (server-side), D5 darwin drop (flake committed), M22 banner-grade resolution (docs) — details in §g-3.
 5. ⏳ **Decisions D2–D6** — Health code-half (D2: additive `VerifyCredentials` in v1.1 recommended), spec-drift `--fail-on-drift` posture (D3: keep report-only pre-release, schedule post-CI), flake pinning rev-vs-tag (D4: keep revs), BUILDFLOW_NO_RESULT_CACHE standing default (D6: standing until #67). All memos written; one word each.
 6. ⏳ **Sandbox key lane** — key unlocks the 5-assumption live pass, OTT `2026Q3→2026Q4` probe + flip, first recorded sandbox-live run, and the credentialed integration tests.
-7. ⏳ **§g.2 carry-over: TODO P1/P2 composition ruling** — key-gated rows under P1 vs P2 (untouched two sessions running; a one-line ruling).
+7. ~~⏳ **§g.2 carry-over: TODO P1/P2 composition ruling** — key-gated rows under P1 vs P2 (untouched two sessions running; a one-line ruling).~~ moot — the key-gated rows were resolved by the v0.16.0 sandbox ship and TODO_LIST has since carried the user-gated-vs-executable split the ruling asked about (P2 "User-gated").
 8. **AGENTS second compression pass** — 47.4 → <30 KB over the remaining mid-size bullets, carry-every-concept; run the contradiction sweep (§e-7) in the same pass.
 9. **Wire `spec_drift_parity.py` into `checks.script-fixtures`** (or a flake check) so extractor drift cannot land silently.
 10. **First CI-run follow-through** (after #1): badge-unfreeze verification, cachix/erraudit disposition once secrets exist, art-dupl warn→blocking promotion per the watch package's criteria (25-group baseline recorded).
