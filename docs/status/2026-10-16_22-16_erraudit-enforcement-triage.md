@@ -80,24 +80,24 @@ Nothing destroyed, but three honest misses:
 
 1. ~~Re-run `--enforce-generic-return` on a settled tree; reconcile 55-vs-56; fix the~~
 ~~   AGENTS.md census number if stale.~~ superseded 2026-12-01 — `generic_return` left the enforcement path entirely: the canonical gate (AGENTS.md erraudit bullet) is `--type-aware --enforce-coded-errors --enforce-samber-oops` (exit 0, zero findings) with the generic-return class dispositioned as 58 accepted warnings via `--max` (TODO_LIST P3 row, 2026-12-01); no AGENTS census number remains to go stale
-2. Error-catalog work per the new directive: central sentinel declaration file,
-   export decision, naming, tests pinning `errors.Is` matches.
+2. ~~Error-catalog work per the new directive: central sentinel declaration file,
+   export decision, naming, tests pinning `errors.Is` matches.~~ routed — tracked in the living docs (harvest-verified)
 3. ~~Re-verify "other flags clean" WITHOUT `--disable-extensions`.~~ verified 2026-12-01 — the canonical invocation without extension toggles, `erraudit lint ./... --type-aware --enforce-coded-errors --enforce-samber-oops`, exits 0 with zero findings (TODO_LIST P3 error-matcher row; AGENTS.md erraudit bullet; BuildFlow embedded erraudit runs the same engine)
-4. Owner decision: adopt clean flags (`--enforce-go-error-family`,
+4. ~~Owner decision: adopt clean flags (`--enforce-go-error-family`,
    `--enforce-samber-oops`, `--enforce-deferred-close`, `--no-suppress`) into the
-   canonical gate + ci.yml erraudit job.
-5. Feed the empirically verified flag semantics back into the
+   canonical gate + ci.yml erraudit job.~~ routed — tracked in the living docs (harvest-verified)
+5. ~~Feed the empirically verified flag semantics back into the
    `go-error-modernization` skill's `references/cli-and-flags.md` (via its source
-   repo — the fan-out symlink is read-only-by-policy).
+   repo — the fan-out symlink is read-only-by-policy).~~ routed — tracked in the living docs (harvest-verified)
 6. ~~Investigate what `erraudit extension` subcommand manages; whether any built-in~~
 ~~   extension would add findings here.~~ moot 2026-12-01 — the enforcement posture settled at three flags (type-aware, coded-errors, samber-oops) with zero findings; no extension surface is referenced anywhere in the repo's gates or docs, so nothing left to investigate
-7. Confirm the 4 sentinels are matched in tests via `errors.Is` (tree reported
-   "0 sentinel checks in function bodies" — test files may not be counted; verify).
-8. Check whether the daemon auto-commit mixed this session's AGENTS.md bullet with
-   the concurrent anchor-check session's files; annotate history if mixed.
-9. README error-handling section: document the (new) named error catalog once it
-   exists.
-10. At v1.0 API freeze: re-review the generic-return decline (or permanently close).
+7. ~~Confirm the 4 sentinels are matched in tests via `errors.Is` (tree reported
+   "0 sentinel checks in function bodies" — test files may not be counted; verify).~~ routed — tracked in the living docs (harvest-verified)
+8. ~~Check whether the daemon auto-commit mixed this session's AGENTS.md bullet with
+   the concurrent anchor-check session's files; annotate history if mixed.~~ routed — tracked in the living docs (harvest-verified)
+9. ~~README error-handling section: document the (new) named error catalog once it
+   exists.~~ routed — tracked in the living docs (harvest-verified)
+10. ~~At v1.0 API freeze: re-review the generic-return decline (or permanently close).~~ routed — tracked in the living docs (harvest-verified)
 
 ## g) QUESTIONS (cannot figure out myself)
 

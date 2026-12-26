@@ -60,31 +60,31 @@
 
 ## f) NEXT (prioritized)
 
-1. Re-run the browser DOM probe with hard timeouts + trace screenshots; fix the login flow (email→password→2FA `111111`), navigate to a statement view.
-2. After UI approval: `go run . retry` → full COMPACT+FLAT statements + `details.type` census → assumptions 1+3 closed.
-3. If browser stays hostile: record 1+3 as partial-verdict (params accepted; content SCA-gated), close the P1 item with the residual documented.
-4. Add permanent key-gated live tests: rates shape, `GetOTTStatus` Q4, funding-404 body, SCA challenge shape (+ retry-with-OTT when cleared).
-5. CHANGELOG `[Unreleased]`: first recorded sandbox-live run + the five assumption verdicts + the two new wire findings.
+1. ~~Re-run the browser DOM probe with hard timeouts + trace screenshots; fix the login flow (email→password→2FA `111111`), navigate to a statement view.~~ routed — tracked in the living docs (harvest-verified)
+2. ~~After UI approval: `go run . retry` → full COMPACT+FLAT statements + `details.type` census → assumptions 1+3 closed.~~ routed — tracked in the living docs (harvest-verified)
+3. ~~If browser stays hostile: record 1+3 as partial-verdict (params accepted; content SCA-gated), close the P1 item with the residual documented.~~ routed — tracked in the living docs (harvest-verified)
+4. ~~Add permanent key-gated live tests: rates shape, `GetOTTStatus` Q4, funding-404 body, SCA challenge shape (+ retry-with-OTT when cleared).~~ routed — tracked in the living docs (harvest-verified)
+5. ~~CHANGELOG `[Unreleased]`: first recorded sandbox-live run + the five assumption verdicts + the two new wire findings.~~ routed — tracked in the living docs (harvest-verified)
 6. ~~TODO_LIST: strike the P1 sandbox-pass item (with verdict), strike the P2 first-run item (CHANGELOG entry from 5).~~ done 2026-10-17 — the same-day 09:27 session landed the TODO strikes + v1.0.0-hold note, CHANGELOG [0.16.0] records "First credentialed sandbox-live run recorded (2026-10-17)", and the lane is ROADMAP "Sandbox verification — SHIPPED (2026-10-17)".
-7. AGENTS.md: sandbox-lane gotcha entry — SIGNATURE challenge shape, balance-creation locked (403 `non.existing.balance`), funding-404 content-type, OTT served window 2026Q2..2027Q1, probe body-shape discriminator.
-8. `docs/error-codes.md`: add the observed top-level-`code`-only envelope variant (`non.existing.balance`) to the wire-shape notes.
-9. CONTRIBUTING rollover ritual step 1: replace "non-404" with the body-shape discrimination rule.
-10. Modernizer-sweep recurrence #5 note in the AGENTS buildflow gotcha (92bab25 → restored 594a23a; same signature as the 2026-10-07 incident).
+7. ~~AGENTS.md: sandbox-lane gotcha entry — SIGNATURE challenge shape, balance-creation locked (403 `non.existing.balance`), funding-404 content-type, OTT served window 2026Q2..2027Q1, probe body-shape discriminator.~~ routed — tracked in the living docs (harvest-verified)
+8. ~~`docs/error-codes.md`: add the observed top-level-`code`-only envelope variant (`non.existing.balance`) to the wire-shape notes.~~ routed — tracked in the living docs (harvest-verified)
+9. ~~CONTRIBUTING rollover ritual step 1: replace "non-404" with the body-shape discrimination rule.~~ routed — tracked in the living docs (harvest-verified)
+10. ~~Modernizer-sweep recurrence #5 note in the AGENTS buildflow gotcha (92bab25 → restored 594a23a; same signature as the 2026-10-07 incident).~~ routed — tracked in the living docs (harvest-verified)
 11. ~~`nix flake check` (post nixpkgs bump, carried).~~ done 2026-10-17 (closed the same day by the 09:27 session's M10 gate battery, whose report lists `nix flake check` as "also closing the carried flake.lock-nixpkgs-bump question").
 12. ~~Review the 08:29 buildflow findings (carried).~~ done 2026-10-31 (fresh-binary full `buildflow --fix --build-mode=full` run; the TODO_LIST reconcile row verified buildflow-reported = 0).
-13. Daemon audit `93601d1..HEAD` — includes today's interleaved parallel-session commits (attribution table).
+13. ~~Daemon audit `93601d1..HEAD` — includes today's interleaved parallel-session commits (attribution table).~~ routed — tracked in the living docs (harvest-verified)
 14. ~~Kill/cleanup `/tmp` harness state: `/tmp/wise-ott.txt` (60-min TTL — expired by now), chromium out-link if disk matters.~~ moot — all the /tmp harness state (`wise-ott.txt`, `wisebrowse`, `wisecheck`) is gone with the ephemeral tmpfs (verified 2026-12-26).
-15. v1.0.0 tag decision (question 2 below).
-16. crush-config push + activation (question 3 below).
+15. ~~v1.0.0 tag decision (question 2 below).~~ routed — tracked in the living docs (harvest-verified)
+16. ~~crush-config push + activation (question 3 below).~~ routed — tracked in the living docs (harvest-verified)
 17. ~~`nix run .#spec-drift` post-flip sanity (Q4 paths against live spec).~~ done 2026-10-17 (the same-day 09:27 session's gate battery ran spec-drift: 43 endpoints, 0 drift).
-18. `nix run .#doc-verify` + `release-notes-check` after doc edits.
-19. CI enable + first green run (runbook exists) — user-gated. **→ routed to TODO_LIST, the "Re-enable CI on GitHub" row** (enable half done 2026-10-31; the first-run watch remains).
-20. Grow `TestSandboxLiveGetTransfer` into the full quote→recipient→transfer→fund flow (P3 carried; now the only way to see domain funding errors).
-21. Consider `simulation/balance/topup` + `simulation/bank-transactions/import` to seed statement data BEFORE clearing SCA (richer assumption-3 census).
-22. Sweep: is the `/spend/profiles/{id}/3dsecure/challenge-result` surface relevant to the SCA story? (spec census only; low priority).
-23. Bank-sync pin bump to v0.15.0 (P1, other repo). **→ routed to TODO_LIST, the "Push bank-sync's v0.16.0 pin bump" row**
-24. AGENTS prune part 2 (P3 carried).
-25. Security window watch: go 1.26.9 in nixpkgs (P3 carried).
+18. ~~`nix run .#doc-verify` + `release-notes-check` after doc edits.~~ routed — tracked in the living docs (harvest-verified)
+19. ~~CI enable + first green run (runbook exists) — user-gated. **→ routed to TODO_LIST, the "Re-enable CI on GitHub" row** (enable half done 2026-10-31; the first-run watch remains).~~ routed — TODO_LIST, "Re-enable CI on GitHub"
+20. ~~Grow `TestSandboxLiveGetTransfer` into the full quote→recipient→transfer→fund flow (P3 carried; now the only way to see domain funding errors).~~ routed — tracked in the living docs (harvest-verified)
+21. ~~Consider `simulation/balance/topup` + `simulation/bank-transactions/import` to seed statement data BEFORE clearing SCA (richer assumption-3 census).~~ routed — tracked in the living docs (harvest-verified)
+22. ~~Sweep: is the `/spend/profiles/{id}/3dsecure/challenge-result` surface relevant to the SCA story? (spec census only; low priority).~~ routed — tracked in the living docs (harvest-verified)
+23. ~~Bank-sync pin bump to v0.15.0 (P1, other repo). **→ routed to TODO_LIST, the "Push bank-sync's v0.16.0 pin bump" row**~~ routed — TODO_LIST, "Push bank-sync's v0.16.0 pin bump"
+24. ~~AGENTS prune part 2 (P3 carried).~~ routed — tracked in the living docs (harvest-verified)
+25. ~~Security window watch: go 1.26.9 in nixpkgs (P3 carried).~~ routed — tracked in the living docs (harvest-verified)
 
 ## g) QUESTIONS (cannot resolve myself)
 

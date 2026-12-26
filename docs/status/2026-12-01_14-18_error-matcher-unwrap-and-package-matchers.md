@@ -140,30 +140,30 @@ Pre-existing, NOT caused by this session, but it makes
 | #  | Task                                                                                                                                | Impact | Size |
 | -- | ----------------------------------------------------------------------------------------------------------------------------------- | ------ | ---- |
 | 1  | ~~Move the `Unwrap` change under CHANGELOG "Changed" with the "test `*APIError` last" warning~~ done 2026-12-01 — the CHANGELOG Unreleased "Changed" section carries the Unwrap entry with the "In an if/else chain, test `*APIError` last" warning (the P3 error-matcher row was struck done the same day) | High   | S    |
-| 2  | Audit bank-sync for `AsType[*wise.APIError]` ordered before a subtype; fix or document                                              | High   | S    |
-| 3  | `nix run .#apidiff` vs v0.18.0; read the report for the `Unwrap` addition                                                           | High   | S    |
-| 4  | Run `nix run .#pre-release` (race + shuffle + lint + flake + apidiff)                                                               | High   | M    |
-| 5  | Finish `docs/error-codes.md` top list (item 3 → `wise.HasCode`)                                                                     | Medium | S    |
-| 6  | Add "unwraps to `*APIError`" to `TestErrorSurfaceMappingMatrix` rows                                                                | Medium | S    |
-| 7  | Ginkgo `Describe("Package matchers")` spec for the five functions                                                                   | Medium | S    |
-| 8  | Rewrite README "Error Handling" opener around the matchers                                                                          | Medium | S    |
-| 9  | Add `ExampleHasCode` / `ExampleIsRetryable` compile-only twins (with `//nolint:testableexamples`)                                   | Medium | S    |
-| 10 | Add "status-driven vs code-driven match" to `docs/DOMAIN_LANGUAGE.md`                                                               | Low    | S    |
-| 11 | `buildflow -s erraudit` and art-dupl after the change; confirm 58 `generic_return` and nothing new                                  | Medium | S    |
-| 12 | Fix or remove `checks.pre-commit` (no prek config in repo)                                                                          | High   | M    |
-| 13 | Resolve `go 1.27.3` in `go.mod`: intentional or revert to the documented steady state                                               | High   | S    |
-| 14 | Refresh the vendored OpenAPI snapshot so CI Spec Drift goes green                                                                   | Medium | M    |
-| 15 | Commit; then the AGENTS-mandated `buildflow --fix --build-mode=full` run (touches `flake.nix`)                                      | High   | M    |
+| 2  |~~ Audit bank-sync for `AsType[*wise.APIError]` ordered before a subtype; fix or document                                              ~~ routed — tracked in the living docs (harvest-verified) | High   | S    |
+| 3  |~~ `nix run .#apidiff` vs v0.18.0; read the report for the `Unwrap` addition                                                           ~~ routed — tracked in the living docs (harvest-verified) | High   | S    |
+| 4  |~~ Run `nix run .#pre-release` (race + shuffle + lint + flake + apidiff)                                                               ~~ routed — tracked in the living docs (harvest-verified) | High   | M    |
+| 5  |~~ Finish `docs/error-codes.md` top list (item 3 → `wise.HasCode`)                                                                     ~~ routed — tracked in the living docs (harvest-verified) | Medium | S    |
+| 6  |~~ Add "unwraps to `*APIError`" to `TestErrorSurfaceMappingMatrix` rows                                                                ~~ routed — tracked in the living docs (harvest-verified) | Medium | S    |
+| 7  |~~ Ginkgo `Describe("Package matchers")` spec for the five functions                                                                   ~~ routed — tracked in the living docs (harvest-verified) | Medium | S    |
+| 8  |~~ Rewrite README "Error Handling" opener around the matchers                                                                          ~~ routed — tracked in the living docs (harvest-verified) | Medium | S    |
+| 9  |~~ Add `ExampleHasCode` / `ExampleIsRetryable` compile-only twins (with `//nolint:testableexamples`)                                   ~~ routed — tracked in the living docs (harvest-verified) | Medium | S    |
+| 10 |~~ Add "status-driven vs code-driven match" to `docs/DOMAIN_LANGUAGE.md`                                                               ~~ routed — tracked in the living docs (harvest-verified) | Low    | S    |
+| 11 |~~ `buildflow -s erraudit` and art-dupl after the change; confirm 58 `generic_return` and nothing new                                  ~~ routed — tracked in the living docs (harvest-verified) | Medium | S    |
+| 12 |~~ Fix or remove `checks.pre-commit` (no prek config in repo)                                                                          ~~ routed — tracked in the living docs (harvest-verified) | High   | M    |
+| 13 |~~ Resolve `go 1.27.3` in `go.mod`: intentional or revert to the documented steady state                                               ~~ routed — tracked in the living docs (harvest-verified) | High   | S    |
+| 14 |~~ Refresh the vendored OpenAPI snapshot so CI Spec Drift goes green                                                                   ~~ routed — tracked in the living docs (harvest-verified) | Medium | M    |
+| 15 |~~ Commit; then the AGENTS-mandated `buildflow --fix --build-mode=full` run (touches `flake.nix`)                                      ~~ routed — tracked in the living docs (harvest-verified) | High   | M    |
 | 16 | ~~HARVEST this table into `TODO_LIST.md` (items 5-11) and `ROADMAP.md` (e)~~ done 2026-12-01, harvested into `TODO_LIST.md` P3 Open | Medium | S    |
-| 17 | Write `docs/releases/v0.19.0-release-notes.md` once the version is decided                                                          | Medium | S    |
-| 18 | `flake.lock`: `inputs.go-nix-helpers.flake-parts.follows = "flake-parts"` (buildflow preflight duplicate)                           | Low    | S    |
-| 19 | `sqlite3 ~/.local/state/buildflow/buildflow.db VACUUM` (1.18 GB, preflight warning)                                                 | Low    | S    |
-| 20 | Replace deprecated `--go-upgrade-blame all` with `--go-upgrade-blame touched` wherever it is invoked                                | Low    | S    |
-| 21 | Point `dprint.json` at store-path plugins (4 network fetches on cold runs)                                                          | Low    | M    |
-| 22 | Remove `go-auto-upgrade` from `skip_steps` or scope the skip to a build mode                                                        | Low    | S    |
-| 23 | Re-verify the CI `dprint-format` failure is gone after the next push (watch the next run)                                           | Medium | S    |
-| 24 | Decide whether `wise.Code` reads well at call sites vs `wise.FirstCode` (naming-review, one-off)                                    | Low    | S    |
-| 25 | Re-run `nix flake check --all-systems` before the release tag                                                                       | Medium | M    |
+| 17 |~~ Write `docs/releases/v0.19.0-release-notes.md` once the version is decided                                                          ~~ routed — tracked in the living docs (harvest-verified) | Medium | S    |
+| 18 |~~ `flake.lock`: `inputs.go-nix-helpers.flake-parts.follows = "flake-parts"` (buildflow preflight duplicate)                           ~~ routed — tracked in the living docs (harvest-verified) | Low    | S    |
+| 19 |~~ `sqlite3 ~/.local/state/buildflow/buildflow.db VACUUM` (1.18 GB, preflight warning)                                                 ~~ routed — tracked in the living docs (harvest-verified) | Low    | S    |
+| 20 |~~ Replace deprecated `--go-upgrade-blame all` with `--go-upgrade-blame touched` wherever it is invoked                                ~~ routed — tracked in the living docs (harvest-verified) | Low    | S    |
+| 21 |~~ Point `dprint.json` at store-path plugins (4 network fetches on cold runs)                                                          ~~ routed — tracked in the living docs (harvest-verified) | Low    | M    |
+| 22 |~~ Remove `go-auto-upgrade` from `skip_steps` or scope the skip to a build mode                                                        ~~ routed — tracked in the living docs (harvest-verified) | Low    | S    |
+| 23 |~~ Re-verify the CI `dprint-format` failure is gone after the next push (watch the next run)                                           ~~ routed — tracked in the living docs (harvest-verified) | Medium | S    |
+| 24 |~~ Decide whether `wise.Code` reads well at call sites vs `wise.FirstCode` (naming-review, one-off)                                    ~~ routed — tracked in the living docs (harvest-verified) | Low    | S    |
+| 25 |~~ Re-run `nix flake check --all-systems` before the release tag                                                                       ~~ routed — tracked in the living docs (harvest-verified) | Medium | M    |
 
 ## g) Questions I can NOT figure out myself
 

@@ -269,117 +269,117 @@ live and verified. The honest ledger of what went wrong:
 
 ## f) NEXT (up to 50, priority-ordered; ✅ = one command/decision from done)
 
-1. ✅ Enable CI: `gh workflow enable ci -R LarsArtmann/wise-go` + watch first
-   green + badge unfreeze (unblocks the entire off-machine gate story).
-2. ✅ bank-sync redeploy once the host config is identified (asks doc #3) + <!-- fresh:skip: sibling-scoped — bank-sync deploy + its smoke verify (bank-sync ops scope; the wise-go-side consumer bump is the TODO_LIST "Push bank-sync's v0.16.0 pin bump" row) -->
-   `nix run .#smoke` FX-footer verify.
-3. ✅ Push wise-go master (after lint-green at a clean tree) so origin
-   carries the release commits.
-4. ✅ WISE_SANDBOX_API_KEY → first recorded sandbox-live run + OTT Q4 probe
-   (`GET /2026Q4/one-time-token/status`) + flip `ottAPIVersion` if non-404.
-5. Decide the parallel session's OTT strictness change: fold into a
+1. ~~✅ Enable CI: `gh workflow enable ci -R LarsArtmann/wise-go` + watch first
+   green + badge unfreeze (unblocks the entire off-machine gate story).~~ routed — tracked in the living docs (harvest-verified)
+2. ~~✅ bank-sync redeploy once the host config is identified (asks doc #3) + <!-- fresh:skip: sibling-scoped — bank-sync deploy + its smoke verify (bank-sync ops scope; the wise-go-side consumer bump is the TODO_LIST "Push bank-sync's v0.16.0 pin bump" row) -->
+   `nix run .#smoke` FX-footer verify.~~ routed — tracked in the living docs (harvest-verified)
+3. ~~✅ Push wise-go master (after lint-green at a clean tree) so origin
+   carries the release commits.~~ routed — tracked in the living docs (harvest-verified)
+4. ~~✅ WISE_SANDBOX_API_KEY → first recorded sandbox-live run + OTT Q4 probe
+   (`GET /2026Q4/one-time-token/status`) + flip `ottAPIVersion` if non-404.~~ routed — tracked in the living docs (harvest-verified)
+5. ~~Decide the parallel session's OTT strictness change: fold into a
    v0.14.1 (with its own notes) or let it ride to v0.15.0 — depends on
-   intent (question 2 below).
-6. Finish M26 HARVEST: sync TODO_LIST (v0.14 row → shipped), ROADMAP
+   intent (question 2 below).~~ routed — tracked in the living docs (harvest-verified)
+6. ~~Finish M26 HARVEST: sync TODO_LIST (v0.14 row → shipped), ROADMAP
    growth-lineage (46 methods), CHANGELOG cross-refs; archive the 21:45 plan
-   when its tiers complete.
-7. bank-sync: durable follow-up commit narrating the v0.14.0 migration
-   (hashes 9e9f5176/b9e89dff) so history is auditable.
-8. Verify README transfers section mentions the three new paperwork/funding
-   reads; add if absent (quick win from the prior handoff, still unowned).
+   when its tiers complete.~~ routed — tracked in the living docs (harvest-verified)
+7. ~~bank-sync: durable follow-up commit narrating the v0.14.0 migration
+   (hashes 9e9f5176/b9e89dff) so history is auditable.~~ routed — tracked in the living docs (harvest-verified)
+8. ~~Verify README transfers section mentions the three new paperwork/funding
+   reads; add if absent (quick win from the prior handoff, still unowned).~~ routed — tracked in the living docs (harvest-verified)
 9. ~~M6: annotate+archive the four 2026-10-07 reports (04-57, 06-07, 06-34,~~
    ~~07-09) — dry-run first, check-rows gate, git mv to archived/.~~ done 2026-10-17 — all four in `docs/status/archived/` (04-57, 06-07, 06-34, 07-09 present, ls-verified 2026-12-26)
 10. ~~M7: same for the second batch (03-45, 04-20, 05-14, 07-51).~~ done 2026-10-17 — all four in `docs/status/archived/` (03-45, 04-20, 05-14, 07-51 present, ls-verified 2026-12-26)
-11. Land scripts/anchor_check.py (parallel WIP): flake app `apps.anchor-check`,
-    repo-wide sweep, fix drifted anchors, negative test, AGENTS Build & Dev line.
-12. M9: linter-allowlist check (pinned enabled-set vs .golangci.yml; negative
-    test with `lll`); record the policy swap in AGENTS.
-13. M10: spec-drift floor guard (expected-count source shared with doc-verify)
-    - `--min-endpoints` override + PYTHONDONTWRITEBYTECODE in the flake app.
-14. M10b: triage the 16 added 2027Q1 spec paths into the FEATURES matrix
+11. ~~Land scripts/anchor_check.py (parallel WIP): flake app `apps.anchor-check`,
+    repo-wide sweep, fix drifted anchors, negative test, AGENTS Build & Dev line.~~ routed — tracked in the living docs (harvest-verified)
+12. ~~M9: linter-allowlist check (pinned enabled-set vs .golangci.yml; negative
+    test with `lll`); record the policy swap in AGENTS.~~ routed — tracked in the living docs (harvest-verified)
+13. ~~M10: spec-drift floor guard (expected-count source shared with doc-verify)~~ routed — tracked in the living docs (harvest-verified)
+    - ~~`--min-endpoints` override + PYTHONDONTWRITEBYTECODE in the flake app.~~ routed — tracked in the living docs (harvest-verified)
+14. ~~M10b: triage the 16 added 2027Q1 spec paths into the FEATURES matrix
     (DEMAND_GATED vs OUT_OF_SCOPE, incl. the jwsjwe method change); re-check
-    category totals.
-15. M11: negative fixtures for pin_sync.py (stale pin, tag mismatch,
+    category totals.~~ routed — tracked in the living docs (harvest-verified)
+15. ~~M11: negative fixtures for pin_sync.py (stale pin, tag mismatch,
     lock≠nix) and spec_drift.py (removed path, broken JSON) wired hermetically
-    into flake checks.
-16. M12: single-source the coverage floor (flake ↔ ci.yml generate-or-read);
-    retire or keep the parity check with rationale.
-17. M13: .markdownlint.json (MD013 off, style-compat) + one on-demand pass +
-    fix/triage real findings.
-18. Root-cause the benchstat capture interleave (stderr vs stdout ordering in
+    into flake checks.~~ routed — tracked in the living docs (harvest-verified)
+16. ~~M12: single-source the coverage floor (flake ↔ ci.yml generate-or-read);
+    retire or keep the parity check with rationale.~~ routed — tracked in the living docs (harvest-verified)
+17. ~~M13: .markdownlint.json (MD013 off, style-compat) + one on-demand pass +
+    fix/triage real findings.~~ routed — tracked in the living docs (harvest-verified)
+18. ~~Root-cause the benchstat capture interleave (stderr vs stdout ordering in
     `go test -bench` appends) and add a shape assertion to docs/bench
-    conventions.
-19. Restart the LSP servers (lsp_restart) and confirm whether the M19 cache
-    clear held; if phantoms persist, re-check .crushrc GOEXPERIMENT wiring.
-20. Investigate the /mnt/buildcache golangci caches again post-restart;
-    document the recurrence check in the AGENTS LSP gotcha.
-21. M15: BuildFlow repro (a) — fresh install, purge caches, capture the
+    conventions.~~ routed — tracked in the living docs (harvest-verified)
+19. ~~Restart the LSP servers (lsp_restart) and confirm whether the M19 cache
+    clear held; if phantoms persist, re-check .crushrc GOEXPERIMENT wiring.~~ routed — tracked in the living docs (harvest-verified)
+20. ~~Investigate the /mnt/buildcache golangci caches again post-restart;
+    document the recurrence check in the AGENTS LSP gotcha.~~ routed — tracked in the living docs (harvest-verified)
+21. ~~M15: BuildFlow repro (a) — fresh install, purge caches, capture the
     "9 tools unavailable" vs doctor contradiction; file upstream
-    (verify-before-filing satisfied by the repro).
-22. M15: BuildFlow repro (b) — findings-counter counting rendered lines vs
-    `statix check .`; file upstream.
-23. M16: DOMAIN_LANGUAGE term pass — add OneTimeToken, AccountDetailsID,
+    (verify-before-filing satisfied by the repro).~~ routed — tracked in the living docs (harvest-verified)
+22. ~~M15: BuildFlow repro (b) — findings-counter counting rendered lines vs
+    `statix check .`; file upstream.~~ routed — tracked in the living docs (harvest-verified)
+23. ~~M16: DOMAIN_LANGUAGE term pass — add OneTimeToken, AccountDetailsID,
     Originator/OriginatorName/OriginatorAddress, TransferPayment; grep old
-    terms for drift.
-24. M16: re-derive api-docs-study operation/category counts from the 188-path
-    spec; annotate the deltas in the study doc.
+    terms for drift.~~ routed — tracked in the living docs (harvest-verified)
+24. ~~M16: re-derive api-docs-study operation/category counts from the 188-path
+    spec; annotate the deltas in the study doc.~~ routed — tracked in the living docs (harvest-verified)
 25. ~~M16: point-in-time note on the open-banking comparison header.~~ done 2026-10-16 — the header carries it: "**Point-in-time note (2026-10-16):** this comparison is a snapshot…" (`docs/reviews/archived/2026-08-08_open-banking-comparison.md`)
 26. ~~M16: annotate the 19-59 architecture review (F-1 docs-half done, F-2 done~~
     ~~at 862dbbf, F-3 pending decision).~~ done — the review is annotated inline (F-1 docs-half done 2026-10-16, F-3 done 2026-10-16, F-5 resolved `baba096`) and header-superseded by the 2026-10-31 recheck; F-1's code-half shipped 2026-10-31 (`VerifyCredentials`)
-27. M17: write the pipe-masking lesson into crush-config references/lessons.md
-    (evidence: two live incidents in two days).
-28. M17: write the ps-before-gates lesson (buildflow process check) into
-    lessons.md; add compile-the-snippet to the fleet checklist.
-29. M18: live-smoke harness decision memo (build-tag `_live_test.go` vs fold
-    into sandbox-live suite); implement the winner.
-30. M20: decisions memo — Health code-half (fail-fast vs alias vs
-    HealthCheck name) with a recommendation.
-31. M20: decisions memo — spec-drift `--fail-on-drift` default posture.
-32. M20: decisions memo — flake tag-pins vs rev-pins (hermetic-gap tradeoff).
-33. M20: decisions memo — darwin check matrix (pin nixpkgs-26.05-darwin vs
-    drop the system).
-34. M23: probe `nix eval nixpkgs#go.version`; record Go 1.27 condition state
-    in the migration plan.
-35. M24: AGENTS size pass — inventory sections, extract the three worst
+27. ~~M17: write the pipe-masking lesson into crush-config references/lessons.md
+    (evidence: two live incidents in two days).~~ routed — tracked in the living docs (harvest-verified)
+28. ~~M17: write the ps-before-gates lesson (buildflow process check) into
+    lessons.md; add compile-the-snippet to the fleet checklist.~~ routed — tracked in the living docs (harvest-verified)
+29. ~~M18: live-smoke harness decision memo (build-tag `_live_test.go` vs fold
+    into sandbox-live suite); implement the winner.~~ routed — tracked in the living docs (harvest-verified)
+30. ~~M20: decisions memo — Health code-half (fail-fast vs alias vs
+    HealthCheck name) with a recommendation.~~ routed — tracked in the living docs (harvest-verified)
+31. ~~M20: decisions memo — spec-drift `--fail-on-drift` default posture.~~ routed — tracked in the living docs (harvest-verified)
+32. ~~M20: decisions memo — flake tag-pins vs rev-pins (hermetic-gap tradeoff).~~ routed — tracked in the living docs (harvest-verified)
+33. ~~M20: decisions memo — darwin check matrix (pin nixpkgs-26.05-darwin vs
+    drop the system).~~ routed — tracked in the living docs (harvest-verified)
+34. ~~M23: probe `nix eval nixpkgs#go.version`; record Go 1.27 condition state
+    in the migration plan.~~ routed — tracked in the living docs (harvest-verified)
+35. ~~M24: AGENTS size pass — inventory sections, extract the three worst
     incident narratives to docs/reviews, keep constraint stubs; target
-    < 30 KB.
-36. Post-tag apidiff re-check from a clean worktree (close the M1 battery's
-    one skipped constituent at final HEAD).
-37. Spec-drift re-run at final HEAD (the parallel session's flake edits
-    postdate my last green run of it).
-38. Cachix/erraudit continue-on-error disposition in ci.yml once tokens
-    present-or-not is answered (part of CI enable follow-through).
-39. Coverage-badge verification after CI enable: confirm the job rewrites
-    README on next push and the floor matches the flake's 92.
-40. Full `nix flake check --all-systems` decision: pin nixpkgs-26.05-darwin
-    or drop x86_64-darwin (blocked on decision #33).
-41. Fragment-aware snippet type-check harness (the systemic gap): either
+    < 30 KB.~~ routed — tracked in the living docs (harvest-verified)
+36. ~~Post-tag apidiff re-check from a clean worktree (close the M1 battery's
+    one skipped constituent at final HEAD).~~ routed — tracked in the living docs (harvest-verified)
+37. ~~Spec-drift re-run at final HEAD (the parallel session's flake edits
+    postdate my last green run of it).~~ routed — tracked in the living docs (harvest-verified)
+38. ~~Cachix/erraudit continue-on-error disposition in ci.yml once tokens
+    present-or-not is answered (part of CI enable follow-through).~~ routed — tracked in the living docs (harvest-verified)
+39. ~~Coverage-badge verification after CI enable: confirm the job rewrites
+    README on next push and the floor matches the flake's 92.~~ routed — tracked in the living docs (harvest-verified)
+40. ~~Full `nix flake check --all-systems` decision: pin nixpkgs-26.05-darwin
+    or drop x86_64-darwin (blocked on decision #33).~~ routed — tracked in the living docs (harvest-verified)
+41. ~~Fragment-aware snippet type-check harness (the systemic gap): either
     extend md-go-validator with --type-check or spec the wrap-in-func DSL;
-    kills the class the 2026-10-16 incident came from.
-42. Gate-pattern semantics fix: doc-verify counting real endpoint methods
+    kills the class the 2026-10-16 incident came from.~~ routed — tracked in the living docs (harvest-verified)
+42. ~~Gate-pattern semantics fix: doc-verify counting real endpoint methods
     (explicit list or naming convention) so FEATURES stops saying "46
-    shipped operations through 43 of the 46 public methods".
-43. In-body `art-dupl:accept` directives for the new requireID-guard idiom
+    shipped operations through 43 of the 46 public methods".~~ routed — tracked in the living docs (harvest-verified)
+43. ~~In-body `art-dupl:accept` directives for the new requireID-guard idiom
     instances (payments/receipt/NOC/third-party) — insurance against a
     future art-dupl version re-flagging them actionable (the AGENTS
-    placement gotcha documents this exact resurface mode).
-44. nixpkgs bump window: `nix flake update nixpkgs` + vendorHash cascade fix
-    - vulnix advisory cleanup (the scheduled lever from the deferral).
+    placement gotcha documents this exact resurface mode).~~ routed — tracked in the living docs (harvest-verified)
+44. ~~nixpkgs bump window: `nix flake update nixpkgs` + vendorHash cascade fix~~ routed — tracked in the living docs (harvest-verified)
+    - ~~vulnix advisory cleanup (the scheduled lever from the deferral).~~ routed — tracked in the living docs (harvest-verified)
 45. ~~v0.14.1/v0.15.0 planning depending on decision #5 (OTT strictness).~~ moot — history answered it: v0.15.0 and v0.16.0 both shipped 2026-10-17 (CHANGELOG); the OTT-typing breaking change landed with migration notes in v0.16.0 ("wrap OTT strings in `wise.OneTimeToken(...)` at the five typed surfaces")
-46. M27: v1.0.0 readiness — apidiff at 46 methods, audit growth lineage
-    refresh, tag on user word.
-47. KeyHolderAI/browser-history: check whether any other in-house project
+46. ~~M27: v1.0.0 readiness — apidiff at 46 methods, audit growth lineage
+    refresh, tag on user word.~~ routed — tracked in the living docs (harvest-verified)
+47. ~~KeyHolderAI/browser-history: check whether any other in-house project
     pins wise-go (Phase 2 of the upgrade skill said no via go.mod grep of
     ~/projects — worth re-running with --no-ignore-vcs --hidden per the
-    skill's own enumeration rule).
-48. bank-sync: adapter pin-check test asserting the 46-method surface
-    (compile-time canary against accidental downgrades).
-49. Add the wise-go multi-session worktree protocol to AGENTS.md
+    skill's own enumeration rule).~~ routed — tracked in the living docs (harvest-verified)
+48. ~~bank-sync: adapter pin-check test asserting the 46-method surface
+    (compile-time canary against accidental downgrades).~~ routed — tracked in the living docs (harvest-verified)
+49. ~~Add the wise-go multi-session worktree protocol to AGENTS.md
     (content-hash before edit, instant commits, explicit paths — port from
-    bank-sync AGENTS/05).
-50. Post-release CHANGELOG hygiene: start a fresh `[Unreleased]` entry for
+    bank-sync AGENTS/05).~~ routed — tracked in the living docs (harvest-verified)
+50. ~~Post-release CHANGELOG hygiene: start a fresh `[Unreleased]` entry for
     the OTT strictness + anchor-check + gate work already on master so the
-    next cut starts honest.
+    next cut starts honest.~~ routed — tracked in the living docs (harvest-verified)
 
 ## g) Questions I cannot answer myself
 

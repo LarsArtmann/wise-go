@@ -72,40 +72,40 @@ _(honest count: 30; not padded to 50 — the remaining 20 slots would be inventi
 
 **Unblocked, bounded (start here):**
 
-1. Verify the `benchstat` command in `docs/bench/README.md` actually runs in the devShell; fix or annotate.
-2. Bisect the 93.1→92.8 coverage drop to a commit; recover or record.
-3. Add a floor-parity check (flake.nix vs ci.yml coverage gate values must match).
-4. Remove the two remaining struck resolved ROADMAP lines (art-dupl, erraudit) — finish the de-dup.
-5. Live-fuzz the three seeded targets (5s each) to prove corpus+harness under mutation.
-6. Run `buildflow doctor`; disposition the 9 unavailable tools.
-7. Triage statix's 27 flake.nix warnings (likely generated-pattern false positives; document as deliberate non-fix if so).
+1. ~~Verify the `benchstat` command in `docs/bench/README.md` actually runs in the devShell; fix or annotate.~~ routed — tracked in the living docs (harvest-verified)
+2. ~~Bisect the 93.1→92.8 coverage drop to a commit; recover or record.~~ routed — tracked in the living docs (harvest-verified)
+3. ~~Add a floor-parity check (flake.nix vs ci.yml coverage gate values must match).~~ routed — tracked in the living docs (harvest-verified)
+4. ~~Remove the two remaining struck resolved ROADMAP lines (art-dupl, erraudit) — finish the de-dup.~~ routed — tracked in the living docs (harvest-verified)
+5. ~~Live-fuzz the three seeded targets (5s each) to prove corpus+harness under mutation.~~ routed — tracked in the living docs (harvest-verified)
+6. ~~Run `buildflow doctor`; disposition the 9 unavailable tools.~~ routed — tracked in the living docs (harvest-verified)
+7. ~~Triage statix's 27 flake.nix warnings (likely generated-pattern false positives; document as deliberate non-fix if so).~~ routed — tracked in the living docs (harvest-verified)
 8. ~~Record the vulnix 21-advisory set's disposition (toolchain drvs, not repo code) in AGENTS.md or a review note.~~ done 2026-10-11 — the same-day 19:20 report §a8 consolidated it into one pre-dispositioned AGENTS.md bullet (toolchain drvs, build-time only; lever = scheduled `nix flake update nixpkgs`); the TODO_LIST vulnix row was later struck resolved 2026-10-31
-9. Cross-repo: record the go-retry drift + Ginkgo `-count>1` + `gh --body-file` lessons in crush-config `references/lessons.md`.
-10. Cross-repo: fix the `check-skill-fanout.sh` path/doc mismatch (crush-config). <!-- fresh:skip: sibling-scoped — crush-config repo owns that script -->
+9. ~~Cross-repo: record the go-retry drift + Ginkgo `-count>1` + `gh --body-file` lessons in crush-config `references/lessons.md`.~~ routed — tracked in the living docs (harvest-verified)
+10. ~~Cross-repo: fix the `check-skill-fanout.sh` path/doc mismatch (crush-config). <!-- fresh:skip: sibling-scoped — crush-config repo owns that script -->~~ routed — tracked in the living docs (harvest-verified)
 
 **User-gated (one approval unblocks each):**
-13. Provide `WISE_SANDBOX_API_KEY` → runs items 14–16.
-14. Sandbox live-verification of the five spec-vs-live assumptions (P1).
-15. OTT `2026Q3→2026Q4` probe + flip (P1).
-16. First recorded sandbox integration run + CHANGELOG entry (P2).
-17. Approve the v1.0.0 tag (P2; audit is green). **→ routed to TODO_LIST, the "Lock the public API at v1.0" row**
-18. Decide `RequestLog.RetryAfterDelay` freeze vs observer interface (P2).
+13. ~~Provide `WISE_SANDBOX_API_KEY` → runs items 14–16.~~ routed — tracked in the living docs (harvest-verified)
+14. ~~Sandbox live-verification of the five spec-vs-live assumptions (P1).~~ routed — tracked in the living docs (harvest-verified)
+15. ~~OTT `2026Q3→2026Q4` probe + flip (P1).~~ routed — tracked in the living docs (harvest-verified)
+16. ~~First recorded sandbox integration run + CHANGELOG entry (P2).~~ routed — tracked in the living docs (harvest-verified)
+17. ~~Approve the v1.0.0 tag (P2; audit is green). **→ routed to TODO_LIST, the "Lock the public API at v1.0" row**~~ routed — TODO_LIST, "Lock the public API at v1.0"
+18. ~~Decide `RequestLog.RetryAfterDelay` freeze vs observer interface (P2).~~ routed — tracked in the living docs (harvest-verified)
 19. ~~Decide typed recipient `Details` vs map freeze (P2).~~ done 2026-10-31 — spike memo `docs/planning/2026-10-31_12-28_typed-details-spike.md`: keep the map (server-owned vocabulary); TODO_LIST row struck resolved
-20. Set `CACHIX_AUTH_TOKEN` + verify the `larsartmann` cache exists (P2).
-21. Set `ERRAUDIT_TOKEN`, then delete the two `continue-on-error`/`if` lines in the erraudit CI job (P2).
-22. Approve push + `gh workflow enable ci` + watch first run (P2; un-freezes the coverage badge).
-23. Decide the darwin check matrix (pin nixpkgs-26.05-darwin vs drop x86_64-darwin) (P3 decision).
+20. ~~Set `CACHIX_AUTH_TOKEN` + verify the `larsartmann` cache exists (P2).~~ routed — tracked in the living docs (harvest-verified)
+21. ~~Set `ERRAUDIT_TOKEN`, then delete the two `continue-on-error`/`if` lines in the erraudit CI job (P2).~~ routed — tracked in the living docs (harvest-verified)
+22. ~~Approve push + `gh workflow enable ci` + watch first run (P2; un-freezes the coverage badge).~~ routed — tracked in the living docs (harvest-verified)
+23. ~~Decide the darwin check matrix (pin nixpkgs-26.05-darwin vs drop x86_64-darwin) (P3 decision).~~ routed — tracked in the living docs (harvest-verified)
 
 **Larger arcs:**
 24. ~~Go 1.27 migration when its 4 unlock conditions land (plan exists).~~ done 2026-12-01 — executed (TODO_LIST row struck resolved: module floor `go 1.27`, flake on `go_1_27`, govulncheck 0 findings)
-25. CI re-enable follow-ups: promote coverage floor gate off-machine, watch the badge job's first push-back.
-26. Extract a shared fuzz-body skeleton IF a fourth similar fuzz target appears (defer until then).
-27. `2026Q4` rolver ritual documentation (ROADMAP raw idea).
-28. Typed `BadRequestError` (ROADMAP raw idea).
+25. ~~CI re-enable follow-ups: promote coverage floor gate off-machine, watch the badge job's first push-back.~~ routed — tracked in the living docs (harvest-verified)
+26. ~~Extract a shared fuzz-body skeleton IF a fourth similar fuzz target appears (defer until then).~~ routed — tracked in the living docs (harvest-verified)
+27. ~~`2026Q4` rolver ritual documentation (ROADMAP raw idea).~~ routed — tracked in the living docs (harvest-verified)
+28. ~~Typed `BadRequestError` (ROADMAP raw idea).~~ routed — tracked in the living docs (harvest-verified)
 
 **From this session's observations (new, small):**
-29. Add the "pipes mask gate exit codes" gotcha to AGENTS.md (from d.1).
-30. Consider a weekly `buildflow --build-mode full --fix` cadence note in AGENTS.md Build & Dev (from d.2/d.3).
+29. ~~Add the "pipes mask gate exit codes" gotcha to AGENTS.md (from d.1).~~ routed — tracked in the living docs (harvest-verified)
+30. ~~Consider a weekly `buildflow --build-mode full --fix` cadence note in AGENTS.md Build & Dev (from d.2/d.3).~~ routed — tracked in the living docs (harvest-verified)
 
 ## g) Questions I can NOT figure out myself
 

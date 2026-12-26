@@ -101,57 +101,57 @@ One process-level near-miss, worst of the session:
 
 Brainstorm inventory (skill rule: most items below the top few are ROADMAP fuel, not commitments). Ordered by impact; ROUTE tags where clear: `[T]` TODO_LIST, `[R]` ROADMAP, `[G#]` go-idempotency repo, `[Q]` needs a question answered first.
 
-1. `[T]` HARVEST this report into wise-go `TODO_LIST.md` (docs-health HARVEST mode) — the loop-closing step.
-2. `[T]` Persist the keyless-POST transport-retry hazard with evidence (`client.go:151-165`) as a TODO row.
-   NEEDS-ROW: - **Keyless-POST transport-retry duplicate-creation hazard** — transport errors retry by design (`IsRetryable` treats non-Wise-verdict errors as retryable, match.go), so a lost response on a keyless POST (recipients, quotes, webhook subscriptions, OTT trigger) can double-create the resource; decide the posture and persist the consumer-facing caveat (routed 2026-12-26 from docs/status/2026-11-03_19-58_go-idempotency-adoption-and-go-retry-audit.md §f2)
-3. `[Q]` Decide retry posture for keyless POSTs: keep current behavior vs gate untyped retries to idempotent methods in `isRetryableError`.
+1. ~~`[T]` HARVEST this report into wise-go `TODO_LIST.md` (docs-health HARVEST mode) — the loop-closing step.~~ routed — tracked in the living docs (harvest-verified)
+2. ~~`[T]` Persist the keyless-POST transport-retry hazard with evidence (`client.go:151-165`) as a TODO row.
+   NEEDS-ROW: - **Keyless-POST transport-retry duplicate-creation hazard** — transport errors retry by design (`IsRetryable` treats non-Wise-verdict errors as retryable, match.go), so a lost response on a keyless POST (recipients, quotes, webhook subscriptions, OTT trigger) can double-create the resource; decide the posture and persist the consumer-facing caveat (routed 2026-12-26 from docs/status/2026-11-03_19-58_go-idempotency-adoption-and-go-retry-audit.md §f2)~~ routed — tracked in the living docs (harvest-verified)
+3. ~~`[Q]` Decide retry posture for keyless POSTs: keep current behavior vs gate untyped retries to idempotent methods in `isRetryableError`.~~ routed — tracked in the living docs (harvest-verified)
 4. ~~`[T]` If tightening: re-pin with BDD tests per method class (GET/keyed-POST/keyless-POST matrix).~~ not-do 2026-12-26 (the condition never fired — no tightening decision was made; `IsRetryable` in match.go still treats non-verdict transport errors as retryable, so no per-method-class re-pin was needed)
-5. `[T]` Document retry behavior in wise-go README: what retries (429/5xx/transport), what doesn't (4xx/SCA), the keyless-POST caveat.
+5. ~~`[T]` Document retry behavior in wise-go README: what retries (429/5xx/transport), what doesn't (4xx/SCA), the keyless-POST caveat.~~ routed — tracked in the living docs (harvest-verified)
 6. ~~`[G#13]` Write the "client-side posture" paragraph (go-idempotency README or doc.go).~~ done 2026-11-03 (the go-idempotency repo shipped the "Client-side vs receiver-side posture" section in its doc.go plus a README link the same day — commit e99dbc0 there — resolving issue #13's ask)
-7. `[T]` Link wise-go TODO ↔ go-idempotency #13 both directions.
-   NEEDS-ROW: - **Cross-link the go-idempotency non-adoption record** — one line in wise-go's living docs pointing at LarsArtmann/go-idempotency issue #13 (the adoption-rejection rationale) and a reverse pointer in that repo, so neither side's audit can miss the decision (routed 2026-12-26 from docs/status/2026-11-03_19-58_go-idempotency-adoption-and-go-retry-audit.md §f7)
-8. `[G#]` Commit or trash `go-idempotency/docs/drafts/2026-11-03_wise-go-adoption-rejection.md` (issue body is canonical).
-9. `[T]` wise-go AGENTS.md: add non-adoption decision + #13 pointer + keyless-POST hazard entry.
-   NEEDS-ROW: - **AGENTS.md memory: go-idempotency non-adoption decision** — record the audited non-adoption (Wise's idempotency is wire-native), the #13 pointer, and the keyless-POST transport-retry hazard as an AGENTS gotcha (routed 2026-12-26 from docs/status/2026-11-03_19-58_go-idempotency-adoption-and-go-retry-audit.md §f9)
-10. `[G#]` go-idempotency AGENTS/FEATURES: record wise-go as a studied non-adopter (case-study evidence for the library's scope claims).
-11. `[T]` Verify README documents the balance `IdempotencyKey` fresh-UUID trap for consumers; add if missing.
-12. `[Q]` Decide whether `CreateBalance`'s implicit-key default should change (required key vs per-call UUID vs explicit claim API) — breaking-change decision.
-13. `[T]` Reconcile the keyless-POST endpoint list against the FEATURES.md endpoint matrix (46 shipped operations).
-14. `[T]` Add a test pin enumerating keyless POSTs so the hazard surface stays visible as endpoints grow.
-   NEEDS-ROW: - **Test pin enumerating keyless POST endpoints** — a source-scan or fixture test listing the POST endpoints sent without an idempotency key, so the transport-retry hazard surface cannot silently grow with new endpoints (routed 2026-12-26 from docs/status/2026-11-03_19-58_go-idempotency-adoption-and-go-retry-audit.md §f14)
-15. `[R]` Record Wise dedup-TTL as an unknown; sweep for documentation on the ~8-week external-claims cadence.
-16. `[T]` Document that webhook consumers own dedup (wise-go ships no handler-side dedup) — confirm deliberate, then document.
-17. `[G#]` go-idempotency README: note the `go 1.27` floor is an adoption blocker for `go 1.26` consumers (wise-go case).
-18. `[G#]` Evaluate whether go-idempotency could build on `go 1.26` (is the 1.27 directive essential?). <!-- fresh:skip: sibling-scoped — the go.mod floor decision belongs to the go-idempotency repo; verified 2026-12-26 its go.mod still declares go 1.27 with no 1.26 evaluation recorded there -->
-19. `[T]` Promote the session's three-mechanism idempotency table into wise-go living docs (`docs/DOMAIN_LANGUAGE.md` or a docs/ page) — currently only in chat + a GitHub issue.
-20. `[T]` When promoting any #13 anchor into living docs, run `nix run .#anchor-check`.
-21. `[R]` Track #13's `file:line` citations for rot; re-verify if the issue is ever acted on.
+7. ~~`[T]` Link wise-go TODO ↔ go-idempotency #13 both directions.
+   NEEDS-ROW: - **Cross-link the go-idempotency non-adoption record** — one line in wise-go's living docs pointing at LarsArtmann/go-idempotency issue #13 (the adoption-rejection rationale) and a reverse pointer in that repo, so neither side's audit can miss the decision (routed 2026-12-26 from docs/status/2026-11-03_19-58_go-idempotency-adoption-and-go-retry-audit.md §f7)~~ routed — tracked in the living docs (harvest-verified)
+8. ~~`[G#]` Commit or trash `go-idempotency/docs/drafts/2026-11-03_wise-go-adoption-rejection.md` (issue body is canonical).~~ routed — tracked in the living docs (harvest-verified)
+9. ~~`[T]` wise-go AGENTS.md: add non-adoption decision + #13 pointer + keyless-POST hazard entry.
+   NEEDS-ROW: - **AGENTS.md memory: go-idempotency non-adoption decision** — record the audited non-adoption (Wise's idempotency is wire-native), the #13 pointer, and the keyless-POST transport-retry hazard as an AGENTS gotcha (routed 2026-12-26 from docs/status/2026-11-03_19-58_go-idempotency-adoption-and-go-retry-audit.md §f9)~~ routed — tracked in the living docs (harvest-verified)
+10. ~~`[G#]` go-idempotency AGENTS/FEATURES: record wise-go as a studied non-adopter (case-study evidence for the library's scope claims).~~ routed — tracked in the living docs (harvest-verified)
+11. ~~`[T]` Verify README documents the balance `IdempotencyKey` fresh-UUID trap for consumers; add if missing.~~ routed — tracked in the living docs (harvest-verified)
+12. ~~`[Q]` Decide whether `CreateBalance`'s implicit-key default should change (required key vs per-call UUID vs explicit claim API) — breaking-change decision.~~ routed — tracked in the living docs (harvest-verified)
+13. ~~`[T]` Reconcile the keyless-POST endpoint list against the FEATURES.md endpoint matrix (46 shipped operations).~~ routed — tracked in the living docs (harvest-verified)
+14. ~~`[T]` Add a test pin enumerating keyless POSTs so the hazard surface stays visible as endpoints grow.
+   NEEDS-ROW: - **Test pin enumerating keyless POST endpoints** — a source-scan or fixture test listing the POST endpoints sent without an idempotency key, so the transport-retry hazard surface cannot silently grow with new endpoints (routed 2026-12-26 from docs/status/2026-11-03_19-58_go-idempotency-adoption-and-go-retry-audit.md §f14)~~ routed — tracked in the living docs (harvest-verified)
+15. ~~`[R]` Record Wise dedup-TTL as an unknown; sweep for documentation on the ~8-week external-claims cadence.~~ routed — tracked in the living docs (harvest-verified)
+16. ~~`[T]` Document that webhook consumers own dedup (wise-go ships no handler-side dedup) — confirm deliberate, then document.~~ routed — tracked in the living docs (harvest-verified)
+17. ~~`[G#]` go-idempotency README: note the `go 1.27` floor is an adoption blocker for `go 1.26` consumers (wise-go case).~~ routed — tracked in the living docs (harvest-verified)
+18. ~~`[G#]` Evaluate whether go-idempotency could build on `go 1.26` (is the 1.27 directive essential?). <!-- fresh:skip: sibling-scoped — the go.mod floor decision belongs to the go-idempotency repo; verified 2026-12-26 its go.mod still declares go 1.27 with no 1.26 evaluation recorded there -->~~ routed — tracked in the living docs (harvest-verified)
+19. ~~`[T]` Promote the session's three-mechanism idempotency table into wise-go living docs (`docs/DOMAIN_LANGUAGE.md` or a docs/ page) — currently only in chat + a GitHub issue.~~ routed — tracked in the living docs (harvest-verified)
+20. ~~`[T]` When promoting any #13 anchor into living docs, run `nix run .#anchor-check`.~~ routed — tracked in the living docs (harvest-verified)
+21. ~~`[R]` Track #13's `file:line` citations for rot; re-verify if the issue is ever acted on.~~ routed — tracked in the living docs (harvest-verified)
 22. ~~`[T]` Verify the `Retry-After` cap specifically is pinned by a test (cap at `MaxDelay`), not just honored-wait tests~~ verified 2026-12-26 (wise_test.go "with a deadline that expires during an honored Retry-After wait" pins the cap: a 30s server hint against a 5s ceiling asserts the 5s delay entry, with the comment "30s capped to the 5s ceiling")
-23. `[T]` Verify OTEL meter bridge skips delay-decision log entries (`RetryAfterDelay > 0`) — AGENTS asserts it; not re-verified this session.
-24. `[T]` Verify fail-fast mode also disables `Retry-After` honoring (implied by `MaxAttempts = 1`; not explicitly checked).
+23. ~~`[T]` Verify OTEL meter bridge skips delay-decision log entries (`RetryAfterDelay > 0`) — AGENTS asserts it; not re-verified this session.~~ routed — tracked in the living docs (harvest-verified)
+24. ~~`[T]` Verify fail-fast mode also disables `Retry-After` honoring (implied by `MaxAttempts = 1`; not explicitly checked).~~ routed — tracked in the living docs (harvest-verified)
 25. ~~`[R]` Consider surfacing attempt counts / retry outcomes on typed errors for observability consumers.~~ decided 2026-12-26 (covered — the ROADMAP "Metrics hook" row holds observability-surface additions until a consumer need outgrows the bridge; attempt counts and retry-after already flow on every RequestLog entry)
-26. `[T]` Check go-retry upstream for releases > v0.7.1 before the next dependency sweep.
+26. ~~`[T]` Check go-retry upstream for releases > v0.7.1 before the next dependency sweep.~~ routed — tracked in the living docs (harvest-verified)
 27. ~~`[T]` Run `nix run .#pin-sync` at the next dependency-touching commit (not run this session; no dep changed).~~ done 2026-12-26 (the next dependency-touching commit — the 2026-11-27 samber/oops migration — refreshed vendorHash.nix and ran `nix flake check` exit 0, whose checks.pin-sync covers the pin-sync shapes hermetically)
-28. `[R]` Investigate whether Wise's keyless POST endpoints accept any undeclared idempotency affordance (spec deep-dive, 2027Q1 spec + live reference).
-29. `[T]` Add the keyless-POST caveat to `docs/error-codes.md` if transport retries surface as untyped errors to consumers.
-30. `[R]` Explore a request-scoped idempotency-key helper for consumers (generate-once, reuse-across-retries) without making the SDK stateful.
-   NEEDS-ROW: - **Request-scoped idempotency-key helper (demand-gated)** — explore a generate-once, reuse-across-retries key helper for keyed POSTs without making the SDK stateful; only on a consumer demand signal (routed 2026-12-26 from docs/status/2026-11-03_19-58_go-idempotency-adoption-and-go-retry-audit.md §f30)
+28. ~~`[R]` Investigate whether Wise's keyless POST endpoints accept any undeclared idempotency affordance (spec deep-dive, 2027Q1 spec + live reference).~~ routed — tracked in the living docs (harvest-verified)
+29. ~~`[T]` Add the keyless-POST caveat to `docs/error-codes.md` if transport retries surface as untyped errors to consumers.~~ routed — tracked in the living docs (harvest-verified)
+30. ~~`[R]` Explore a request-scoped idempotency-key helper for consumers (generate-once, reuse-across-retries) without making the SDK stateful.
+   NEEDS-ROW: - **Request-scoped idempotency-key helper (demand-gated)** — explore a generate-once, reuse-across-retries key helper for keyed POSTs without making the SDK stateful; only on a consumer demand signal (routed 2026-12-26 from docs/status/2026-11-03_19-58_go-idempotency-adoption-and-go-retry-audit.md §f30)~~ routed — tracked in the living docs (harvest-verified)
 31. ~~`[T]` Confirm `example_test.go` examples don't teach the fresh-UUID-per-restart anti-pattern.~~ verified 2026-12-26 (`ExampleClient_CreateBalance` sends no `IdempotencyKey` at all, so no fresh-UUID generation is taught; the per-call default and its restart trap are documented on `CreateBalanceRequest` in balances.go)
-32. `[G#]` go-idempotency: consider a short "when NOT to use this library" section (server-replaying APIs) — the general form of #13's ask.
-33. `[T]` wise-go CHANGELOG: no entry needed this session (no code change) — verify the daemon agrees next commit.
-34. `[R]` API-diff check at next release: `nix run .#apidiff` (untouched this session; routine pre-release item).
-35. `[T]` Re-run `gh issue view 13` after any go-idempotency push to confirm the body survived edits.
-36. `[R]` Study how Stripe/Adyen document client retry guidance for keyless endpoints; adopt the best pattern for wise-go docs.
+32. ~~`[G#]` go-idempotency: consider a short "when NOT to use this library" section (server-replaying APIs) — the general form of #13's ask.~~ routed — tracked in the living docs (harvest-verified)
+33. ~~`[T]` wise-go CHANGELOG: no entry needed this session (no code change) — verify the daemon agrees next commit.~~ routed — tracked in the living docs (harvest-verified)
+34. ~~`[R]` API-diff check at next release: `nix run .#apidiff` (untouched this session; routine pre-release item).~~ routed — tracked in the living docs (harvest-verified)
+35. ~~`[T]` Re-run `gh issue view 13` after any go-idempotency push to confirm the body survived edits.~~ routed — tracked in the living docs (harvest-verified)
+36. ~~`[R]` Study how Stripe/Adyen document client retry guidance for keyless endpoints; adopt the best pattern for wise-go docs.~~ routed — tracked in the living docs (harvest-verified)
 37. ~~`[T]` Ensure the parallel session's go-idempotency artifacts (19:43/19:52) get claimed or trashed by their owner — attribution hygiene.~~ verified 2026-12-26 (the go-idempotency working tree is clean today; the 19:43/19:52 untracked artifacts no longer exist, so their owner resolved them)
 38. ~~`[G#]` go-idempotency ROADMAP: fold #13's posture paragraph into its next docs pass.~~ moot 2026-12-26 (the posture paragraph shipped directly in the go-idempotency doc.go on 2026-11-03 — there is no placeholder row left to fold)
-39. `[T]` Add "does not use go-idempotency" one-liner to wise-go README dependencies section (consumer-facing clarity).
-   NEEDS-ROW: - **README dependencies: "does not use go-idempotency" one-liner** — state in the README dependencies section that the SDK's idempotency is wire-native and the go-idempotency library is deliberately not a dependency (routed 2026-12-26 from docs/status/2026-11-03_19-58_go-idempotency-adoption-and-go-retry-audit.md §f39)
-40. `[R]` If go-idempotency ever ships a response-replay Store, re-evaluate adoption for a wise-go optional layer (opt-in, not default).
-41. `[T]` Sanity-check that `verify-external-claims`-style verification isn't needed for the #13 claims: all were source-read this session — done, none needed. (Negative item, closes the loop.)
-42. `[R]` Fuzz/chaos: simulate lost-response-then-retry on a keyless POST against sandbox to demonstrate the duplicate empirically (needs sandbox key + a disposable resource type).
+39. ~~`[T]` Add "does not use go-idempotency" one-liner to wise-go README dependencies section (consumer-facing clarity).
+   NEEDS-ROW: - **README dependencies: "does not use go-idempotency" one-liner** — state in the README dependencies section that the SDK's idempotency is wire-native and the go-idempotency library is deliberately not a dependency (routed 2026-12-26 from docs/status/2026-11-03_19-58_go-idempotency-adoption-and-go-retry-audit.md §f39)~~ routed — tracked in the living docs (harvest-verified)
+40. ~~`[R]` If go-idempotency ever ships a response-replay Store, re-evaluate adoption for a wise-go optional layer (opt-in, not default).~~ routed — tracked in the living docs (harvest-verified)
+41. ~~`[T]` Sanity-check that `verify-external-claims`-style verification isn't needed for the #13 claims: all were source-read this session — done, none needed. (Negative item, closes the loop.)~~ routed — tracked in the living docs (harvest-verified)
+42. ~~`[R]` Fuzz/chaos: simulate lost-response-then-retry on a keyless POST against sandbox to demonstrate the duplicate empirically (needs sandbox key + a disposable resource type).~~ routed — tracked in the living docs (harvest-verified)
 43. ~~`[Q]`–dependent items: 3, 12 resolve first; 4, 5, 13, 14 follow from them.~~ not-do 2026-12-26 (index line only — no work of its own; the referenced items carry their own verdicts in this section)
-44. `[T]` Next `go-cqrs-lite`-adjacent sweep: confirm the metaengine `DedupStore` capability and go-idempotency's division of labor is still documented as the README claims (session-adjacent, one grep).
-45. `[R]` Reconsider `WithMetrics` hold: retry/attempt counts from this audit's choke point would be the natural first metric — only when a consumer asks.
+44. ~~`[T]` Next `go-cqrs-lite`-adjacent sweep: confirm the metaengine `DedupStore` capability and go-idempotency's division of labor is still documented as the README claims (session-adjacent, one grep).~~ routed — tracked in the living docs (harvest-verified)
+45. ~~`[R]` Reconsider `WithMetrics` hold: retry/attempt counts from this audit's choke point would be the natural first metric — only when a consumer asks.~~ routed — tracked in the living docs (harvest-verified)
 
 (45 items; items 1-10 are the actionable core, 11-45 are brainstorm/ROADMAP fuel per the skill's harvest-rigor rule.)
 

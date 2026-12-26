@@ -77,32 +77,32 @@ _(honest count: 24; the remaining slots would be padding)_
 **Unblocked, bounded (start here):**
 
 1. ~~ANNOTATE the 18:34 status report inline: §b1/§b2/§b3 resolved by this session (with the `5e7430b`/parity-check references) — docs-health ANNOTATE mode.~~ done — 18:34 report annotated inline 2026-10-16 (docs-health pass)
-2. File the BuildFlow display defects upstream after a verify-before-filing pass: (a) "9 tools unavailable" persists after installing the tools AND purging the result cache, while doctor and direct `-s` runs pass; (b) the findings counter that reports 27 statix warnings where `statix check .` shows 2 findings (rendered lines ≠ findings). **→ routed — TODO_LIST BuildFlow display-defects filing item (verify-before-filing)**
+2. ~~File the BuildFlow display defects upstream after a verify-before-filing pass: (a) "9 tools unavailable" persists after installing the tools AND purging the result cache, while doctor and direct `-s` runs pass; (b) the findings counter that reports 27 statix warnings where `statix check .` shows 2 findings (rendered lines ≠ findings). **→ routed — TODO_LIST BuildFlow display-defects filing item (verify-before-filing)**~~ routed — tracked in the living docs (harvest-verified)
 3. ~~Wire gitleaks into the recurring cadence: add `-s gitleaks` to the "full buildflow after infra-touching commits" note (or a dedicated periodic step) so secret scanning actually recurs.~~ done — gitleaks/codespell on-demand cadence added to the AGENTS full-buildflow bullet (2026-10-16)
-4. Add a minimal `.markdownlint.json` (MD013 off) so on-demand markdownlint runs are meaningful. **→ routed — TODO_LIST .markdownlint.json item**
-5. Single-source the coverage floor (flake.nix ↔ ci.yml read one value) — eliminate the split brain the new parity check currently only guards. **→ routed — TODO_LIST single-source-coverage-floor item**
-6. Cut a fresh benchstat baseline at the next release tag (current one lacks `BenchmarkParseWiseTimestamp`, carries a trailing junk line). **→ routed — TODO_LIST fresh-baseline-at-next-tag item**
+4. ~~Add a minimal `.markdownlint.json` (MD013 off) so on-demand markdownlint runs are meaningful. **→ routed — TODO_LIST .markdownlint.json item**~~ routed — tracked in the living docs (harvest-verified)
+5. ~~Single-source the coverage floor (flake.nix ↔ ci.yml read one value) — eliminate the split brain the new parity check currently only guards. **→ routed — TODO_LIST single-source-coverage-floor item**~~ routed — tracked in the living docs (harvest-verified)
+6. ~~Cut a fresh benchstat baseline at the next release tag (current one lacks `BenchmarkParseWiseTimestamp`, carries a trailing junk line). **→ routed — TODO_LIST fresh-baseline-at-next-tag item**~~ routed — tracked in the living docs (harvest-verified)
 7. ~~Add the one-sided-geomean caveat to `docs/bench/README.md`.~~ done — one-sided-geomean caveat in docs/bench/README.md
 8. ~~Record the fuzz-cache non-harvest decision (e.9) in AGENTS.md or the bench docs — one line, closes the question.~~ done — fuzz-cache non-harvest decision recorded in docs/bench/README.md (2026-10-16)
-9. Cross-repo (crush-config): the pipe-masking lesson generalizes fleet-wide — candidate for `references/lessons.md` alongside the already-carried go-retry drift, Ginkgo `-count>1`, and `gh --body-file -` lessons. **→ routed — ROADMAP crush-config lesson ideas (pipe-masking)**
-10. Consume the committed benchstat baseline in the next perf-touching PR (carried; README is now execution-verified). **→ routed — TODO_LIST P3 benchstat item (carried)**
+9. ~~Cross-repo (crush-config): the pipe-masking lesson generalizes fleet-wide — candidate for `references/lessons.md` alongside the already-carried go-retry drift, Ginkgo `-count>1`, and `gh --body-file -` lessons. **→ routed — ROADMAP crush-config lesson ideas (pipe-masking)**~~ routed — tracked in the living docs (harvest-verified)
+10. ~~Consume the committed benchstat baseline in the next perf-touching PR (carried; README is now execution-verified). **→ routed — TODO_LIST P3 benchstat item (carried)**~~ routed — tracked in the living docs (harvest-verified)
 
 **User-gated (one approval unblocks each):**
 
-11. Provide `WISE_SANDBOX_API_KEY` → runs the P1 live-verification pass, the OTT `2026Q3→2026Q4` probe+flip, and the P2 sandbox integration run.
-12. Approve the `v1.0.0` tag (audit green) — or direct the smaller v0.13.1/v0.14 cut first (apidiff from the last report still stands; this session added zero public API surface).
-13. Approve `gh workflow enable ci` — pushing is already moot (origin/master == HEAD); this un-freezes the coverage badge and gives the 92 floor its off-machine enforcer.
-14. Schedule a dedicated `nix flake update nixpkgs` session — clears the ≥22 vulnix toolchain advisories (incl. 7.5–8.6 high) at the cost of touching every derivation; wants its own verified window, not a drive-by.
-15. Set `CACHIX_AUTH_TOKEN` (CI cachix step stays continue-on-error until then).
-16. Set `ERRAUDIT_TOKEN`, then delete the two `continue-on-error`/`if` lines to make the erraudit gate blocking.
-17. Decide `RequestLog.RetryAfterDelay` freeze vs dedicated observer interface (P2 design).
+11. ~~Provide `WISE_SANDBOX_API_KEY` → runs the P1 live-verification pass, the OTT `2026Q3→2026Q4` probe+flip, and the P2 sandbox integration run.~~ routed — tracked in the living docs (harvest-verified)
+12. ~~Approve the `v1.0.0` tag (audit green) — or direct the smaller v0.13.1/v0.14 cut first (apidiff from the last report still stands; this session added zero public API surface).~~ routed — tracked in the living docs (harvest-verified)
+13. ~~Approve `gh workflow enable ci` — pushing is already moot (origin/master == HEAD); this un-freezes the coverage badge and gives the 92 floor its off-machine enforcer.~~ routed — tracked in the living docs (harvest-verified)
+14. ~~Schedule a dedicated `nix flake update nixpkgs` session — clears the ≥22 vulnix toolchain advisories (incl. 7.5–8.6 high) at the cost of touching every derivation; wants its own verified window, not a drive-by.~~ routed — tracked in the living docs (harvest-verified)
+15. ~~Set `CACHIX_AUTH_TOKEN` (CI cachix step stays continue-on-error until then).~~ routed — tracked in the living docs (harvest-verified)
+16. ~~Set `ERRAUDIT_TOKEN`, then delete the two `continue-on-error`/`if` lines to make the erraudit gate blocking.~~ routed — tracked in the living docs (harvest-verified)
+17. ~~Decide `RequestLog.RetryAfterDelay` freeze vs dedicated observer interface (P2 design).~~ routed — tracked in the living docs (harvest-verified)
 18. ~~Decide typed recipient `Details` vs map freeze (P2 design).~~ done 2026-10-31 — spike memo `docs/planning/2026-10-31_12-28_typed-details-spike.md`: keep the map (server-owned vocabulary); TODO_LIST row struck resolved
-19. Decide the darwin check matrix (pin nixpkgs-26.05-darwin input vs drop x86_64-darwin) (P3 decision).
+19. ~~Decide the darwin check matrix (pin nixpkgs-26.05-darwin input vs drop x86_64-darwin) (P3 decision).~~ routed — tracked in the living docs (harvest-verified)
 20. ~~Go 1.27 migration when its 4 unlock conditions land (plan exists; probe pending).~~ done 2026-12-01 — executed (TODO_LIST row struck resolved: module floor `go 1.27`, flake on `go_1_27`, govulncheck 0 findings)
-21. Cross-repo: resolve the `check-skill-fanout.sh` doc/path mismatch in crush-config. <!-- fresh:skip: sibling-scoped — crush-config repo owns that script -->
-22. Cross-repo: record the four fleet lessons (go-retry pin drift, Ginkgo `-count>1`, `gh issue create --body-file -`, pipe-masking) in crush-config `references/lessons.md`.
-23. Decide whether hunting the "9 unavailable" root cause in BuildFlow's source is worth a session, or whether the evidence-gathered upstream issue (item 2) suffices.
-24. IF baseline comparisons become routine: hermetic benchstat via a source-only flake input (md-go-validator pattern) instead of the manual `go install`.
+21. ~~Cross-repo: resolve the `check-skill-fanout.sh` doc/path mismatch in crush-config. <!-- fresh:skip: sibling-scoped — crush-config repo owns that script -->~~ routed — tracked in the living docs (harvest-verified)
+22. ~~Cross-repo: record the four fleet lessons (go-retry pin drift, Ginkgo `-count>1`, `gh issue create --body-file -`, pipe-masking) in crush-config `references/lessons.md`.~~ routed — tracked in the living docs (harvest-verified)
+23. ~~Decide whether hunting the "9 unavailable" root cause in BuildFlow's source is worth a session, or whether the evidence-gathered upstream issue (item 2) suffices.~~ routed — tracked in the living docs (harvest-verified)
+24. ~~IF baseline comparisons become routine: hermetic benchstat via a source-only flake input (md-go-validator pattern) instead of the manual `go install`.~~ routed — tracked in the living docs (harvest-verified)
 
 **Larger arcs (carried):** CI re-enable follow-ups (badge job's first push-back), Go 1.27 execution, quarterly API-version rollover probes with credentials.
 

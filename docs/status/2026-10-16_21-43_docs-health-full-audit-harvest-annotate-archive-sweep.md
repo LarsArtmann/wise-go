@@ -207,28 +207,28 @@ unexecuted (by design — routed, not done).
 2. ~~Same for `2026-10-07_06-07`.~~ done 2026-10-17 — archived: `docs/status/archived/2026-10-07_06-07_p3-quality-tooling-sweep-status.md`
 3. ~~Same for `2026-10-07_06-34` (partially marked already).~~ done 2026-10-17 — archived: `docs/status/archived/2026-10-07_06-34_p3-sweep-resume-defect-filing-lsp-rootcause-status.md`
 4. ~~Same for `2026-10-07_07-09`.~~ done 2026-10-17 — archived: `docs/status/archived/2026-10-07_07-09_p3-resume-execution-prerelease-green-status.md`
-5. Same for `2026-10-07_03-45` + `2026-10-07_04-20` (buildflow repair pair).
+5. ~~Same for `2026-10-07_03-45` + `2026-10-07_04-20` (buildflow repair pair).~~ routed — tracked in the living docs (harvest-verified)
 6. ~~Same for the two docs-health audit records (`05-14`, `07-51`) — their §f~~
 ~~   maximalist item closes when the tail above is done.~~ done 2026-10-17 — both archived: `docs/status/archived/2026-10-07_05-14_…` and `docs/status/archived/2026-10-07_07-51_…`
-7. Build `nix run .#anchor-check` + repo-wide anchor sweep (TODO P3).
-8. spec-drift hardening: extraction-floor guard, `PYTHONDONTWRITEBYTECODE`,
-   2027Q1 16-path FEATURES triage (TODO P3).
+7. ~~Build `nix run .#anchor-check` + repo-wide anchor sweep (TODO P3).~~ routed — tracked in the living docs (harvest-verified)
+8. ~~spec-drift hardening: extraction-floor guard, `PYTHONDONTWRITEBYTECODE`,
+   2027Q1 16-path FEATURES triage (TODO P3).~~ routed — tracked in the living docs (harvest-verified)
 9. ~~Persist negative-scenario tests for `pin_sync.py` + `spec_drift.py` (TODO P3).~~ done 2026-10-16 (commit `a576236`: `scripts/negative_fixtures.py` — pin-sync quartet + spec-drift quartet, wired as `checks.script-fixtures` in flake.nix)
-10. Add `.markdownlint.json` (MD013 off) (TODO P3).
-11. Single-source the coverage floor (TODO P3).
-12. Build the linter-allowlist check (TODO P3).
-13. Cut a fresh benchstat baseline at the v0.14.0 tag (TODO P3).
-14. File the two BuildFlow display defects upstream after verify-before-filing (TODO P3).
-15. Verify the parallel session's M10 lands completely (typed payloads + webhooks
-    count claims + CHANGELOG entry) and gate it.
-16. M12: README SCA/OTP endpoint matrix.
+10. ~~Add `.markdownlint.json` (MD013 off) (TODO P3).~~ routed — tracked in the living docs (harvest-verified)
+11. ~~Single-source the coverage floor (TODO P3).~~ routed — tracked in the living docs (harvest-verified)
+12. ~~Build the linter-allowlist check (TODO P3).~~ routed — tracked in the living docs (harvest-verified)
+13. ~~Cut a fresh benchstat baseline at the v0.14.0 tag (TODO P3).~~ routed — tracked in the living docs (harvest-verified)
+14. ~~File the two BuildFlow display defects upstream after verify-before-filing (TODO P3).~~ routed — tracked in the living docs (harvest-verified)
+15. ~~Verify the parallel session's M10 lands completely (typed payloads + webhooks
+    count claims + CHANGELOG entry) and gate it.~~ routed — tracked in the living docs (harvest-verified)
+16. ~~M12: README SCA/OTP endpoint matrix.~~ routed — tracked in the living docs (harvest-verified)
 17. ~~M14: env-gated live-smoke harness; M15: originator transfers.~~ done — originator (third-party) transfers shipped 2026-10-16 (FEATURES transfer matrix "complete: originator create + get shipped 2026-10-16"); env-gated live-smoke harness is the credentialed sandbox lane (`sandbox_live_test.go` + `sandbox-live.yml`, live 2026-10-17)
-18. Cut v0.14.0 (pre-release chain, tag, apidiff, proxy verify) — after M10+.
+18. ~~Cut v0.14.0 (pre-release chain, tag, apidiff, proxy verify) — after M10+.~~ routed — tracked in the living docs (harvest-verified)
 19. ~~Annotate the 19-59 architecture-understanding review as F-1/F-3 resolve.~~ done — the review is annotated inline (F-1 docs-half done 2026-10-16, F-3 done 2026-10-16, F-5 resolved `baba096`) and header-superseded on current-state claims by `docs/architecture-understanding/2026-10-31_09-33_samber-do-health-architecture-recheck.md`; F-1's code-half shipped 2026-10-31 (`VerifyCredentials`, TODO_LIST P3)
-20. Re-verify DOMAIN_LANGUAGE terms; re-audit the api-docs-study 215/51 counts
-    post-2027Q1; add a point-in-time note to the open-banking comparison.
-21. Cross-repo: pipe-masking + ps-before-gates lessons into crush-config
-    `references/lessons.md`; AGENTS.md size-reduction session.
+20. ~~Re-verify DOMAIN_LANGUAGE terms; re-audit the api-docs-study 215/51 counts
+    post-2027Q1; add a point-in-time note to the open-banking comparison.~~ routed — tracked in the living docs (harvest-verified)
+21. ~~Cross-repo: pipe-masking + ps-before-gates lessons into crush-config
+    `references/lessons.md`; AGENTS.md size-reduction session.~~ routed — tracked in the living docs (harvest-verified)
 
 ## g) Questions I can NOT figure out myself (3)
 

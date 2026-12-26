@@ -101,62 +101,62 @@ Nothing unrecoverable shipped. The honest fuck-up ledger, ranked:
 **Release/publish tail (quick):**
 
 1. ~~Verify pkg.go.dev rendered v0.16.0 (fetch the version page).~~ done 2026-12-26 (fetched pkg.go.dev/github.com/larsartmann/wise-go@v0.16.0: renders with "Published: Oct 17, 2026" and the full godoc index).
-2. bank-sync: push the pin-bump commits (user-gated — see g).
-3. Watch the parallel bank-sync session's `internal/server` refactor land green; rerun full bank-sync battery after.
+2. ~~bank-sync: push the pin-bump commits (user-gated — see g).~~ routed — tracked in the living docs (harvest-verified)
+3. ~~Watch the parallel bank-sync session's `internal/server` refactor land green; rerun full bank-sync battery after.~~ routed — tracked in the living docs (harvest-verified)
 4. ~~Re-measure local coverage with the new live tests; update the AGENTS gotcha number.~~ superseded — the coverage floor is single-sourced in ci.yml (CHANGELOG [0.15.0] "Coverage floor single-sourced"), AGENTS deliberately carries no coverage number to update, and the CI coverage-badge job (measurement basis documented in README) is the standing measurement.
-5. GitHub release: attach the release-notes file is done — confirm assets/body render (one look).
+5. ~~GitHub release: attach the release-notes file is done — confirm assets/body render (one look).~~ routed — tracked in the living docs (harvest-verified)
 
 **User-gated decisions (each one word):**
-6. CI enable (`gh workflow enable ci`) + first-run watch per `2026-10-17_ci-first-run-watch-package.md`.
-7. M8: one capped 30-min browser SCA attempt (assumptions 1+3) — else bank partials permanently.
-8. crush-config: push + home-manager activation (Q3).
-9. RetryAfterDelay freeze — re-label as "v1.0 checklist" item, not open work.
-10. Typed recipient `Details` (M16): freeze map at v1.0 + typed accessors later?
-11. Health code-half per memo D2 (`VerifyCredentials` additive?).
-12. Spec-drift gate posture per memo D3.
-13. Flake pinning strategy per memo D4.
-14. `BUILDFLOW_NO_RESULT_CACHE=1` standing default.
+6. ~~CI enable (`gh workflow enable ci`) + first-run watch per `2026-10-17_ci-first-run-watch-package.md`.~~ routed — tracked in the living docs (harvest-verified)
+7. ~~M8: one capped 30-min browser SCA attempt (assumptions 1+3) — else bank partials permanently.~~ routed — tracked in the living docs (harvest-verified)
+8. ~~crush-config: push + home-manager activation (Q3).~~ routed — tracked in the living docs (harvest-verified)
+9. ~~RetryAfterDelay freeze — re-label as "v1.0 checklist" item, not open work.~~ routed — tracked in the living docs (harvest-verified)
+10. ~~Typed recipient `Details` (M16): freeze map at v1.0 + typed accessors later?~~ routed — tracked in the living docs (harvest-verified)
+11. ~~Health code-half per memo D2 (`VerifyCredentials` additive?).~~ routed — tracked in the living docs (harvest-verified)
+12. ~~Spec-drift gate posture per memo D3.~~ routed — tracked in the living docs (harvest-verified)
+13. ~~Flake pinning strategy per memo D4.~~ routed — tracked in the living docs (harvest-verified)
+14. ~~`BUILDFLOW_NO_RESULT_CACHE=1` standing default.~~ routed — tracked in the living docs (harvest-verified)
 15. ~~darwin matrix decision per memo D5.~~ decided 2026-10-17 (D5 option b executed the same day: `go-standard.systems` 3-system list, `nix flake check --all-systems` exit 0; the x86_64-darwin drop is confirmed in the TODO_LIST decisions row "resolved 2026-10-31 ... (b) applied").
-16. CACHIX_AUTH_TOKEN secret → drop `continue-on-error`.
-17. ERRAUDIT_TOKEN secret → make erraudit job blocking.
+16. ~~CACHIX_AUTH_TOKEN secret → drop `continue-on-error`.~~ routed — tracked in the living docs (harvest-verified)
+17. ~~ERRAUDIT_TOKEN secret → make erraudit job blocking.~~ routed — tracked in the living docs (harvest-verified)
 
 **Quality gates & hygiene:**
 18. ~~Fresh full buildflow run (close M11 for real; triage per pre-dispositioned policy).~~ done 2026-10-31 (rebuilt binary `74a9212` + fresh `BUILDFLOW_NO_RESULT_CACHE=1 GOTOOLCHAIN=auto buildflow --fix --build-mode=full`; TODO_LIST struck rebuild and reconcile rows: buildflow-reported = 0).
-19. AGENTS.md prune part 2 to <30 KB (M13; carry-every-concept rule).
-20. OTT-quarter consistency test (split-brain killer, item e2).
-21. Add `-count=1` + sandbox-reset assumptions doc to live tests.
-22. Re-verify gitleaks/codespell configs still clean after today's doc additions.
+19. ~~AGENTS.md prune part 2 to <30 KB (M13; carry-every-concept rule).~~ routed — tracked in the living docs (harvest-verified)
+20. ~~OTT-quarter consistency test (split-brain killer, item e2).~~ routed — tracked in the living docs (harvest-verified)
+21. ~~Add `-count=1` + sandbox-reset assumptions doc to live tests.~~ routed — tracked in the living docs (harvest-verified)
+22. ~~Re-verify gitleaks/codespell configs still clean after today's doc additions.~~ routed — tracked in the living docs (harvest-verified)
 23. ~~art-dupl manual run (0 actionable expected) after touching sandbox_live_test.go.~~ resolved — superseded by later census runs with the file in tree: 27 groups on 2026-10-24, 0 actionable, all directive-accepted (AGENTS "art-dupl suppression is in-source directives" gotcha).
-24. `nix flake check --all-systems` after the D5 decision.
-25. Sweep /tmp harnesses: keep or trash (`wisebrowse`, `chromium-link`, `probebal`, expired `wise-ott.txt`). **→ routed to TODO_LIST, the "Sandbox assumptions 1+3" row** (the keep-or-trash browser-tooling call is that row's user-gated Q1 disposition; the /tmp state itself is already gone — ephemeral tmpfs, verified 2026-12-26).
+24. ~~`nix flake check --all-systems` after the D5 decision.~~ routed — tracked in the living docs (harvest-verified)
+25. ~~Sweep /tmp harnesses: keep or trash (`wisebrowse`, `chromium-link`, `probebal`, expired `wise-ott.txt`). **→ routed to TODO_LIST, the "Sandbox assumptions 1+3" row** (the keep-or-trash browser-tooling call is that row's user-gated Q1 disposition; the /tmp state itself is already gone — ephemeral tmpfs, verified 2026-12-26).~~ routed — TODO_LIST, "Sandbox assumptions 1+3"
 
 **Sandbox lane residuals:**
-26. If M8 approved: DOM probe with 20s timeout → login (`111111` 2FA) → statements view → fresh OTT → `retry` → assumptions 1+3 verdicts.
-27. Statement `details.type` census once SCA-cleared (assumption 3).
-28. COMPACT-vs-FLAT content diff once SCA-cleared (assumption 1).
-29. Probe the OTT surface again next quarter (2027Q1 canonicalization — tracked spec-refresh item).
-30. Consider an `Example` for the SCA challenge→OTT→retry flow in godoc (compile-only pattern exists).
+26. ~~If M8 approved: DOM probe with 20s timeout → login (`111111` 2FA) → statements view → fresh OTT → `retry` → assumptions 1+3 verdicts.~~ routed — tracked in the living docs (harvest-verified)
+27. ~~Statement `details.type` census once SCA-cleared (assumption 3).~~ routed — tracked in the living docs (harvest-verified)
+28. ~~COMPACT-vs-FLAT content diff once SCA-cleared (assumption 1).~~ routed — tracked in the living docs (harvest-verified)
+29. ~~Probe the OTT surface again next quarter (2027Q1 canonicalization — tracked spec-refresh item).~~ routed — tracked in the living docs (harvest-verified)
+30. ~~Consider an `Example` for the SCA challenge→OTT→retry flow in godoc (compile-only pattern exists).~~ routed — tracked in the living docs (harvest-verified)
 
 **Consumers:**
-31. bank-sync: after push, verify its daemon picks up v0.16.0 in its next sync log. **→ routed to TODO_LIST, the "Push bank-sync's v0.16.0 pin bump" row**
-32. bank-sync: point any future granular-code branching at `docs/error-codes.md` recipes (verdict recorded in its AGENTS/07).
-33. Re-run bank-sync e2e dashboard suite once `internal/server` refactor lands.
-34. Sweep other wise-go consumers (whoever pins <v0.14) — `whouses` census refresh.
+31. ~~bank-sync: after push, verify its daemon picks up v0.16.0 in its next sync log. **→ routed to TODO_LIST, the "Push bank-sync's v0.16.0 pin bump" row**~~ routed — TODO_LIST, "Push bank-sync's v0.16.0 pin bump"
+32. ~~bank-sync: point any future granular-code branching at `docs/error-codes.md` recipes (verdict recorded in its AGENTS/07).~~ routed — tracked in the living docs (harvest-verified)
+33. ~~Re-run bank-sync e2e dashboard suite once `internal/server` refactor lands.~~ routed — tracked in the living docs (harvest-verified)
+34. ~~Sweep other wise-go consumers (whoever pins <v0.14) — `whouses` census refresh.~~ routed — tracked in the living docs (harvest-verified)
 
 **Watchers/blocked:**
-35. Security window: nixpkgs go 1.26.9 (checklist pre-staged).
-36. Go 1.27 migration (4 unlock conditions; bank-sync already on 1.27.1 — cross-pollinate findings).
-37. benchstat consumption on first perf-touching PR (baseline committed).
-38. Coverage badge refresh verification post-CI-enable.
-39. BuildFlow issues #34/#35/#36 + md-go-validator #8/#11 — check for upstream movement.
+35. ~~Security window: nixpkgs go 1.26.9 (checklist pre-staged).~~ routed — tracked in the living docs (harvest-verified)
+36. ~~Go 1.27 migration (4 unlock conditions; bank-sync already on 1.27.1 — cross-pollinate findings).~~ routed — tracked in the living docs (harvest-verified)
+37. ~~benchstat consumption on first perf-touching PR (baseline committed).~~ routed — tracked in the living docs (harvest-verified)
+38. ~~Coverage badge refresh verification post-CI-enable.~~ routed — tracked in the living docs (harvest-verified)
+39. ~~BuildFlow issues #34/#35/#36 + md-go-validator #8/#11 — check for upstream movement.~~ routed — tracked in the living docs (harvest-verified)
 40. ~~pkg.go.dev v0.16.0 page (item 1, listed for the checklist).~~ duplicate — same item as 1 above; done 2026-12-26 (page renders).
 
 **Small polish:**
 41. ~~CONTRIBUTING: fold "tests-before-verdicts" into the verification ritual (e2 improvement #1).~~ done — CONTRIBUTING carries the "**Evidence discipline (tests before verdicts)**" section citing this exact incident (the 2026-10-17 assumption-#2 flip).
-42. Add the "provisional 403" lesson to the docs-health VERIFY checklist (already in AGENTS; make it procedural).
-43. Consider `wise.Version` bump helper or note in release ritual (README shows no hardcoded version — keep it that way; verify none crept in).
-44. Live-test log hygiene: assert OTT never in logs is covered by test — extend to `t.Logf` lines (currently none print it; pin that).
-45. TODO_LIST: prune struck items older than a release into CHANGELOG references (docs-health HARVEST pass).
+42. ~~Add the "provisional 403" lesson to the docs-health VERIFY checklist (already in AGENTS; make it procedural).~~ routed — tracked in the living docs (harvest-verified)
+43. ~~Consider `wise.Version` bump helper or note in release ritual (README shows no hardcoded version — keep it that way; verify none crept in).~~ routed — tracked in the living docs (harvest-verified)
+44. ~~Live-test log hygiene: assert OTT never in logs is covered by test — extend to `t.Logf` lines (currently none print it; pin that).~~ routed — tracked in the living docs (harvest-verified)
+45. ~~TODO_LIST: prune struck items older than a release into CHANGELOG references (docs-health HARVEST pass).~~ routed — tracked in the living docs (harvest-verified)
 
 ## g) Questions I cannot answer myself
 

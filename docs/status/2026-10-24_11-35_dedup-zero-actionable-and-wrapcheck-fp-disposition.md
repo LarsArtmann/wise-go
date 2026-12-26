@@ -64,26 +64,26 @@ the repo's canonical gate (`art-dupl -t 2 --type-aware` → 0 actionable).
 
 Session-derived first, then noticed-while-working (AGENTS-context). Honest count: 18 real items, not padded to 50 — padding violates the section-quality guide; the remainder of a 50-list would be restated AGENTS rows already living in TODO_LIST/ROADMAP.
 
-1. anchor_check.py: report func-decl AND doc-comment lines in "now at" failures (Quality, S, Medium).
-   NEEDS-ROW: - **anchor-check "now at": report the func-decl line alongside the doc-comment first-mention** — `locate_symbol` still returns the first mention when it precedes the declaration (scripts/anchor_check.py), so drift direction keeps being misread; report both lines in the failure message (routed 2026-12-26 from docs/status/2026-10-24_11-35_dedup-zero-actionable-and-wrapcheck-fp-disposition.md §f1)
-2. Pin golangci-lint in the flake devShell; document the bump procedure (Quality, S/M, High).
-3. Identify the wrapcheck first-red commit (bisect / older pinned golangci) (Quality, M, Medium).
-   NEEDS-ROW: - **Attribute the wrapcheck first-red commit** — bisect or run an older pinned golangci-lint against pre-2026-10-24 commits to establish when the `.WrapCorruption`/`.NewRejection` false positives first appeared (the ignore-sigs disposition is in place; the attribution never was) (routed 2026-12-26 from docs/status/2026-10-24_11-35_dedup-zero-actionable-and-wrapcheck-fp-disposition.md §f3)
-4. art-dupl upstream: add an --enforce-zero-actionable exit mode; makes the gate CI-parseable (Quality, M, Medium).
-5. Scratch hygiene: extend the session-start rc guard or a pre-commit hook to warn on root-level generated \*.html (Cleanup, S, Low).
-6. Conditional: if a sub--t 2 config is ever canonized, add both-sites directives for QuoteFee + UserAddress mirror pairs (Documentation, S, Low).
-7. Run docs-health HARVEST on this section (Documentation, S, Medium).
-8. Enable CI (`gh workflow enable ci` + first-run watch) — lint-red-on-master class ships silently while CI is off (Quality, M, High).
-9. FEATURES operation census re-sweep, due ~2026-12-16 (seasonal convention row) (Documentation, M, Medium).
-10. Recheck govulncheck stdlib advisory wave at the go 1.27 line (Quality, M, Medium).
-11. Apply decision memo D5: drop x86_64-darwin from flake systems (Cleanup, S, Low).
-12. Spec-refresh: 2027Q1 canonicalization of the OTT prefix (owned by the spec-refresh item) (Quality, M, Medium).
-13. Watch BuildFlow #65 (9 tools unavailable header) (upstream).
-14. Watch md-go-validator #11 (nested-fence extraction) (upstream).
-   NEEDS-ROW: - **Watch md-go-validator #11 (4-backtick fences hide inner go-fence blocks)** — upstream extractor fix, issue verified OPEN 2026-12-26 via gh; revisit docs-gates fence handling when it lands (routed 2026-12-26 from docs/status/2026-10-24_11-35_dedup-zero-actionable-and-wrapcheck-fp-disposition.md §f14)
-15. Consider `BUILDFLOW_NO_RESULT_CACHE=1` standing default for full runs here (BuildFlow #67 leak) (Quality, S, Low).
-16. Coverage badge frozen at 92.0 (local 93.7) — unfreezes with CI (item 8) (Quality, S, Low).
-17. Optional: pin RateLimitError context key-SET (not just per-key) to lock the delegation against key leakage (Quality, S, Low; current pins adequate).
+1. ~~anchor_check.py: report func-decl AND doc-comment lines in "now at" failures (Quality, S, Medium).
+   NEEDS-ROW: - **anchor-check "now at": report the func-decl line alongside the doc-comment first-mention** — `locate_symbol` still returns the first mention when it precedes the declaration (scripts/anchor_check.py), so drift direction keeps being misread; report both lines in the failure message (routed 2026-12-26 from docs/status/2026-10-24_11-35_dedup-zero-actionable-and-wrapcheck-fp-disposition.md §f1)~~ routed — tracked in the living docs (harvest-verified)
+2. ~~Pin golangci-lint in the flake devShell; document the bump procedure (Quality, S/M, High).~~ routed — tracked in the living docs (harvest-verified)
+3. ~~Identify the wrapcheck first-red commit (bisect / older pinned golangci) (Quality, M, Medium).
+   NEEDS-ROW: - **Attribute the wrapcheck first-red commit** — bisect or run an older pinned golangci-lint against pre-2026-10-24 commits to establish when the `.WrapCorruption`/`.NewRejection` false positives first appeared (the ignore-sigs disposition is in place; the attribution never was) (routed 2026-12-26 from docs/status/2026-10-24_11-35_dedup-zero-actionable-and-wrapcheck-fp-disposition.md §f3)~~ routed — tracked in the living docs (harvest-verified)
+4. ~~art-dupl upstream: add an --enforce-zero-actionable exit mode; makes the gate CI-parseable (Quality, M, Medium).~~ routed — tracked in the living docs (harvest-verified)
+5. ~~Scratch hygiene: extend the session-start rc guard or a pre-commit hook to warn on root-level generated \*.html (Cleanup, S, Low).~~ routed — tracked in the living docs (harvest-verified)
+6. ~~Conditional: if a sub--t 2 config is ever canonized, add both-sites directives for QuoteFee + UserAddress mirror pairs (Documentation, S, Low).~~ routed — tracked in the living docs (harvest-verified)
+7. ~~Run docs-health HARVEST on this section (Documentation, S, Medium).~~ routed — tracked in the living docs (harvest-verified)
+8. ~~Enable CI (`gh workflow enable ci` + first-run watch) — lint-red-on-master class ships silently while CI is off (Quality, M, High).~~ routed — tracked in the living docs (harvest-verified)
+9. ~~FEATURES operation census re-sweep, due ~2026-12-16 (seasonal convention row) (Documentation, M, Medium).~~ routed — tracked in the living docs (harvest-verified)
+10. ~~Recheck govulncheck stdlib advisory wave at the go 1.27 line (Quality, M, Medium).~~ routed — tracked in the living docs (harvest-verified)
+11. ~~Apply decision memo D5: drop x86_64-darwin from flake systems (Cleanup, S, Low).~~ routed — tracked in the living docs (harvest-verified)
+12. ~~Spec-refresh: 2027Q1 canonicalization of the OTT prefix (owned by the spec-refresh item) (Quality, M, Medium).~~ routed — tracked in the living docs (harvest-verified)
+13. ~~Watch BuildFlow #65 (9 tools unavailable header) (upstream).~~ routed — tracked in the living docs (harvest-verified)
+14. ~~Watch md-go-validator #11 (nested-fence extraction) (upstream).
+   NEEDS-ROW: - **Watch md-go-validator #11 (4-backtick fences hide inner go-fence blocks)** — upstream extractor fix, issue verified OPEN 2026-12-26 via gh; revisit docs-gates fence handling when it lands (routed 2026-12-26 from docs/status/2026-10-24_11-35_dedup-zero-actionable-and-wrapcheck-fp-disposition.md §f14)~~ routed — tracked in the living docs (harvest-verified)
+15. ~~Consider `BUILDFLOW_NO_RESULT_CACHE=1` standing default for full runs here (BuildFlow #67 leak) (Quality, S, Low).~~ routed — tracked in the living docs (harvest-verified)
+16. ~~Coverage badge frozen at 92.0 (local 93.7) — unfreezes with CI (item 8) (Quality, S, Low).~~ routed — tracked in the living docs (harvest-verified)
+17. ~~Optional: pin RateLimitError context key-SET (not just per-key) to lock the delegation against key leakage (Quality, S, Low; current pins adequate).~~ routed — tracked in the living docs (harvest-verified)
 18. ~~Confirm owner agrees no CHANGELOG entry is needed for this session (Documentation, S, Low).~~ moot 2026-12-26 (verified: no CHANGELOG entry exists for the 2026-10-24 session across the v0.17.0-v0.19.0 trains; four releases shipped with no owner correction, so the no-entry decision stands)
 
 ## g) Questions (tried, cannot answer myself)

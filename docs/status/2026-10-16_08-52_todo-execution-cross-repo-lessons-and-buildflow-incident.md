@@ -160,65 +160,65 @@ Everything user-gated, correctly untouched:
 **Unblocks (user input, from the TODO list):**
 
 1. ~~Provide `WISE_SANDBOX_API_KEY` (env or GH secret) — unblocks items 2–4.~~ done 2026-10-17 (key provisioned — `~/.secrets/wise-sandbox.key` per AGENTS sandbox-lane facts; credentialed lane live: `sandbox_live_test.go` + `sandbox-live.yml`, ROADMAP "Sandbox verification — SHIPPED (2026-10-17)")
-2. Run the sandbox live-verification pass (5 assumptions: statement
+2. ~~Run the sandbox live-verification pass (5 assumptions: statement
    COMPACT/FLAT, `X-idempotence-uuid`, `details.type` enum, `/v1/rates`
-   array shape, text/plain funding errors).
-3. Probe `GET /2026Q4/one-time-token/status`; flip `ottAPIVersion` if
-   non-404; `go test ./...`; commit.
-4. First recorded sandbox-live workflow run + CHANGELOG entry.
-5. Approve + tag `v1.0.0`. **→ routed to TODO_LIST, the "Lock the public API at v1.0" row**
-6. Decide `RequestLog.RetryAfterDelay` freeze (freeze shape vs observer
-   interface) — apidiff says it is the only compatible delta vs v0.12.0.
-7. Decide typed recipient `Details` (v1.0 freezes the map; typed accessors
-   later?).
-8. Set `CACHIX_AUTH_TOKEN` secret; confirm the `larsartmann` cache exists.
-9. Set `ERRAUDIT_TOKEN` secret; then delete the `continue-on-error`/`if`
-   guard lines in the erraudit CI job to make it blocking.
-10. Approve push + `gh workflow enable ci` + watch the first run (badge
-    unfreezes after).
+   array shape, text/plain funding errors).~~ routed — tracked in the living docs (harvest-verified)
+3. ~~Probe `GET /2026Q4/one-time-token/status`; flip `ottAPIVersion` if
+   non-404; `go test ./...`; commit.~~ routed — tracked in the living docs (harvest-verified)
+4. ~~First recorded sandbox-live workflow run + CHANGELOG entry.~~ routed — tracked in the living docs (harvest-verified)
+5. ~~Approve + tag `v1.0.0`. **→ routed to TODO_LIST, the "Lock the public API at v1.0" row**~~ routed — TODO_LIST, "Lock the public API at v1.0"
+6. ~~Decide `RequestLog.RetryAfterDelay` freeze (freeze shape vs observer
+   interface) — apidiff says it is the only compatible delta vs v0.12.0.~~ routed — tracked in the living docs (harvest-verified)
+7. ~~Decide typed recipient `Details` (v1.0 freezes the map; typed accessors
+   later?).~~ routed — tracked in the living docs (harvest-verified)
+8. ~~Set `CACHIX_AUTH_TOKEN` secret; confirm the `larsartmann` cache exists.~~ routed — tracked in the living docs (harvest-verified)
+9. ~~Set `ERRAUDIT_TOKEN` secret; then delete the `continue-on-error`/`if`
+   guard lines in the erraudit CI job to make it blocking.~~ routed — tracked in the living docs (harvest-verified)
+10. ~~Approve push + `gh workflow enable ci` + watch the first run (badge
+    unfreezes after).~~ routed — tracked in the living docs (harvest-verified)
 
 **Decisions / watches:**
 
-11. Decide nixpkgs-26.05-darwin pin vs dropping x86_64-darwin from the
-    check matrix.
-12. Re-probe `nix eval nixpkgs#go.version` periodically for Go 1.27
-    condition 1 (plan: `docs/planning/2026-10-07_go-1.27-migration-plan.md`).
-13. Track upstream fixes: BuildFlow #34/#35/#36, md-go-validator #8 (then
-    drop the source-only build override in wise-go's flake).
+11. ~~Decide nixpkgs-26.05-darwin pin vs dropping x86_64-darwin from the
+    check matrix.~~ routed — tracked in the living docs (harvest-verified)
+12. ~~Re-probe `nix eval nixpkgs#go.version` periodically for Go 1.27
+    condition 1 (plan: `docs/planning/2026-10-07_go-1.27-migration-plan.md`).~~ routed — tracked in the living docs (harvest-verified)
+13. ~~Track upstream fixes: BuildFlow #34/#35/#36, md-go-validator #8 (then
+    drop the source-only build override in wise-go's flake).~~ routed — tracked in the living docs (harvest-verified)
 
 **Unblocked quality work:**
 
-14. Deploy crush-config (home-manager activation) so the two new lessons +
+14. ~~Deploy crush-config (home-manager activation) so the two new lessons +
     `9eb3cab` reach the live fan-out; then re-verify through
-    `~/.config/crush/references/lessons.md`.
-15. Push crush-config master (4 commits ahead; user call).
+    `~/.config/crush/references/lessons.md`.~~ routed — tracked in the living docs (harvest-verified)
+15. ~~Push crush-config master (4 commits ahead; user call).~~ routed — tracked in the living docs (harvest-verified)
 16. ~~Review TODAY's buildflow run findings summary (it ran ~08:29–08:34;~~ **NOT-DO — NOT-DO — stale by now (the run was 2026-10-16 08:29-08:34; its kept hunks were reviewed hunk-by-hunk per a.5).**
     ~~warning-class = triage queue).~~
 17. ~~Add a recurrence note to the wise-go AGENTS buildflow-auto-configure~~ done — lll recurrence + allowlist-gate pointer added to the AGENTS buildflow gotcha (2026-10-16 docs-health pass)
     ~~gotcha: `lll` re-added 2026-10-16, reverted in `d8e28b5` — the class~~
     ~~recurs, consider the allowlist gate (item 18).~~
-18. Build a linter-allowlist check (enabled-linters set must match a pinned **→ routed — TODO_LIST linter-allowlist item**
-    list) to make the curated-`.golangci.yml` policy structural.
+18. ~~Build a linter-allowlist check (enabled-linters set must match a pinned **→ routed — TODO_LIST linter-allowlist item**
+    list) to make the curated-`.golangci.yml` policy structural.~~ routed — tracked in the living docs (harvest-verified)
 19. ~~Audit `git log 93601d1..HEAD` in full (daemon-committed `1cf83ab` /~~ done — in part — 1cf83ab/7c13bbb/d8e28b5 reviewed in-session (this report); 113d9f0 covered by the 21:09 session gates
     ~~`7c13bbb` / `d8e28b5` — verify each daemon commit contains exactly what~~
     ~~was reviewed; the AGENTS daemon-race gotcha demands it).~~
 20. ~~Run `nix flake check` once on wise-go after today's `flake.lock`~~ done — nix flake check ran green twice after the bump (2026-10-11 batteries; twice again 2026-10-16 by the spec-drift session)
     ~~nixpkgs bump (buildflow likely ran its own, but nobody verified from~~
     ~~here; also exercises `checks.pin-sync` hermetically).~~
-21. Fleet-wide rev↔go.mod drift sweep (from the 07-35 backlog: md-go, **→ routed — ROADMAP fleet pin-drift sweep raw idea**
+21. ~~Fleet-wide rev↔go.mod drift sweep (from the 07-35 backlog: md-go, **→ routed — ROADMAP fleet pin-drift sweep raw idea**
     go-output, dynamic-markdown-site, …) — the drift class was proven
-    fleet-wide; consider porting the pin-sync check pattern.
-22. Next perf-touching PR: install benchstat **→ routed — TODO_LIST P3 benchstat item**
+    fleet-wide; consider porting the pin-sync check pattern.~~ routed — tracked in the living docs (harvest-verified)
+22. ~~Next perf-touching PR: install benchstat **→ routed — TODO_LIST P3 benchstat item**
     (`go install golang.org/x/perf/cmd/benchstat@latest`, NOT in devShell)
-    and consume `docs/bench/2026-10-07_v0120_baseline.txt`.
+    and consume `docs/bench/2026-10-07_v0120_baseline.txt`.~~ routed — tracked in the living docs (harvest-verified)
 23. ~~Re-run the manual art-dupl pass~~ done — standing policy: the AGENTS art-dupl bullet already mandates manual re-run when touching cloned-adjacent code
     ~~(`/home/lars/go/bin/art-dupl -t 2 --type-aware .`) if any~~
     ~~cloned-adjacent code changes (baseline: 0 actionable, 16 groups).~~
-24. Consider a crush-config lesson for "check ps for live buildflow before **→ routed — ROADMAP crush-config lesson ideas**
-    running gates in daemon-managed repos" (improvement e.1).
-25. After CI re-enables: confirm the coverage-badge job rewrites README to **→ routed — TODO_LIST CI re-enable item covers the badge follow-up**
+24. ~~Consider a crush-config lesson for "check ps for live buildflow before **→ routed — ROADMAP crush-config lesson ideas**
+    running gates in daemon-managed repos" (improvement e.1).~~ routed — tracked in the living docs (harvest-verified)
+25. ~~After CI re-enables: confirm the coverage-badge job rewrites README to **→ routed — TODO_LIST CI re-enable item covers the badge follow-up**
     current coverage (frozen at last CI-measured value; local 92.8% vs
-    92.0 floor as of 2026-10-11).
+    92.0 floor as of 2026-10-11).~~ routed — tracked in the living docs (harvest-verified)
 
 ## g) QUESTIONS ONLY YOU CAN ANSWER (max 3)
 

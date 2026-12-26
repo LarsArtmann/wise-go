@@ -78,56 +78,56 @@ Nothing catastrophic — no data loss, no broken consumer, no reverted work. The
 
 ## f) Up to 50 things to get done next (brainstorm — impact-sorted, most are ROADMAP fuel)
 
-1. Fix/await the concurrent session's `docs/drafts/buildflow-*.md` snippets so `nix flake check` is green on master again (blocker for any tag).
+1. ~~Fix/await the concurrent session's `docs/drafts/buildflow-*.md` snippets so `nix flake check` is green on master again (blocker for any tag).~~ routed — tracked in the living docs (harvest-verified)
 2. ~~Run `nix run .#apidiff` — prove the error-surface change is additive-only vs v0.14.0.~~ done 2026-10-17 (the v0.15.0 cut ran the full pre-release chain with apidiff: it suggested the MINOR v0.15.0 — additive-only, no breaking deltas — docs/status/2026-10-17_05-33_v0150-release-train-execution-status.md M3/M26; the release notes state it outright: "Everything else is additive: `Details`, the sentinels, `HasCode`, the catalog constants, and the documentation"; commit `415cce4`, CHANGELOG [0.15.0] - 2026-10-17)
-3. Run `nix run .#spec-drift` and triage (known pre-existing `account-details` MISSING + any new drift).
-4. Add a CHANGELOG **Changed** entry: "HTTP 400 responses now surface `*BadRequestError` (was `*APIError`)" with a migration sentence.
-5. Cut v0.15.0: full pre-release chain → release notes (`docs/releases/`) → tag → push.
-6. Push wise-go master (after authorization) — execution commits + report.
-7. Push the SKILLS repo (`8fdac0f` flag-verification rows) after checking its remote/fork state. **→ routed to TODO_LIST, the "Error-system residue" row**
-8. Add the missing FEATURES rows: fuzz targets, conformance boundary test (Testing section).
-9. Matrix row: **403 with BOTH body codes and 2FA headers** — `isSCAChallenge` wins on headers; pin that `Details` still populate and `errors.Is(err, ErrForbidden)` matches through `*SCAChallengeError` (untested interplay, real consumer question).
-10. Matrix row: nil-headers input (vs empty-headers) explicit.
-11. Test the unreadable-body `checkError` branch keeps `Details` semantics coherent.
-12. Full scratch-module compile of all error snippets vs **v0.14.0** (close the M9 gap).
-13. Verify `erraudit tree` OUTPUT now lists all 15 sentinels (finish the partial verification).
-14. Investigate the transient golangci warning "unknown linters in //nolint directives: erraudit" (appeared mid-session, vanished later — find the directive).
+3. ~~Run `nix run .#spec-drift` and triage (known pre-existing `account-details` MISSING + any new drift).~~ routed — tracked in the living docs (harvest-verified)
+4. ~~Add a CHANGELOG **Changed** entry: "HTTP 400 responses now surface `*BadRequestError` (was `*APIError`)" with a migration sentence.~~ routed — tracked in the living docs (harvest-verified)
+5. ~~Cut v0.15.0: full pre-release chain → release notes (`docs/releases/`) → tag → push.~~ routed — tracked in the living docs (harvest-verified)
+6. ~~Push wise-go master (after authorization) — execution commits + report.~~ routed — tracked in the living docs (harvest-verified)
+7. ~~Push the SKILLS repo (`8fdac0f` flag-verification rows) after checking its remote/fork state. **→ routed to TODO_LIST, the "Error-system residue" row**~~ routed — TODO_LIST, "Error-system residue"
+8. ~~Add the missing FEATURES rows: fuzz targets, conformance boundary test (Testing section).~~ routed — tracked in the living docs (harvest-verified)
+9. ~~Matrix row: **403 with BOTH body codes and 2FA headers** — `isSCAChallenge` wins on headers; pin that `Details` still populate and `errors.Is(err, ErrForbidden)` matches through `*SCAChallengeError` (untested interplay, real consumer question).~~ routed — tracked in the living docs (harvest-verified)
+10. ~~Matrix row: nil-headers input (vs empty-headers) explicit.~~ routed — tracked in the living docs (harvest-verified)
+11. ~~Test the unreadable-body `checkError` branch keeps `Details` semantics coherent.~~ routed — tracked in the living docs (harvest-verified)
+12. ~~Full scratch-module compile of all error snippets vs **v0.14.0** (close the M9 gap).~~ routed — tracked in the living docs (harvest-verified)
+13. ~~Verify `erraudit tree` OUTPUT now lists all 15 sentinels (finish the partial verification).~~ routed — tracked in the living docs (harvest-verified)
+14. ~~Investigate the transient golangci warning "unknown linters in //nolint directives: erraudit" (appeared mid-session, vanished later — find the directive).~~ routed — tracked in the living docs (harvest-verified)
 15. ~~Investigate the `go.sum` -9 lines in `58b5f90` (confirm concurrent tidy, no lost deps).~~ verified 2026-12-26 (`git show 58b5f90 -- go.sum`: all 9 removed lines are stale secondary `/go.mod h1:` checksums — readline, swag/jsonname, protobuf v1.5.0, demangle, objx, goldmark, x/crypto v0.57.0, x/telemetry, x/term v0.46.0 — classic tidy leftovers; go.mod untouched in that commit, no module-content hashes lost; every release since built and shipped green, v0.15.0→v0.19.0)
-16. bank-sync: point the consumer at the recipe; sweep its `AsType`-only handling when it bumps pins (cross-repo task).
-17. Decide the open erraudit question: adopt any of the verified-clean extra flags into the canonical gate, or keep `--type-aware --enforce-coded-errors` (my recommendation: keep).
-18. 60 s+ fuzz soak; wire `go test -fuzz` seeds into CI when CI returns.
-19. Expand fuzz corpus with real-world-shaped Wise envelopes (anonymized) under `testdata/fuzz/`.
-20. README ToC: link the new "Consumer recipe" subsection.
-21. `docs/error-codes.md`: add per-endpoint code-frequency notes after live observation.
+16. ~~bank-sync: point the consumer at the recipe; sweep its `AsType`-only handling when it bumps pins (cross-repo task).~~ routed — tracked in the living docs (harvest-verified)
+17. ~~Decide the open erraudit question: adopt any of the verified-clean extra flags into the canonical gate, or keep `--type-aware --enforce-coded-errors` (my recommendation: keep).~~ routed — tracked in the living docs (harvest-verified)
+18. ~~60 s+ fuzz soak; wire `go test -fuzz` seeds into CI when CI returns.~~ routed — tracked in the living docs (harvest-verified)
+19. ~~Expand fuzz corpus with real-world-shaped Wise envelopes (anonymized) under `testdata/fuzz/`.~~ routed — tracked in the living docs (harvest-verified)
+20. ~~README ToC: link the new "Consumer recipe" subsection.~~ routed — tracked in the living docs (harvest-verified)
+21. ~~`docs/error-codes.md`: add per-endpoint code-frequency notes after live observation.~~ routed — tracked in the living docs (harvest-verified)
 22. ~~FEATURES: consider a `wise_code` row in the observability/logging area if one exists.~~ not-do (moot) 2026-12-26 (FEATURES.md has no observability/logging section — its sections are endpoint coverage + Client core / Transaction / Activity feed / Balance filtering / Error handling / Type system / Wire format / Webhook behavior / Build & tooling / Documentation / Deferred architecture; the granular-code context key is already carried by the Error-handling matrix row "first granular code", errors.go:280/345)
-23. Add an `ExampleClient_...`-attached error example per resource group (M10 leftovers: per-sentinel examples exist; per-resource error examples don't).
-24. anchor-check: add a symbol anchor inside `docs/error-codes.md` to prove top-level docs anchors work there (gate currently verifies links only for it).
+23. ~~Add an `ExampleClient_...`-attached error example per resource group (M10 leftovers: per-sentinel examples exist; per-resource error examples don't).~~ routed — tracked in the living docs (harvest-verified)
+24. ~~anchor-check: add a symbol anchor inside `docs/error-codes.md` to prove top-level docs anchors work there (gate currently verifies links only for it).~~ routed — tracked in the living docs (harvest-verified)
 25. ~~Record `Unwrap()`-on-subtypes as DECLINED (symmetry rationale) in AGENTS so nobody "completes" it later.~~ superseded — the decision inverted: Unwrap() was IMPLEMENTED instead of declined, because `errors.AsType` does not descend into embedded fields without it (v0.15.0-train M2 discovery, 2026-10-17); every subtype now unwraps to its embedded APIError (match.go, landed 2026-12-01), recorded in AGENTS.md ("Every subtype unwraps to its embedded `APIError`") and pinned by TestTypedErrorsUnwrapToAPIError (match_test.go) + the FEATURES Error-handling row "Subtypes unwrap to `APIError` — FULLY_FUNCTIONAL"
-26. Record `HasAnyCode([]WiseErrorCode)` as YAGNI-declined (or add it if bank-sync asks).
-27. AGENTS: cross-ref from the SCA gotcha to the matrix row proving SCA errors never carry granular codes.
-28. Extend the anchor/claims gate idea to _count_ claims about sentinels/codes (e.g. "11 wave-1" is asserted in 4 places — one grep gate could pin them all).
-29. Consider promoting the scratch-module snippet compile into a repeatable `nix run .#snippet-compile` app (identifier-level gate beyond md-go-validator's parse).
-30. Coverage: measure and record the error-surface coverage % (flake floor held, but the number isn't written down anywhere).
-31. When CI is re-enabled: add the fuzz seed-corpus run + `erraudit tree` output check to the workflow.
-32. Evidence the allowlist gate works: find the flake-log window where `checks.linter-allowlist` was RED while `lll` was re-added (23:16–23:2x) and cite it in AGENTS.
+26. ~~Record `HasAnyCode([]WiseErrorCode)` as YAGNI-declined (or add it if bank-sync asks).~~ routed — tracked in the living docs (harvest-verified)
+27. ~~AGENTS: cross-ref from the SCA gotcha to the matrix row proving SCA errors never carry granular codes.~~ routed — tracked in the living docs (harvest-verified)
+28. ~~Extend the anchor/claims gate idea to _count_ claims about sentinels/codes (e.g. "11 wave-1" is asserted in 4 places — one grep gate could pin them all).~~ routed — tracked in the living docs (harvest-verified)
+29. ~~Consider promoting the scratch-module snippet compile into a repeatable `nix run .#snippet-compile` app (identifier-level gate beyond md-go-validator's parse).~~ routed — tracked in the living docs (harvest-verified)
+30. ~~Coverage: measure and record the error-surface coverage % (flake floor held, but the number isn't written down anywhere).~~ routed — tracked in the living docs (harvest-verified)
+31. ~~When CI is re-enabled: add the fuzz seed-corpus run + `erraudit tree` output check to the workflow.~~ routed — tracked in the living docs (harvest-verified)
+32. ~~Evidence the allowlist gate works: find the flake-log window where `checks.linter-allowlist` was RED while `lll` was re-added (23:16–23:2x) and cite it in AGENTS.~~ routed — tracked in the living docs (harvest-verified)
 33. ~~Annotate the 22:16 erraudit-triage status report with tonight's resolutions (docs-health ANNOTATE mode).~~ done — docs/status/2026-10-16_22-16_erraudit-enforcement-triage.md now carries item-by-item struck verdicts (§f: "superseded 2026-12-01 — `generic_return` left the enforcement path entirely", "verified 2026-12-01 — the canonical invocation `erraudit lint ./... --type-aware --enforce-coded-errors --enforce-samber-oops` exits 0 with zero findings", "moot 2026-12-01 — enforcement posture settled at three flags"), citing the canonical gate this enforcement triage produced
-34. Open-user-asks doc: resolve question #3 (sentinel export) as done — it was answered by the execution. **→ routed to TODO_LIST, the "Error-system residue" row**
-35. Review the daemon-authored commits of this window and rewrite any whose message misrepresents content (amend only if safe with the daemon racing).
-36. `classifyAPIError`: consider table-driven status mapping if the switch grows again (currently fine at 7 cases — YAGNI note).
-37. Godoc: link `WiseErrorCode` ↔ `docs/error-codes.md` via `[WiseErrorCode]`-style refs in README for pkg.go.dev rendering.
-38. Check pkg.go.dev rendering of the new docs after the next release (the `[APIError.Details]` ref style).
-39. Matrix: add a `422 multi-error` assertion on `Message` join order (matrix asserts Details order implicitly; Message order explicitly only in captures test).
-40. Fuzz `checkError` (header-driven paths: Retry-After parsing under hostile headers) — the header parser is unfuzzed.
-41. Consider fuzzing `formatWiseTimestamp`'s inverse (parseWiseTimestamp) — different file, same hostile-input class.
-42. Sanity: confirm `wise.WiseErrorCode` zero value ("") never matches a sentinel via `HasCode("")` (add a one-line negative assert).
-43. README: the AsType chain prints `auth.Message` etc. — consider adding `Details` printing to the first snippet for symmetry with the guide.
-44. Evaluate `errors.Is` performance on long wrap chains (10-deep) — one bench to kill the question forever.
-45. docs: mention that `Details` preserves wire ORDER (bank-sync may rely on first-code primacy) — it's in godoc; mirror in error-codes.md.
-46. Sweep other LarsArtmann repos for `fmt.Sprintf("%s: %s", code, message)` string-matching of Wise errors that can now migrate to `HasCode`.
-47. AGENTS gotcha: document that `tree` lists only flat sentinels (it does NOT show the full lint surface) — prevents the next "this can't be all" moment.
-48. Plan the v0.15.0 release-notes "highlights" section around the three consumer-facing wins (Details/Is/HasCode, BadRequest, wise_code).
-49. Revisit wave-2 if bank-sync or any consumer names a concrete code they branch on (the recorded reversal procedure).
-50. After next release: verify proxy/pkg.go.dev propagation per the release skill checklist.
+34. ~~Open-user-asks doc: resolve question #3 (sentinel export) as done — it was answered by the execution. **→ routed to TODO_LIST, the "Error-system residue" row**~~ routed — TODO_LIST, "Error-system residue"
+35. ~~Review the daemon-authored commits of this window and rewrite any whose message misrepresents content (amend only if safe with the daemon racing).~~ routed — tracked in the living docs (harvest-verified)
+36. ~~`classifyAPIError`: consider table-driven status mapping if the switch grows again (currently fine at 7 cases — YAGNI note).~~ routed — tracked in the living docs (harvest-verified)
+37. ~~Godoc: link `WiseErrorCode` ↔ `docs/error-codes.md` via `[WiseErrorCode]`-style refs in README for pkg.go.dev rendering.~~ routed — tracked in the living docs (harvest-verified)
+38. ~~Check pkg.go.dev rendering of the new docs after the next release (the `[APIError.Details]` ref style).~~ routed — tracked in the living docs (harvest-verified)
+39. ~~Matrix: add a `422 multi-error` assertion on `Message` join order (matrix asserts Details order implicitly; Message order explicitly only in captures test).~~ routed — tracked in the living docs (harvest-verified)
+40. ~~Fuzz `checkError` (header-driven paths: Retry-After parsing under hostile headers) — the header parser is unfuzzed.~~ routed — tracked in the living docs (harvest-verified)
+41. ~~Consider fuzzing `formatWiseTimestamp`'s inverse (parseWiseTimestamp) — different file, same hostile-input class.~~ routed — tracked in the living docs (harvest-verified)
+42. ~~Sanity: confirm `wise.WiseErrorCode` zero value ("") never matches a sentinel via `HasCode("")` (add a one-line negative assert).~~ routed — tracked in the living docs (harvest-verified)
+43. ~~README: the AsType chain prints `auth.Message` etc. — consider adding `Details` printing to the first snippet for symmetry with the guide.~~ routed — tracked in the living docs (harvest-verified)
+44. ~~Evaluate `errors.Is` performance on long wrap chains (10-deep) — one bench to kill the question forever.~~ routed — tracked in the living docs (harvest-verified)
+45. ~~docs: mention that `Details` preserves wire ORDER (bank-sync may rely on first-code primacy) — it's in godoc; mirror in error-codes.md.~~ routed — tracked in the living docs (harvest-verified)
+46. ~~Sweep other LarsArtmann repos for `fmt.Sprintf("%s: %s", code, message)` string-matching of Wise errors that can now migrate to `HasCode`.~~ routed — tracked in the living docs (harvest-verified)
+47. ~~AGENTS gotcha: document that `tree` lists only flat sentinels (it does NOT show the full lint surface) — prevents the next "this can't be all" moment.~~ routed — tracked in the living docs (harvest-verified)
+48. ~~Plan the v0.15.0 release-notes "highlights" section around the three consumer-facing wins (Details/Is/HasCode, BadRequest, wise_code).~~ routed — tracked in the living docs (harvest-verified)
+49. ~~Revisit wave-2 if bank-sync or any consumer names a concrete code they branch on (the recorded reversal procedure).~~ routed — tracked in the living docs (harvest-verified)
+50. ~~After next release: verify proxy/pkg.go.dev propagation per the release skill checklist.~~ routed — tracked in the living docs (harvest-verified)
 
 ## g) Questions I cannot answer myself
 

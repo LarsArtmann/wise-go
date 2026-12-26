@@ -98,56 +98,56 @@
 
 ## f) Up to 50 things we should get done next (impact-ordered; ⏳ = user-gated; 🔁 = carry-over)
 
-1. ⏳ **Enable CI** — `gh workflow enable ci -R LarsArtmann/wise-go`; triage runbook + badge checklist + art-dupl promotion criteria are in the watch package; watch the 9-job first run; unfreeze the coverage badge.
-2. ⏳ **Tag v1.0.0** — audit green, apidiff minor-only, lineage through v0.15.0; `nix run .#pre-release -- --shuffle` → tag → release → proxy verify. Ideal companion: CI's first green run.
-3. ⏳ **Security-window execution** — when locked nixpkgs ships 1.26.9: click through `docs/planning/2026-10-17_security-window-checklist.md`; clears all 9 stdlib vulns + shrinks vulnix.
-4. ⏳ **Ratify or revert the autonomous calls** — Discussions enable (server-side), D5 darwin drop (committed), M22 banner-grade resolution (docs). §g-3.
-5. ⏳ **Decisions D2–D6** — Health code-half, spec-drift posture, pinning strategy, cache default; memos with recommendations exist; one word each.
-6. ⏳ **Sandbox-key lane** — 5-assumption pass, OTT Q4 probe/flip, first recorded live run, credentialed tests.
+1. ~~⏳ **Enable CI** — `gh workflow enable ci -R LarsArtmann/wise-go`; triage runbook + badge checklist + art-dupl promotion criteria are in the watch package; watch the 9-job first run; unfreeze the coverage badge.~~ routed — tracked in the living docs (harvest-verified)
+2. ~~⏳ **Tag v1.0.0** — audit green, apidiff minor-only, lineage through v0.15.0; `nix run .#pre-release -- --shuffle` → tag → release → proxy verify. Ideal companion: CI's first green run.~~ routed — tracked in the living docs (harvest-verified)
+3. ~~⏳ **Security-window execution** — when locked nixpkgs ships 1.26.9: click through `docs/planning/2026-10-17_security-window-checklist.md`; clears all 9 stdlib vulns + shrinks vulnix.~~ routed — tracked in the living docs (harvest-verified)
+4. ~~⏳ **Ratify or revert the autonomous calls** — Discussions enable (server-side), D5 darwin drop (committed), M22 banner-grade resolution (docs). §g-3.~~ routed — tracked in the living docs (harvest-verified)
+5. ~~⏳ **Decisions D2–D6** — Health code-half, spec-drift posture, pinning strategy, cache default; memos with recommendations exist; one word each.~~ routed — tracked in the living docs (harvest-verified)
+6. ~~⏳ **Sandbox-key lane** — 5-assumption pass, OTT Q4 probe/flip, first recorded live run, credentialed tests.~~ routed — tracked in the living docs (harvest-verified)
 7. ~~⏳ **§g.2 carry-over — TODO P1/P2 composition ruling** (untouched three sessions).~~ moot — the key-gated rows the ruling concerned were resolved by the v0.16.0 sandbox ship (ROADMAP "Sandbox verification — SHIPPED (2026-10-17)"), and TODO_LIST now carries the user-gated-vs-executable split the ruling asked about (P2 "User-gated").
-8. **Scrub the five historical release bodies (v0.10–v0.14)** of the meta header if you want history clean — one `gh release edit` each; files optional (frozen-at-tag convention).
+8. ~~**Scrub the five historical release bodies (v0.10–v0.14)** of the meta header if you want history clean — one `gh release edit` each; files optional (frozen-at-tag convention).~~ routed — tracked in the living docs (harvest-verified)
 9. ~~**AGENTS second compression pass** — 47.4 → <30 KB; run the cross-doc contradiction sweep in the same pass.~~ resolved 2026-10-31 — prune part 3 (full-rewrite pass) landed 56,812 → 40,634 bytes with the <30 KB target retired as unreachable-without-loss (TODO_LIST struck prune row) and the placement/contradiction audit re-verified during the rewrite.
-10. **Wire `spec_drift_parity.py` into `checks.script-fixtures`** so extractor drift cannot land silently.
-11. **First CI-run follow-through** (after #1): badge verification, cachix/erraudit disposition once secrets exist, art-dupl blocking promotion per criteria.
-12. **Bank-sync pin bump to v0.15.0 + sentinel-idiom sweep** (their repo); host redeploy = ask #3. **→ routed to TODO_LIST, the "Push bank-sync's v0.16.0 pin bump" row**
+10. ~~**Wire `spec_drift_parity.py` into `checks.script-fixtures`** so extractor drift cannot land silently.~~ routed — tracked in the living docs (harvest-verified)
+11. ~~**First CI-run follow-through** (after #1): badge verification, cachix/erraudit disposition once secrets exist, art-dupl blocking promotion per criteria.~~ routed — tracked in the living docs (harvest-verified)
+12. ~~**Bank-sync pin bump to v0.15.0 + sentinel-idiom sweep** (their repo); host redeploy = ask #3. **→ routed to TODO_LIST, the "Push bank-sync's v0.16.0 pin bump" row**~~ routed — TODO_LIST, "Push bank-sync's v0.16.0 pin bump"
 13. ~~**Name the two new art-dupl groups** — replace the inferred attribution with per-group evidence.~~ moot — the inferred "+2 catalog/matrix" attribution sentence no longer exists in living docs; AGENTS records dated directive-accepted counts (27 groups 2026-10-24, all accepted) and the TODO art-dupl item was narrowed 2026-12-01.
-14. **Full buildflow re-run** to re-satisfy the infra-touching rule after the D5 flake commit (flake check + `--all-systems` already green; expect nothing new).
-15. **Embed the breaking-migration table in future release bodies** (or decide the link-out is the standing format) — v0.15.0 links out.
-16. **Fuzz-smoke full-loop local dry-run** (all 9 targets through the job's script) before CI's first run.
-17. **md-go-validator#11 follow-through** — when the fence fix lands upstream, bump the source-only input, re-gate, un-`skip-validate` the draft demo.
-18. **BuildFlow #64/#66/#67 + branching-flow #15/#16 consumer bundle** — one tracking row with the exact un-skip steps when each lands (currently spread across `.buildflow.yml` comments).
-19. **Changelog hygiene at the next cut** — `[Unreleased]` already carries the Quote-fields + money-guard bullets; they ride the next minor or fold into v1.0.0's notes.
-20. **CI coverage-badge claims sweep** — when the badge unfreezes, verify no living doc cites stale percentages as current (count-claims don't cover the badge number).
-21. **Quarterly FEATURES external-claims re-sweep** — the 215-operation census dates 2026-09-16; January is in-window.
-22. **Fleet pin-drift sweep** — port `checks.pin-sync` to sibling flakes.
-23. **Document `--extractor regex` as the parity reference** where the script is documented (one sentence), and set a review date for deleting the legacy path.
-24. **BDD pass over the error surface?** — a black-box `Describe("Error surface")` mirroring `TestErrorSurfaceMappingMatrix`; weigh against duplication first.
-25. **`pricingConfiguration` on Quote** — stays unparsed until a consumer needs it; revisit on demand.
+14. ~~**Full buildflow re-run** to re-satisfy the infra-touching rule after the D5 flake commit (flake check + `--all-systems` already green; expect nothing new).~~ routed — tracked in the living docs (harvest-verified)
+15. ~~**Embed the breaking-migration table in future release bodies** (or decide the link-out is the standing format) — v0.15.0 links out.~~ routed — tracked in the living docs (harvest-verified)
+16. ~~**Fuzz-smoke full-loop local dry-run** (all 9 targets through the job's script) before CI's first run.~~ routed — tracked in the living docs (harvest-verified)
+17. ~~**md-go-validator#11 follow-through** — when the fence fix lands upstream, bump the source-only input, re-gate, un-`skip-validate` the draft demo.~~ routed — tracked in the living docs (harvest-verified)
+18. ~~**BuildFlow #64/#66/#67 + branching-flow #15/#16 consumer bundle** — one tracking row with the exact un-skip steps when each lands (currently spread across `.buildflow.yml` comments).~~ routed — tracked in the living docs (harvest-verified)
+19. ~~**Changelog hygiene at the next cut** — `[Unreleased]` already carries the Quote-fields + money-guard bullets; they ride the next minor or fold into v1.0.0's notes.~~ routed — tracked in the living docs (harvest-verified)
+20. ~~**CI coverage-badge claims sweep** — when the badge unfreezes, verify no living doc cites stale percentages as current (count-claims don't cover the badge number).~~ routed — tracked in the living docs (harvest-verified)
+21. ~~**Quarterly FEATURES external-claims re-sweep** — the 215-operation census dates 2026-09-16; January is in-window.~~ routed — tracked in the living docs (harvest-verified)
+22. ~~**Fleet pin-drift sweep** — port `checks.pin-sync` to sibling flakes.~~ routed — tracked in the living docs (harvest-verified)
+23. ~~**Document `--extractor regex` as the parity reference** where the script is documented (one sentence), and set a review date for deleting the legacy path.~~ routed — tracked in the living docs (harvest-verified)
+24. ~~**BDD pass over the error surface?** — a black-box `Describe("Error surface")` mirroring `TestErrorSurfaceMappingMatrix`; weigh against duplication first.~~ routed — tracked in the living docs (harvest-verified)
+25. ~~**`pricingConfiguration` on Quote** — stays unparsed until a consumer needs it; revisit on demand.~~ routed — tracked in the living docs (harvest-verified)
 26. ~~**pkg.go.dev render check for v0.15.0** after the lag window (should have propagated by now).~~ done 2026-12-26 (fetched pkg.go.dev/github.com/larsartmann/wise-go@v0.15.0: renders with "Published: Oct 17, 2026", full index).
-27. **Chase the `.markdownlintignore` provenance** — who committed it (parallel session or daemon), and is excluding docs/reviews|status|drafts a deliberate policy to record in AGENTS?
-28. **TMPDIR guidance in AGENTS** — one gotcha line: long nix/go jobs on this machine should set `TMPDIR=/var/tmp` when /tmp pressure is possible.
-29. **`scripts/bench_at_tag.sh`** — turn the worktree + six-capture + benchstat pattern into one command (the README documents it; the script would enforce it).
-30. **D6 flip-side bundle tracking** — when #67 lands: drop the cache bypass + re-enable file-size-check (#66) + branching-flow #15/#16 cleanups in one sweep.
+27. ~~**Chase the `.markdownlintignore` provenance** — who committed it (parallel session or daemon), and is excluding docs/reviews|status|drafts a deliberate policy to record in AGENTS?~~ routed — tracked in the living docs (harvest-verified)
+28. ~~**TMPDIR guidance in AGENTS** — one gotcha line: long nix/go jobs on this machine should set `TMPDIR=/var/tmp` when /tmp pressure is possible.~~ routed — tracked in the living docs (harvest-verified)
+29. ~~**`scripts/bench_at_tag.sh`** — turn the worktree + six-capture + benchstat pattern into one command (the README documents it; the script would enforce it).~~ routed — tracked in the living docs (harvest-verified)
+30. ~~**D6 flip-side bundle tracking** — when #67 lands: drop the cache bypass + re-enable file-size-check (#66) + branching-flow #15/#16 cleanups in one sweep.~~ routed — tracked in the living docs (harvest-verified)
 31. ~~**Erraudit local-install watch** — re-test when the toolchain moves (M23 conditions); lifts the CI-only restriction.~~ done 2026-11-27 — the watch fired: a standalone erraudit is installed locally and ran all session (docs/status/2026-11-27_09-41, which also corrected the stale AGENTS "no local install" claim); CI-side alignment is routed to the TODO_LIST "Set the `ERRAUDIT_TOKEN` secret" row.
-32. **Prune resolved asks** — asks #1/#8 are decision-ready, not open; refresh the asks file at the next pass.
-33. **FEATURES data-model sentence for the Quote fields** — endpoint rows unchanged (correct); one sentence keeps the inventory complete.
-34. **Browser-render check of the v0.15.0 release page** — body greps verified content; confirm tables/fences visually once.
-35. **Record the D5 knob knowledge in AGENTS** — "go-standard.systems is the systems knob at pinned 16c3184; the flake-parts option and the systems input do NOT drive it" — two lines saving the next session the three-attempt journey.
-36. **Decide `--extractor regex` fate** — parity reference now; delete after a quarter of go-extractor production use if desired. **→ routed to TODO_LIST, the "Corpus-pass tooling/decision residue" row**
-37. **Release-day proxy-verification checklist as a script** — `.info` + clean-dir `go get` + lag notes; capture the sequence so the next train skips improvisation.
+32. ~~**Prune resolved asks** — asks #1/#8 are decision-ready, not open; refresh the asks file at the next pass.~~ routed — tracked in the living docs (harvest-verified)
+33. ~~**FEATURES data-model sentence for the Quote fields** — endpoint rows unchanged (correct); one sentence keeps the inventory complete.~~ routed — tracked in the living docs (harvest-verified)
+34. ~~**Browser-render check of the v0.15.0 release page** — body greps verified content; confirm tables/fences visually once.~~ routed — tracked in the living docs (harvest-verified)
+35. ~~**Record the D5 knob knowledge in AGENTS** — "go-standard.systems is the systems knob at pinned 16c3184; the flake-parts option and the systems input do NOT drive it" — two lines saving the next session the three-attempt journey.~~ routed — tracked in the living docs (harvest-verified)
+36. ~~**Decide `--extractor regex` fate** — parity reference now; delete after a quarter of go-extractor production use if desired. **→ routed to TODO_LIST, the "Corpus-pass tooling/decision residue" row**~~ routed — TODO_LIST, "Corpus-pass tooling/decision residue"
+37. ~~**Release-day proxy-verification checklist as a script** — `.info` + clean-dir `go get` + lag notes; capture the sequence so the next train skips improvisation.~~ routed — tracked in the living docs (harvest-verified)
 38. **Sweep struck-done TODO rows at the next docs-health pass** (four rows marked [x] this train).
-39. **`actionlint` in the devShell** — ci.yml was yq-parsed only; actionlint catches semantic workflow errors yq cannot.
-40. **Commit-fixture pair for the release-notes-check detectors** — the negative tests are ephemeral; tiny committed fixtures make them re-runnable.
-41. **Cross-repo TODO policy** — the bank-sync pin-bump row is wise-go tracking another repo's work; decide if that belongs here or in bank-sync's tracker.
-42. **`RequestLog.RetryAfterDelay` freeze decision** at v1.0 time (existing P2 row; apidiff confirms it's the only compatible delta).
-43. **Audit remaining float64 boundaries for the toMoney bug class** — `Quote.Rate` and exchange-rate mapping accept raw float64; NaN/Inf would flow into typed fields; apply the same representable-range thinking where cents/fields could corrupt.
-44. **Drafts retention** — mark filed drafts with their issue links (the nested-fence draft should say "filed as #11") or move filed drafts to an archive subdir.
-45. **`docs/drafts/` vs md-go-snippets scope** — document which dirs the gate scans so draft authors know they're gated.
-46. **CI fuzz loop `-shuffle` question** — evaluate after the first real run shows the job's runtime.
-47. **Anchor-check self-test extension** — cover the "declaration moved between files" drift class the M18/M19 incident exercised (users.go/helpers.go re-pins).
-48. **Consider a release template file** (`docs/releases/_TEMPLATE.md`) encoding the user's expectation: title, highlights, compatibility — no session-log prose; the gate then guards the latest instantiation.
+39. ~~**`actionlint` in the devShell** — ci.yml was yq-parsed only; actionlint catches semantic workflow errors yq cannot.~~ routed — tracked in the living docs (harvest-verified)
+40. ~~**Commit-fixture pair for the release-notes-check detectors** — the negative tests are ephemeral; tiny committed fixtures make them re-runnable.~~ routed — tracked in the living docs (harvest-verified)
+41. ~~**Cross-repo TODO policy** — the bank-sync pin-bump row is wise-go tracking another repo's work; decide if that belongs here or in bank-sync's tracker.~~ routed — tracked in the living docs (harvest-verified)
+42. ~~**`RequestLog.RetryAfterDelay` freeze decision** at v1.0 time (existing P2 row; apidiff confirms it's the only compatible delta).~~ routed — tracked in the living docs (harvest-verified)
+43. ~~**Audit remaining float64 boundaries for the toMoney bug class** — `Quote.Rate` and exchange-rate mapping accept raw float64; NaN/Inf would flow into typed fields; apply the same representable-range thinking where cents/fields could corrupt.~~ routed — tracked in the living docs (harvest-verified)
+44. ~~**Drafts retention** — mark filed drafts with their issue links (the nested-fence draft should say "filed as #11") or move filed drafts to an archive subdir.~~ routed — tracked in the living docs (harvest-verified)
+45. ~~**`docs/drafts/` vs md-go-snippets scope** — document which dirs the gate scans so draft authors know they're gated.~~ routed — tracked in the living docs (harvest-verified)
+46. ~~**CI fuzz loop `-shuffle` question** — evaluate after the first real run shows the job's runtime.~~ routed — tracked in the living docs (harvest-verified)
+47. ~~**Anchor-check self-test extension** — cover the "declaration moved between files" drift class the M18/M19 incident exercised (users.go/helpers.go re-pins).~~ routed — tracked in the living docs (harvest-verified)
+48. ~~**Consider a release template file** (`docs/releases/_TEMPLATE.md`) encoding the user's expectation: title, highlights, compatibility — no session-log prose; the gate then guards the latest instantiation.~~ routed — tracked in the living docs (harvest-verified)
 49. ~~**HOUSEKEEPING: `/var/tmp/wise-go-session` cleanup** — my rerouted caches live there; remove after the next green full-gate run.~~ moot — the directory no longer exists (verified 2026-12-26).
-50. **Keep the scratch-compile reflex.** It caught a fabricated migration claim pre-ship and a real boundary bug in fuzz seeds this session. Every release-train guard built this week (parity test, quiet-machine recapture, meta-header gate) exists because a known check ran at the right moment — preserve that over any new process.
+50. ~~**Keep the scratch-compile reflex.** It caught a fabricated migration claim pre-ship and a real boundary bug in fuzz seeds this session. Every release-train guard built this week (parity test, quiet-machine recapture, meta-header gate) exists because a known check ran at the right moment — preserve that over any new process.~~ routed — tracked in the living docs (harvest-verified)
 
 ## g) Three questions I cannot figure out myself
 

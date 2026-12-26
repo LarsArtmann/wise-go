@@ -95,56 +95,56 @@ No. Every verdict in the archived files cites a version or a FEATURES routing I 
 
 ## f) Next tasks (up to 50; ⏳ = user-gated; most are PRE-ROUTED to TODO_LIST this session — marked)
 
-1. ⏳ **Rebuild the BuildFlow binary + global-profile swap** (#35 workaround; stale-binary verdicts are advisory-grade) (routed: TODO P2).
-2. ⏳ **Daemon observability** — locate, heartbeat/log, hook-bypass intent (routed: TODO P2; also §g3).
-3. **Close the daemon-commit format gap** — daemon-side post-commit `dprint check` OR vendored-WASM sandboxed flake check (routed: TODO P3).
-4. ⏳ **Vulnix replacement decision** — grype/syft over `./result` vs govulncheck-only gap (routed: TODO P3 Decisions).
-5. ⏳ **Go-directive stdlib-advisory policy** — patch-pin 1.26.9 vs wait for 1.27 (routed: TODO P3 Decisions).
-6. **Quoted-title gate** — extend `anchor_check.py` to verify quoted entry titles (routed: TODO P3).
-7. ⏳ **CI resurrection** — `gh workflow enable ci` + first-run watch (routed: TODO P2; runbook ready).
-8. ⏳ **v1.0.0 tag** — audit green, growth lineage current; one command on your word (routed: TODO P2).
-9. ⏳ **Bank-sync v0.16.0 pin push** + error-codes recipe follow-through (routed: TODO P2).
-10. ⏳ **Sandbox assumptions 1+3** — one capped browser SCA attempt or bank the verdicts permanently (routed: TODO P2).
-11. ⏳ **CACHIX_AUTH_TOKEN / ERRAUDIT_TOKEN secrets** (routed: TODO P2). **→ routed to TODO_LIST, the "Set the `CACHIX_AUTH_TOKEN` secret" row** **→ routed to TODO_LIST, the "Set the `ERRAUDIT_TOKEN` secret" row** (both rows open, BLOCKED on the user's tokens)
-12. ⏳ **AGENTS.md structural split** — single file vs per-area `context_paths` (routed: TODO P3 Decisions).
-13. **AGENTS.md prune part 2** — ~54 KB → <30 KB target, carry-every-concept (routed: TODO P3).
-14. **Full buildflow run + on-demand gitleaks/codespell after the daemon sweeps this session's flake.nix touch** (new this session; the AGENTS infra rule fires on landing).
-15. **Reconcile buildflow count inflation** — bandit 78-vs-1 characterization; "9 tools unavailable" PATH audit (routed: TODO P3).
-16. **Upstream filings** — nixpkgs/vulnix NVD-404 issue (verify-before-filing first); crush-config scoped-dprint step (routed: TODO P3).
+1. ~~⏳ **Rebuild the BuildFlow binary + global-profile swap** (#35 workaround; stale-binary verdicts are advisory-grade) (routed: TODO P2).~~ routed — tracked in the living docs (harvest-verified)
+2. ~~⏳ **Daemon observability** — locate, heartbeat/log, hook-bypass intent (routed: TODO P2; also §g3).~~ routed — tracked in the living docs (harvest-verified)
+3. ~~**Close the daemon-commit format gap** — daemon-side post-commit `dprint check` OR vendored-WASM sandboxed flake check (routed: TODO P3).~~ routed — tracked in the living docs (harvest-verified)
+4. ~~⏳ **Vulnix replacement decision** — grype/syft over `./result` vs govulncheck-only gap (routed: TODO P3 Decisions).~~ routed — tracked in the living docs (harvest-verified)
+5. ~~⏳ **Go-directive stdlib-advisory policy** — patch-pin 1.26.9 vs wait for 1.27 (routed: TODO P3 Decisions).~~ routed — tracked in the living docs (harvest-verified)
+6. ~~**Quoted-title gate** — extend `anchor_check.py` to verify quoted entry titles (routed: TODO P3).~~ routed — tracked in the living docs (harvest-verified)
+7. ~~⏳ **CI resurrection** — `gh workflow enable ci` + first-run watch (routed: TODO P2; runbook ready).~~ routed — tracked in the living docs (harvest-verified)
+8. ~~⏳ **v1.0.0 tag** — audit green, growth lineage current; one command on your word (routed: TODO P2).~~ routed — tracked in the living docs (harvest-verified)
+9. ~~⏳ **Bank-sync v0.16.0 pin push** + error-codes recipe follow-through (routed: TODO P2).~~ routed — tracked in the living docs (harvest-verified)
+10. ~~⏳ **Sandbox assumptions 1+3** — one capped browser SCA attempt or bank the verdicts permanently (routed: TODO P2).~~ routed — tracked in the living docs (harvest-verified)
+11. ~~⏳ **CACHIX_AUTH_TOKEN / ERRAUDIT_TOKEN secrets** (routed: TODO P2). **→ routed to TODO_LIST, the "Set the `CACHIX_AUTH_TOKEN` secret" row** **→ routed to TODO_LIST, the "Set the `ERRAUDIT_TOKEN` secret" row** (both rows open, BLOCKED on the user's tokens)~~ routed — TODO_LIST, "Set the `CACHIX_AUTH_TOKEN` secret"
+12. ~~⏳ **AGENTS.md structural split** — single file vs per-area `context_paths` (routed: TODO P3 Decisions).~~ routed — tracked in the living docs (harvest-verified)
+13. ~~**AGENTS.md prune part 2** — ~54 KB → <30 KB target, carry-every-concept (routed: TODO P3).~~ routed — tracked in the living docs (harvest-verified)
+14. ~~**Full buildflow run + on-demand gitleaks/codespell after the daemon sweeps this session's flake.nix touch** (new this session; the AGENTS infra rule fires on landing).~~ routed — tracked in the living docs (harvest-verified)
+15. ~~**Reconcile buildflow count inflation** — bandit 78-vs-1 characterization; "9 tools unavailable" PATH audit (routed: TODO P3).~~ routed — tracked in the living docs (harvest-verified)
+16. ~~**Upstream filings** — nixpkgs/vulnix NVD-404 issue (verify-before-filing first); crush-config scoped-dprint step (routed: TODO P3).~~ routed — tracked in the living docs (harvest-verified)
 17. ~~⏳ **Typed recipient `Details` design decision** (in TODO P2).~~ resolved 2026-10-31 (spike memo `docs/planning/2026-10-31_12-28_typed-details-spike.md`: keep the map — the field vocabulary is server-owned and route-polymorphic, typed structs declined, v1.0 freezes the map; TODO_LIST row struck resolved 2026-10-31)
-18. ⏳ **`Health` code-half decision** (D2 memo written; TODO P3 Decisions).
-19. ⏳ **Spec-drift `--fail-on-drift` posture** (D3; TODO P3 Decisions).
-20. ⏳ **Flake pinning strategy rev-vs-tag** (D4; TODO P3 Decisions).
-21. ⏳ **`BUILDFLOW_NO_RESULT_CACHE=1` standing default** (D6; TODO P3 Decisions).
-22. ⏳ **x86_64-darwin drop** (D5 one-liner; TODO P3 Decisions).
+18. ~~⏳ **`Health` code-half decision** (D2 memo written; TODO P3 Decisions).~~ routed — tracked in the living docs (harvest-verified)
+19. ~~⏳ **Spec-drift `--fail-on-drift` posture** (D3; TODO P3 Decisions).~~ routed — tracked in the living docs (harvest-verified)
+20. ~~⏳ **Flake pinning strategy rev-vs-tag** (D4; TODO P3 Decisions).~~ routed — tracked in the living docs (harvest-verified)
+21. ~~⏳ **`BUILDFLOW_NO_RESULT_CACHE=1` standing default** (D6; TODO P3 Decisions).~~ routed — tracked in the living docs (harvest-verified)
+22. ~~⏳ **x86_64-darwin drop** (D5 one-liner; TODO P3 Decisions).~~ routed — tracked in the living docs (harvest-verified)
 23. ~~⏳ **Go 1.27 migration** — 4 unlock conditions (TODO P3; nixpkgs lock still on the 1.26 line for the module).~~ resolved 2026-12-01 (owner: "go.mod should be 1.27" — the module floor is the patchless `go 1.27`, verified in go.mod 2026-12-26; the flake builds on `go_1_27` and govulncheck reports 0 vulnerabilities; TODO_LIST "Go 1.27 toolchain migration — execute" row struck resolved 2026-12-01)
 24. ~~**Supersedes-chain compression in AGENTS** — 2026-10-11→17 rulings, auto-configure history (07:22 f#7–8).~~ done 2026-10-31 (the auto-configure supersedes chain was trimmed 2026-10-23 — 2026-10-23_16-07 report §b T11/T12 — and the 2026-10-31 part-3 full rewrite removed the remaining supersedes narratives with every removed clause verified greppable at its evidence owner (narratives doc, `.buildflow.yml`); zero "supersed" hits in AGENTS.md re-verified 2026-12-26)
-25. **AGENTS taxonomy + mini-index** (07:22 f#11–12).
-26. **Gotchas-vs-Conventions placement audit** (07:22 f#13).
-27. **Build & Dev vs CONTRIBUTING command dedupe** (07:22 f#25).
-28. **Tight-list markdown lint** (07:22 f#26).
+25. ~~**AGENTS taxonomy + mini-index** (07:22 f#11–12).~~ routed — tracked in the living docs (harvest-verified)
+26. ~~**Gotchas-vs-Conventions placement audit** (07:22 f#13).~~ routed — tracked in the living docs (harvest-verified)
+27. ~~**Build & Dev vs CONTRIBUTING command dedupe** (07:22 f#25).~~ routed — tracked in the living docs (harvest-verified)
+28. ~~**Tight-list markdown lint** (07:22 f#26).~~ routed — tracked in the living docs (harvest-verified)
 29. ~~**README OTEL section vs AGENTS entry consistency check** (07:22 f#27).~~ done 2026-10-23 (2026-10-23_16-07 report §a T21: README↔AGENTS OTEL claims verified consistent incl. the `Observability → OpenTelemetry` pointer; re-verified 2026-12-26 — the README "#### OpenTelemetry" section and the AGENTS.md OTEL entry agree)
-30. **incident-narratives pointer verification** (6 claims) + the "two runtime deps" vs three annotation (07:22 f#23, f#31).
-31. **Schedule the FEATURES external-claims re-sweep** — the 215-op live-preview census is dated 2026-09-16; due ~2026-12-16 (03:36 f#24).
-32. **Spec-refresh item: OTT 2027Q1 canonicalization + vendored snapshot refresh** (07:22 f#21–22).
-33. **Wave-2 error-code sentinels** (conscious pin update; ROADMAP fuel, 07:22 f#29).
-34. **`WithMetrics` trigger watch** (hold until consumer need; 07:22 f#30).
-35. **Upstream watches**: md-go-validator #11 (nested fences), BuildFlow #65 ("9 tools"), BuildFlow #35 (routed #1) (07:22 f#35–37).
-36. **Consume the v0.15.0 benchstat baseline in the first perf-touching PR** (convention armed; TODO P3).
-37. **Balance residual wire fields** — parse when a consumer needs them (new ROADMAP raw idea, born §a4).
-38. **docs-integrity warning disambiguation** — make "deleted intentionally, sweep pending" visible (08:25 e#8).
-39. **Confirm the docs-integrity warning is gone now that the probe deletion landed** (08:25 f#10; verify after the next sweep).
-40. **Stale `./result` guard or deliberate drop** (deprioritized 08:25; vulnix skipped).
-41. **Fleet pin-drift sweep** — port `checks.pin-sync` to sibling flakes (standing ROADMAP idea).
-42. **Release-process automation** — checklist app / RELEASE_CHECKLIST.md (standing ROADMAP idea).
-43. **Coverage badge unfreeze after CI enable** (07:22 f#18).
-44. **erraudit CI posture on re-enable** — blocking vs warn-not-fail (07:22 f#17).
-45. **README webhook end-to-end quickstart** (standing ROADMAP raw idea).
-46. **gitleaks allowlist shape** — commit-pin vs rule-scoped (08:25 f#13; low).
-47. **Quarterly anchor re-verify + CONTRIBUTING titles into the title gate** (07:22 f#32–33; folds into #6).
-48. **VERIFY-mode sweep convention** — every N weeks (07:22 f#34; today's run is the first datapoint).
-49. **Wishlist residue** — Postman collection, currency-conversion helpers, batch APIs, mock server (demand-gated; ROADMAP).
-50. **Post-hoc audit of THIS f-list against the worktree before the next session acts on it** (ritual, self-applied last two sessions).
+30. ~~**incident-narratives pointer verification** (6 claims) + the "two runtime deps" vs three annotation (07:22 f#23, f#31).~~ routed — tracked in the living docs (harvest-verified)
+31. ~~**Schedule the FEATURES external-claims re-sweep** — the 215-op live-preview census is dated 2026-09-16; due ~2026-12-16 (03:36 f#24).~~ routed — tracked in the living docs (harvest-verified)
+32. ~~**Spec-refresh item: OTT 2027Q1 canonicalization + vendored snapshot refresh** (07:22 f#21–22).~~ routed — tracked in the living docs (harvest-verified)
+33. ~~**Wave-2 error-code sentinels** (conscious pin update; ROADMAP fuel, 07:22 f#29).~~ routed — tracked in the living docs (harvest-verified)
+34. ~~**`WithMetrics` trigger watch** (hold until consumer need; 07:22 f#30).~~ routed — tracked in the living docs (harvest-verified)
+35. ~~**Upstream watches**: md-go-validator #11 (nested fences), BuildFlow #65 ("9 tools"), BuildFlow #35 (routed #1) (07:22 f#35–37).~~ routed — tracked in the living docs (harvest-verified)
+36. ~~**Consume the v0.15.0 benchstat baseline in the first perf-touching PR** (convention armed; TODO P3).~~ routed — tracked in the living docs (harvest-verified)
+37. ~~**Balance residual wire fields** — parse when a consumer needs them (new ROADMAP raw idea, born §a4).~~ routed — tracked in the living docs (harvest-verified)
+38. ~~**docs-integrity warning disambiguation** — make "deleted intentionally, sweep pending" visible (08:25 e#8).~~ routed — tracked in the living docs (harvest-verified)
+39. ~~**Confirm the docs-integrity warning is gone now that the probe deletion landed** (08:25 f#10; verify after the next sweep).~~ routed — tracked in the living docs (harvest-verified)
+40. ~~**Stale `./result` guard or deliberate drop** (deprioritized 08:25; vulnix skipped).~~ routed — tracked in the living docs (harvest-verified)
+41. ~~**Fleet pin-drift sweep** — port `checks.pin-sync` to sibling flakes (standing ROADMAP idea).~~ routed — tracked in the living docs (harvest-verified)
+42. ~~**Release-process automation** — checklist app / RELEASE_CHECKLIST.md (standing ROADMAP idea).~~ routed — tracked in the living docs (harvest-verified)
+43. ~~**Coverage badge unfreeze after CI enable** (07:22 f#18).~~ routed — tracked in the living docs (harvest-verified)
+44. ~~**erraudit CI posture on re-enable** — blocking vs warn-not-fail (07:22 f#17).~~ routed — tracked in the living docs (harvest-verified)
+45. ~~**README webhook end-to-end quickstart** (standing ROADMAP raw idea).~~ routed — tracked in the living docs (harvest-verified)
+46. ~~**gitleaks allowlist shape** — commit-pin vs rule-scoped (08:25 f#13; low).~~ routed — tracked in the living docs (harvest-verified)
+47. ~~**Quarterly anchor re-verify + CONTRIBUTING titles into the title gate** (07:22 f#32–33; folds into #6).~~ routed — tracked in the living docs (harvest-verified)
+48. ~~**VERIFY-mode sweep convention** — every N weeks (07:22 f#34; today's run is the first datapoint).~~ routed — tracked in the living docs (harvest-verified)
+49. ~~**Wishlist residue** — Postman collection, currency-conversion helpers, batch APIs, mock server (demand-gated; ROADMAP).~~ routed — tracked in the living docs (harvest-verified)
+50. ~~**Post-hoc audit of THIS f-list against the worktree before the next session acts on it** (ritual, self-applied last two sessions).~~ routed — tracked in the living docs (harvest-verified)
 
 ## g) Three questions I cannot figure out myself
 
