@@ -76,7 +76,7 @@
 4. ⏳ **`v1.0.0` tag** — audit is green and now current through the 41-method v0.11.0 surface; only approval remains (TODO P2). **→ TODO_LIST P2 (Lock the public API at v1.0)**
 5. ⏳ **Sandbox key → first live run** — validates the FundTransfer empty-body semantics, still the highest-risk unverified behavior (TODO P2). **→ TODO_LIST sandbox live-verification pass + P2 sandbox integration tests**
 6. ~~⏳ **ADR 003 acceptance → go-retry migration** (executor swap, delete `classifyExhaustedRetries`, `Retry-After` via `DelayFunc`) (TODO P2).~~ done — executed 2026-09-16; go-retry executor shipped in v0.12.0 (ADR 003)
-7. ⏳ **Typed recipient `Details` decision** — six reports old; the v1.0 audit says the map can be frozen (TODO P2). **→ TODO_LIST P2 (Typed recipient Details)**
+7. ~~⏳ **Typed recipient `Details` decision** — six reports old; the v1.0 audit says the map can be frozen (TODO P2).~~ resolved 2026-10-31 — owner decision: keep the `map[string]string` map (spike memo `docs/planning/2026-10-31_12-28_typed-details-spike.md`; TODO_LIST row struck).
 8. ⏳ **`CACHIX_AUTH_TOKEN`** secret + confirm the cache (TODO P2). **→ TODO_LIST P2 (CACHIX_AUTH_TOKEN)**
 9. ~~**Mirror the 90% coverage floor into `checks.test`** — local parity with the CI gate (TODO P3).~~ done — checks.coverage-floor-parity shipped v0.14.0; floor raised 90 to 92 percent (measured 92.8)
 10. ~~**erraudit pass over the v0.11.0 webhook/OTT code + curated config + CI gate** (TODO P3).~~ done — erraudit job live in ci.yml; canonical invocation exit 0
@@ -112,7 +112,7 @@
 40. **Property tests for Money cents conversion** (ROADMAP). **→ ROADMAP raw ideas (Money property tests, added 2026-10-17)**
 41. **`Quote` residual fields** (`rateExpirationTime`, `targetAmountAllowed`, `user`) (ROADMAP). **→ ROADMAP raw ideas (Quote residual fields, added 2026-10-17)**
 42. **`Page[T]` generalization** — third paginated endpoint trigger (ROADMAP). **→ ROADMAP Axis 1/2 (Page[T])**
-43. **Service-client refactor** — post-v1.0 sequencing stands (ROADMAP Axis 4). **→ ROADMAP Axis 4 (service-client refactor post-v1.0)**
+43. **Service-client refactor** — post-v1.0 sequencing stands (ROADMAP Axis 4). **→ routed to ROADMAP, the "service-client sub-structure" row**
 44. **Tier-3/4 APIs per demand** (addresses, balance-capacity, batch groups, OAuth, simulations) (ROADMAP). **→ ROADMAP Axis 1 long-term (tier-3/4 demand-gated)**
 45. ~~**Blog/design-story update** — the retry-typed-error + OTT-secrecy finds are the material (ROADMAP).~~ done — design-story post live and linked from README
 46. ~~**Daemon-commit full-sweep review** — bounded re-read of the largest diffs in each auto-commit batch (this session's e.6).~~ done — AGENTS daemon gotcha carries the verify-the-daemon-commit practice

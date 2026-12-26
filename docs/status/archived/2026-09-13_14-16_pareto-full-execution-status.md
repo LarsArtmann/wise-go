@@ -105,7 +105,7 @@
     switch-dispatch with BLOCKED-style handling), both compile-only with the
     required nolint. README: "Webhook subscriptions" + "Typed event
     decoding" sections + TOC entries; the "decode the event JSON and process
-    it" hand-wave replaced. Plan item #49 annotated (~~8~~ 9 operations).
+    it" hand-wave replaced. Plan item #49 annotated (8 → 9 operations).
     FEATURES rows flipped to FULLY_FUNCTIONAL; CHANGELOG `[Unreleased]`
     Added entries; TODO_LIST P3 checked off; AGENTS webhook gotcha added
     (2026Q3 surface, snake_case wire, UUID IDs, tagliatelle exclusion
@@ -356,8 +356,8 @@
 24. **Typed payloads for more event types on demand** (cards#*,
     swift-in#credit, batch-payment-initiations#state-change — all
     spec-verified constants already exist).
-25. **Godoc example for `ListProfileWebhookSubscriptions`** (only create has
-    one today).
+25. ~~**Godoc example for `ListProfileWebhookSubscriptions`** (only create has
+    one today).~~ done — `ExampleClient_ListProfileWebhookSubscriptions` exists in `example_test.go` (verified 2026-12-26); the webhook example set shipped with v0.11.0 (`5a6448c`).
 26. ~~**Verify `FEATURES.md` webhook rows' line numbers** after further~~ done (done 2026-09-16 — webhook row line refs re-derived (webhooks.go:33,64,90,117,149,178,283))
     ~~`webhooks.go` edits (line-cited evidence goes stale fast).~~
 27. **`docs/DOMAIN_LANGUAGE.md` enum audit** — 33 webhook event constants
@@ -369,16 +369,16 @@
 30. **Sandbox test growth**: quote → recipient → transfer credentialed
     scenario after the first live run.
 31. **Property tests for Money cents conversion** (gopter) — ROADMAP.
-32. **`WithMetrics` option** — ROADMAP.
+32. ~~**`WithMetrics` option** — ROADMAP.~~ superseded — routed to ROADMAP, the "`WithMetrics` hook" row (on hold there: the WithLogger → OTel bridge covers it until a consumer need outgrows it).
 33. **`Page[T]` pagination generalization** — ROADMAP (third paginated
     endpoint trigger).
-34. **Service-client refactor** — post-v1.0 sequencing stands.
+34. ~~**Service-client refactor** — post-v1.0 sequencing stands.~~ superseded — routed to ROADMAP, the "service-client sub-structure" row (Axis 4 sequencing: v1.0 on the flat surface first).
 35. **Tier-3/4 APIs per demand** (addresses, balance-capacity, batch
     groups, OAuth, 2026Q4 versioning) — ROADMAP.
-36. **Blog post / launch** — website-launch skill when v1.0 lands.
-37. **Direnv GOEXPERIMENT pin** — user-machine ergonomics (gated).
-38. **Typed recipient `Details` decision** — five-reports-old open design
-    question (gated).
+36. **Blog post / launch** — website-launch skill when v1.0 lands. <!-- fresh:skip: sibling-scoped — external website launch, not this repo -->
+37. ~~**Direnv GOEXPERIMENT pin** — user-machine ergonomics (gated).~~ done 2026-10-07 — resolved repo-side: the tracked `.envrc` (direnv `use flake` + `use_go_env`) exports the devShell env including GOEXPERIMENT=jsonv2 (AGENTS "GOEXPERIMENT=jsonv2 required" gotcha).
+38. ~~**Typed recipient `Details` decision** — five-reports-old open design
+    question (gated).~~ resolved 2026-10-31 — owner decision: keep the map (spike memo `docs/planning/2026-10-31_12-28_typed-details-spike.md`; TODO_LIST row struck).
 39. **Cross-check `wise-api-core-schemas.json` against the webhook
     schemas** — the small spec predates the webhook work.
 40. ~~**Re-verify the re-audit's "const groups stable at 22"** after the~~ done (verified 2026-09-16 — const/type counts re-derived via go doc -all (114 exported types))
