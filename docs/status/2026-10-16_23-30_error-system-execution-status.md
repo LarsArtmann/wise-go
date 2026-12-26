@@ -84,7 +84,7 @@ Nothing catastrophic — no data loss, no broken consumer, no reverted work. The
 4. Add a CHANGELOG **Changed** entry: "HTTP 400 responses now surface `*BadRequestError` (was `*APIError`)" with a migration sentence.
 5. Cut v0.15.0: full pre-release chain → release notes (`docs/releases/`) → tag → push.
 6. Push wise-go master (after authorization) — execution commits + report.
-7. Push the SKILLS repo (`8fdac0f` flag-verification rows) after checking its remote/fork state.
+7. Push the SKILLS repo (`8fdac0f` flag-verification rows) after checking its remote/fork state. **→ routed to TODO_LIST, the "Error-system residue" row**
 8. Add the missing FEATURES rows: fuzz targets, conformance boundary test (Testing section).
 9. Matrix row: **403 with BOTH body codes and 2FA headers** — `isSCAChallenge` wins on headers; pin that `Details` still populate and `errors.Is(err, ErrForbidden)` matches through `*SCAChallengeError` (untested interplay, real consumer question).
 10. Matrix row: nil-headers input (vs empty-headers) explicit.
@@ -111,7 +111,7 @@ Nothing catastrophic — no data loss, no broken consumer, no reverted work. The
 31. When CI is re-enabled: add the fuzz seed-corpus run + `erraudit tree` output check to the workflow.
 32. Evidence the allowlist gate works: find the flake-log window where `checks.linter-allowlist` was RED while `lll` was re-added (23:16–23:2x) and cite it in AGENTS.
 33. ~~Annotate the 22:16 erraudit-triage status report with tonight's resolutions (docs-health ANNOTATE mode).~~ done — docs/status/2026-10-16_22-16_erraudit-enforcement-triage.md now carries item-by-item struck verdicts (§f: "superseded 2026-12-01 — `generic_return` left the enforcement path entirely", "verified 2026-12-01 — the canonical invocation `erraudit lint ./... --type-aware --enforce-coded-errors --enforce-samber-oops` exits 0 with zero findings", "moot 2026-12-01 — enforcement posture settled at three flags"), citing the canonical gate this enforcement triage produced
-34. Open-user-asks doc: resolve question #3 (sentinel export) as done — it was answered by the execution.
+34. Open-user-asks doc: resolve question #3 (sentinel export) as done — it was answered by the execution. **→ routed to TODO_LIST, the "Error-system residue" row**
 35. Review the daemon-authored commits of this window and rewrite any whose message misrepresents content (amend only if safe with the daemon racing).
 36. `classifyAPIError`: consider table-driven status mapping if the switch grows again (currently fine at 7 cases — YAGNI note).
 37. Godoc: link `WiseErrorCode` ↔ `docs/error-codes.md` via `[WiseErrorCode]`-style refs in README for pkg.go.dev rendering.
