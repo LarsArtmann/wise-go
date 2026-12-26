@@ -102,7 +102,7 @@ Key detection signal worth remembering: gopls/compiler errors of the form `use o
 2. Rebuild + reinstall buildflow at ≥ b85901d; re-run full mode; confirm nothing regresses under the current binary. **→ BuildFlow repo; #35 open**
 3. ~~Re-test buildflow's embedded erraudit on the fresh binary against client.go:135–155 + the cleanup-Close sites; lift or keep the skip on evidence.~~ done — skip removed 2026-10-16 after the #34 closure verified
 4. ~~If still false-positive upstream: file the embedded-erraudit findings in the BuildFlow repo (verify-before-filing gate already satisfied — evidence captured this session).~~ done — filed and closed as BuildFlow #34
-5. Capture lychee's explicit verdict on the new `bugcrowd.com/wise` link inside a buildflow run (`buildflow -s lychee --format finding`). **→ lychee in-run verdict idea, open**
+5. ~~Capture lychee's explicit verdict on the new `bugcrowd.com/wise` link inside a buildflow run (`buildflow -s lychee --format finding`).~~ superseded 2026-10-07 — the doc-verify lychee step covers the link on every run (per the same-night dual-phase report: "doc-verify lychee covers the link every run"), making the one-off in-run capture redundant
 6. Run `buildflow doctor --verbose`; enumerate the 9 unavailable tools; fix or consciously accept each (interrogate confirmed missing). **→ upstream display artifact; filing pending**
 7. Decide the vulnix posture: nixpkgs input bump for the patched binutils/bison/coreutils/gcc, or documented accept-until-flake-update (20 advisories, several high, toolchain-level). **→ vulnix posture rides the nixpkgs bump cadence**
 8. Sweep green-run warnings into an itemized log once (one-shot `--format finding` per remaining tool) so "exit 0 with warnings" has a known, finite list. **→ warning-itemization idea, open**
@@ -129,7 +129,7 @@ Key detection signal worth remembering: gopls/compiler errors of the form `use o
 
 **P4 — quality-gate hygiene**
 23. ~~Reconcile the split brain permanently: either buildflow's embedded erraudit becomes flag-compatible with the canonical gate, or the fleet documents which of the two is authoritative per repo class.~~ done — #34 closed; the standalone gate governs by policy
-24. Verify `exhaustruct_v5.ignore-patterns` actually suppresses what `exclude` used to (no `os/exec.Cmd` composite literals exist in the repo today, so the pattern is currently untested either way). **→ untested either way, open**
+24. ~~Verify `exhaustruct_v5.ignore-patterns` actually suppresses what `exclude` used to (no `os/exec.Cmd` composite literals exist in the repo today, so the pattern is currently untested either way).~~ not-do 2026-12-26 (verified — the repo still has zero `os/exec.Cmd` composite literals, so the suppression path is unexercisable; config parity reviewed at `.golangci.yml:153`)
 25. Consider anchoring the pattern (`\.Cmd$`) if v5 semantics differ from v3 — one-line change, only when evidence appears. **→ open on evidence**
 26. Audit other repos in the fleet for the same `.buildflow.yml`-deletion signature tonight (`git log --diff-filter=D -- .buildflow.yml`) — if one sweep did it here, siblings may share it. **→ fleet sweep idea on ROADMAP**
 27. Check whether buildflow's `nix-hash-fix` 10/10 failure streak (reported in preflight) clears now that go.mod is sane; if it still fails, that's an upstream bug worth a report. **→ upstream signal check, open**
@@ -141,7 +141,7 @@ Key detection signal worth remembering: gopls/compiler errors of the form `use o
 31. Identify the remaining 8 unavailable tools via doctor; likely devShell gaps (dprint was also running via `nix run nixpkgs#dprint` — add to devShells.default as the warning suggested). **→ doctor enumeration, open**
 32. CI re-enable on GitHub (pre-existing documented path: push + enable + first green run) — tonight's local-gate green is a precondition met; the SSH blocker was resolved 2026-09-13. **→ CI enable pending user step**
 33. After CI enablement: confirm the erraudit CI job (warn-not-fail) still passes with the canonical invocation, and that the coverage badge job unfreezes. **→ post-enable follow-up**
-34. Set `GITHUB_TOKEN` for authenticated lychee runs in CI once policy (29) is decided. **→ post-policy follow-up**
+34. ~~Set `GITHUB_TOKEN` for authenticated lychee runs in CI once policy (29) is decided.~~ moot 2026-12-26 — CI has no lychee step today (link checks run in the local doc-verify gate via `lychee --offline`, flake.nix); GITHUB_TOKEN only becomes relevant if both a CI lychee step and the undecided fleet policy land
 
 **P6 — documentation/memory**
 35. Mirror the "deleted config bundled with corruption" lesson into `references/lessons.md` (crush-config repo, commit — cross-project lesson, not repo-local). **→ cross-repo lesson lane**

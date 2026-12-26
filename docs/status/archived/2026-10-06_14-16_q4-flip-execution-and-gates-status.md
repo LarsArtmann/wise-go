@@ -79,7 +79,7 @@ Nothing shipped broken — all gates green, tree clean, every commit verified. H
 1. Cut **v0.12.0**: date the `[Unreleased]` section, release-notes pass, tag, push (apidiff already suggests it; contains breaking changes worth shipping together). ⛔(go-ahead)
 2. Publish GitHub Releases for v0.10.0 + v0.11.0 (tags exist, Releases pages never created). ⛔(go-ahead)
 3. Verify `go get github.com/larsartmann/wise-go@v0.12.0` in a clean dir + proxy listing after the tag.
-4. Check pkg.go.dev render ~1h after the tag (known lag; not a failure signal).
+4. ~~Check pkg.go.dev render ~1h after the tag (known lag; not a failure signal).~~ moot 2026-12-26 — eight release trains shipped and are consumed downstream since (CHANGELOG [0.13.0]–[0.19.0]; bank-sync's v0.16.0 pin); no render failure ever surfaced as a blocker
 5. Re-run `apidiff` against the shipped tag as the final post-release sanity.
 6. Update FEATURES/README version references if any pin to 0.11.0.
 7. Add a "Releases" section to CONTRIBUTING (go-release flow pointer).
@@ -90,7 +90,7 @@ Nothing shipped broken — all gates green, tree clean, every commit verified. H
 10. Set `CACHIX_AUTH_TOKEN` secret. ⛔(secret)
 11. Watch the first coverage-badge job run end-to-end (owns its own concurrency group; verify the README badge rewrites and pushes cleanly).
 12. Verify the erraudit job installs and runs on the runner (never executed anywhere but local-as-of-yet-uninstalled; note local install fails on go 1.26 + GOTOOLCHAIN=local — runner must exercise the GOTOOLCHAIN=auto path).
-13. Add branch-protection rules once CI is green (required checks: lint, test). ⛔(policy)
+13. Add branch-protection rules once CI is green (required checks: lint, test). ⛔(policy) **→ routed to TODO_LIST, the "Re-enable CI on GitHub" row**
 14. Root-cause the LSP golines phantom: diff the golangci_lint_ls invocation (config, working dir, GOEXPERIMENT) against CLI; fix config or file an upstream note.
 15. GOEXPERIMENT ergonomics: direnv/.envrc or home-manager pin so shells outside nix-develop get `jsonv2` automatically (TODO_LIST.md:101).
 
@@ -98,11 +98,11 @@ Nothing shipped broken — all gates green, tree clean, every commit verified. H
 16. ⛔ `WISE_SANDBOX_API_KEY` → sandbox live pass: 5 spec-vs-live assumptions + first `sandbox_live_test.go` (TODO_LIST.md:10).
 17. ⛔ Same key → probe `GET /2026Q4/one-time-token/status`; if non-404, flip `ottAPIVersion` per TODO_LIST.md:24 procedure, then repo-wide Q3 straggler grep.
 18. After both flips: collapse AGENTS.md's rollover gotcha into the short "they roll over independently, probe before flipping" form (current bullet is probe-history-heavy).
-19. Write the 5-line rollover checklist gotcha (item e7) into AGENTS.md.
+19. ~~Write the 5-line rollover checklist gotcha (item e7) into AGENTS.md.~~ done 2026-10-31 — AGENTS.md:66 quarterly-surface gotcha carries the full rollover checklist (independent rollover, body-shape probing with a sandbox key, `TestQuarterlyAPIVersionsConsistent` pin; 2026Q4→2027Q1 canonicalization evidence)
 
 **Coverage & tests**
 20. Raise coverage headroom to ~92%: the JSON-error-path mappers and `checkError` body-read branches are likely cheapest wins (measure first).
-21. Credentialed sandbox integration tests workflow (TODO_LIST.md:52; pairs with #16).
+21. ~~Credentialed sandbox integration tests workflow (TODO_LIST.md:52; pairs with #16).~~ done 2026-10-17 — `.github/workflows/sandbox-live.yml` + `sandbox_live_test.go` shipped with the sandbox-lane first live pass
 22. Add a conformance-gate test that `-run`-isolating the coverage guard produces its designed SKIP/fail (pin the gotcha so nobody chases it again — it cost this segment one false alarm).
 23. Add `-shuffle` determinism check locally once (AGENTS.md documents the skip behavior; verify it matches).
 24. Table-driven test for `stripVersionedPrefix` with /2026Q3, /2026Q4, /v4, /v10, no-prefix cases (currently only exercised transitively).
@@ -123,10 +123,10 @@ Nothing shipped broken — all gates green, tree clean, every commit verified. H
 35. Quote expiry semantics: verify live whether expired quotes 422 vs 404 (spec silent). ⛔(needs live)
 
 **Hygiene**
-36. `git grep -rn "quarterlyAPIVersion"` should now return zero — verify once more after any doc backfill (constant is gone; references are historical only).
+36. ~~`git grep -rn "quarterlyAPIVersion"` should now return zero — verify once more after any doc backfill (constant is gone; references are historical only).~~ verified 2026-12-26 — all 11 remaining hits live in archived point-in-time reports only; zero in code or living docs
 37. `.github/workflows/ci.yml`: once enabled, confirm golines in the CI linter set matches the local config (the phantom hints they can drift).
 38. Consider `errcheck`-style sweep for swallowed `errorfamily` wrapping mistakes — erraudit covers coded errors, not wrap-context completeness.
-39. Benchmarks (`bench_test.go`): run once on the flip's final state (path-building changed by 11 chars — Sprintf cost unchanged, but pin it).
+39. ~~Benchmarks (`bench_test.go`): run once on the flip's final state (path-building changed by 11 chars — Sprintf cost unchanged, but pin it).~~ done 2026-10-07 — `docs/bench/2026-10-07_v0120_baseline.txt` is that pin (benchstat baseline committed; ROADMAP cites its numbers)
 40. `docs/status/`: archive the 2026-07-18 HTML/D2 artifacts per the LEAVE-ALONE policy only if the producing skill re-runs; otherwise leave (explicit non-task, recorded to stop re-litigating).
 
 **Fleet (other repos, noted for cross-session context)**
@@ -137,7 +137,7 @@ Nothing shipped broken — all gates green, tree clean, every commit verified. H
 
 **Deferred / parked (deliberate, do not promote without cause)**
 45. v1.0 API lock decision (TODO_LIST.md:59) — after v0.12.0 ships.
-46. Statement `camt.052`/`mt940`/`qif` live-format tests — sandbox pass territory.
+46. Statement `camt.052`/`mt940`/`qif` live-format tests — sandbox pass territory. **→ routed to TODO_LIST, the "Sandbox assumptions 1+3" row**
 47. `x-trace-id` client support — AGENTS.md: typically intermediary-set; revisit only if Wise documents client-side use.
 48. Correlation-ID propagation helpers (W3C traceparent) — out of scope until a consumer asks.
 49. Money arithmetic — permanently out of scope (AGENTS.md contract); do not re-litigate.

@@ -79,7 +79,7 @@
 
 1. Run `nix flake check` — validate the coverage-floor checkPhase + links fileset changes in the sandbox.
 2. Finish AGENTS.md updates (suppression-placement gotcha, rollover probe evidence, erraudit dependency entry).
-3. Write CHANGELOG `[Unreleased]` entries for this session.
+3. ~~Write CHANGELOG `[Unreleased]` entries for this session.~~ done 2026-10-07 — CHANGELOG `[0.12.0]` carries them: `wise.Version` constant, `.github/SECURITY.md`, CI tool pins, flake-enforced 90% floor, apidiff gorelease pin, nolintlint exemption
 4. Run `nix run .#apidiff` — verify the gorelease pin works and `Version` is additive.
 5. Coverage sweep: find and test the biggest uncovered blocks (0.1pt headroom!).
 6. Resolve the stale LSP golines warning (or confirm it as noise).
@@ -88,7 +88,7 @@
 9. Add SECURITY.md row to FEATURES.md inventory.
 10. Consider `nolintlint` tightening (`require-explanation`) now that the format exemption exists.
 11. Fuzz-verify `VerifyWebhookSignature`/`ParseWebhookPublicKey` are in the fuzz corpus (webhook funcs added after the fuzz round).
-12. Bench `VerifyWebhookSignature` (hot path for every consumer delivery).
+12. ~~Bench `VerifyWebhookSignature` (hot path for every consumer delivery).~~ done 2026-10-06 — `bench_test.go:96` `BenchmarkVerifyWebhookSignature` exists (bench suite was run on the flip's final state per the q4-flip report)
 13. Verify Retry-After HTTP-date parsing has direct test coverage (delta-seconds is tested; HTTP-date path?).
 14. `readme_guard_test.go`: confirm README mentions `wise.Version` or add a snippet (docs currency).
 15. Add godoc examples for OTT + `GetTransferReceipt` (docs parity).
@@ -96,34 +96,34 @@
 **User-gated (needs you):**
 16. Provide `WISE_SANDBOX_API_KEY` → sandbox live pass (5 spec-vs-live assumptions) + first `sandbox_live_test.go` run + Q4 flip procedure + CHANGELOG entry.
 17. Approve + publish GitHub Releases v0.10.0/v0.11.0 (notes ready).
-18. Approve v1.0.0 tag (irreversible).
+18. Approve v1.0.0 tag (irreversible). **→ routed to TODO_LIST, the "Lock the public API at v1.0" row**
 19. Recipient `Details` design decision (typed structs vs frozen map + accessors).
 20. Provide CACHIX_AUTH_TOKEN (cache exists?).
 21. Approve push + `gh workflow enable ci`, watch first green run (coverage badge unfreezes).
 22. Provide ERRAUDIT_TOKEN PAT → then delete the two `continue-on-error`/`if` lines to make the erraudit gate blocking.
-23. Decide GOEXPERIMENT direnv/home-manager ergonomics (user machine).
+23. ~~Decide GOEXPERIMENT direnv/home-manager ergonomics (user machine).~~ resolved 2026-12-26 (verified — AGENTS.md:32 pins the project-local arrangement: tracked `.envrc` covers plain shells, devShells + `.golangci.yml` build-tags configured; home-manager `go env -w` is read-only-impossible, so no fleet rollout)
 24. Decide: wire `wise.Version` into the default User-Agent? (wire-visible; deliberately scoped out this session)
 
 **Q4 rollover (after #16):**
-25. Flip `quarterlyAPIVersion` to 2026Q4 per the documented procedure (live-recheck webhook + OTT first).
+25. ~~Flip `quarterlyAPIVersion` to 2026Q4 per the documented procedure (live-recheck webhook + OTT first).~~ done 2026-10-06 — executed that session (q4-flip report, same wave); the constants have since rolled forward to 2027Q1 (`client.go:35-36`)
 26. Refresh the vendored OpenAPI snapshot from the live docs (spec-refresh tooling item).
 27. Split vs shared quarterly constants decision if OTT lags webhooks.
 
 **Fleet/tooling (other repos):**
-28. Make erraudit publicly installable (repo decision).
+28. ~~Make erraudit publicly installable (repo decision).~~ decided 2026-10-05 — stays private/PAT-gated (§g3 below: CI job warn-not-fail with `ERRAUDIT_TOKEN` + `GOPRIVATE`)
 29. Extend BuildFlow with an erraudit provider (fleet gate).
-30. erraudit `nolint-audit` as a periodic CI job (staleness of directives).
+30. ~~erraudit `nolint-audit` as a periodic CI job (staleness of directives).~~ done by 2026-10-07 — `.github/workflows/ci.yml` runs the erraudit job (curated directive-staleness gate; warn-not-fail until `ERRAUDIT_TOKEN` lands, per its in-file comment)
 
 **Quality backlog (noticed this session):**
 31. Check `.github/dependabot.yml` sweeps the pinned action SHAs in ci.yml.
-32. Confirm the coverage-badge job's 90/75/50 color bands match the new floor semantics.
+32. ~~Confirm the coverage-badge job's 90/75/50 color bands match the new floor semantics.~~ verified 2026-12-26 — ci.yml `coverage-badge` bands are exactly ≥90 brightgreen / ≥75 yellowgreen / ≥50 yellow, matching the flake-enforced 90% floor
 33. Spec-conformance suite size check (split if grown unwieldy).
-34. `StatementFormat` validation error could list valid formats (DX polish).
+34. ~~`StatementFormat` validation error could list valid formats (DX polish).~~ adopted 2026-12-26 (verified — `transactions.go:407` rejection reads `unknown statement format %q (want csv, pdf, xlsx, xml, mt940, or qif)`)
 35. Concurrency test: confirm webhook client methods are covered.
-36. RateLimitError: confirm `X-Rate-Limited-By` scope values are asserted somewhere.
+36. ~~RateLimitError: confirm `X-Rate-Limited-By` scope values are asserted somewhere.~~ verified 2026-12-26 — `errors_test.go:401` asserts the `ip` scope; `wise_test.go` asserts `ip` and `profile` values on RateLimitError paths
 37. Re-check `Date`-shadowing gotcha in any new named returns added to coverage counters (none this session).
 38. Consider a `nix run .#gates` convenience app (test + lint + fmt check in one command).
-39. Keep `docs/reviews/wise-api-core-schemas.json` in sync check on next spec refresh.
+39. Keep `docs/reviews/wise-api-core-schemas.json` in sync check on next spec refresh. **→ routed to ROADMAP, the "Spec snapshot refresh tooling" row**
 40. Annotate this session against `docs/status/2026-10-05_14-53/15-52` reports (suppression-regression resolution) per the docs-health ANNOTATE convention.
 
 ## g) QUESTIONS — RESOLVED 2026-10-05 (same day)
