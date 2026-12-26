@@ -133,7 +133,7 @@
 33. **FEATURES data-model sentence for the Quote fields** — endpoint rows unchanged (correct); one sentence keeps the inventory complete.
 34. **Browser-render check of the v0.15.0 release page** — body greps verified content; confirm tables/fences visually once.
 35. **Record the D5 knob knowledge in AGENTS** — "go-standard.systems is the systems knob at pinned 16c3184; the flake-parts option and the systems input do NOT drive it" — two lines saving the next session the three-attempt journey.
-36. **Decide `--extractor regex` fate** — parity reference now; delete after a quarter of go-extractor production use if desired.
+36. **Decide `--extractor regex` fate** — parity reference now; delete after a quarter of go-extractor production use if desired. **→ routed to TODO_LIST, the "Corpus-pass tooling/decision residue" row**
 37. **Release-day proxy-verification checklist as a script** — `.info` + clean-dir `go get` + lag notes; capture the sequence so the next train skips improvisation.
 38. **Sweep struck-done TODO rows at the next docs-health pass** (four rows marked [x] this train).
 39. **`actionlint` in the devShell** — ci.yml was yq-parsed only; actionlint catches semantic workflow errors yq cannot.

@@ -139,7 +139,7 @@ Pre-existing, NOT caused by this session, but it makes
 
 | #  | Task                                                                                                                                | Impact | Size |
 | -- | ----------------------------------------------------------------------------------------------------------------------------------- | ------ | ---- |
-| 1  | Move the `Unwrap` change under CHANGELOG "Changed" with the "test `*APIError` last" warning                                         | High   | S    |
+| 1  | ~~Move the `Unwrap` change under CHANGELOG "Changed" with the "test `*APIError` last" warning~~ done 2026-12-01 — the CHANGELOG Unreleased "Changed" section carries the Unwrap entry with the "In an if/else chain, test `*APIError` last" warning (the P3 error-matcher row was struck done the same day) | High   | S    |
 | 2  | Audit bank-sync for `AsType[*wise.APIError]` ordered before a subtype; fix or document                                              | High   | S    |
 | 3  | `nix run .#apidiff` vs v0.18.0; read the report for the `Unwrap` addition                                                           | High   | S    |
 | 4  | Run `nix run .#pre-release` (race + shuffle + lint + flake + apidiff)                                                               | High   | M    |

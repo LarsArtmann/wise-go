@@ -124,7 +124,7 @@ typed OTT (awaits release) · wise-go v0.14.0 release chain (pre-release, tag, a
 17. ~~wise-go: add the Ginkgo-Equal-newtype lesson to AGENTS.md (e)7)~~ done — Ginkgo-Equal-newtype lesson added to AGENTS.md (2026-10-16 docs-health pass)
 18. bank-sync E8: decide + implement SDK-version about/system surface [F26–F28] <!-- fresh:skip: sibling-scoped — bank-sync repo work (bank-sync plan E8) -->
 19. bank-sync E9: historical-FX design note (consumer-gated; `rates.go:23` seam) [F29–F30] <!-- fresh:skip: sibling-scoped — bank-sync consumer-side design note; the wise-go historical-FX expansion surface stays ROADMAP demand-gated -->
-20. bank-sync: audit daemon commit eb12168a contents for parallel-session mixing (e)3)
+20. bank-sync: audit daemon commit eb12168a contents for parallel-session mixing (e)3) <!-- fresh:skip: sibling-scoped — the commit and its audit live in the bank-sync repo, not wise-go -->
 21. bank-sync: browser-e2e date-filter stall (noticed in 08:27 report; NOT this session's scope — separate track) <!-- fresh:skip: sibling-scoped — bank-sync e2e defect, explicitly another track -->
 22. wise-go: SCA-session endpoint + type when a consumer exists (ROADMAP trigger)
 23. wise-go: `wise-go/sca-jose` module when a JOSE factor is built (ROADMAP trigger D4)
